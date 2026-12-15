@@ -48,7 +48,7 @@
 </head>
 <body class="bg-white text-slate-800 font-sans antialiased selection:bg-mbgYellow-400 selection:text-mbgBlue-900">
 
-  <!-- Email Confirmed Banner (Appears immediately on Supabase email confirmation redirect) -->
+  <!-- Email Confirmed Banner -->
   <div id="emailConfirmedBanner" class="hidden bg-emerald-900 text-white border-b-2 border-mbgYellow-400 px-4 py-3">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center gap-3 text-center sm:text-left">
@@ -137,7 +137,7 @@
           </div>
         </div>
 
-        <!-- Header Controls: Language Switcher, My Orders, Sign In, Cart -->
+        <!-- Header Controls -->
         <div class="flex items-center gap-2 sm:gap-2.5">
           <div id="lang-switcher" class="hidden sm:inline-flex items-center gap-1 rounded-xl border border-mbgBlue-200 bg-mbgBlue-50 p-1">
             <button type="button" data-lang-btn="rw" class="rounded-lg px-2.5 py-1 text-xs font-extrabold transition cursor-pointer">RW</button>
@@ -299,44 +299,122 @@
       <button type="button" onclick="resetFilters()" class="bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">Erekana Ibicuruzwa Byose</button>
     </div>
 
-    <!-- Akarima ka Login (Email + Password cyangwa 6-digit OTP) -->
+    <!-- Custom Order ("Create Order" - Ikintu Kitari Kuri Catalog) -->
+    <section id="mbg-custom-order-section" class="max-w-4xl mx-auto mt-10 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-mbgBlue-50 via-white to-mbgYellow-100/50 border-2 border-mbgBlue-200 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 bg-mbgBlue-900 text-mbgYellow-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase">
+            <span>Custom Request &bull; Create Order</span>
+            <span class="bg-emerald-500 text-white px-2 py-0.5 rounded-full text-[10px]">E2E Encrypted Chat</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-black text-mbgBlue-900">Wabuze Icyo Washakaga Kuri Catalog?</h3>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-2xl">
+            Kanda <strong>Create Order</strong> wandikire Admin mu buryo bw'ibanga (<strong>Encrypted Chat</strong>) umubwira <strong>Specs, Make, Model n'Igiciro</strong> wifuza kugura — Admin abona notification, akagusubiza, cyangwa mukahita mukomereza kuri <strong>WhatsApp (0795 686 996)</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onclick="openCustomOrderChatModal()" class="inline-flex items-center gap-2 bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-black text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition cursor-pointer">
+            <span>+ Create Order</span>
+          </button>
+          <button type="button" onclick="openCustomOrderChatModal()" class="relative inline-flex items-center gap-2 bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-950 font-black text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition cursor-pointer">
+            <span>Encrypted Chat</span>
+            <span id="customerChatBadge" class="hidden bg-red-600 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Akarima ka Login / Registration / Forgot Password + Saba OTP -->
     <section id="mbg-auth-box" class="max-w-md mx-auto mt-12 p-5 border-2 border-mbgBlue-700 rounded-2xl bg-white text-slate-900 shadow-sm">
-      <h3 class="mt-0 text-lg font-extrabold text-mbgBlue-800">MBG Account Login</h3>
-
-      <div class="mb-3">
-        <label for="mbg-auth-email" class="block font-semibold text-sm mb-1">Email</label>
-        <input type="email" id="mbg-auth-email" placeholder="shyiramo email yawe" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 id="mbg-box-title" class="m-0 text-lg font-extrabold text-mbgBlue-800">MBG Account Login</h3>
+        <div class="inline-flex rounded-lg bg-mbgBlue-50 p-1 border border-mbgBlue-100 text-xs font-bold">
+          <button type="button" id="mbg-mode-login-btn" onclick="setMbgBoxMode('login')" class="px-2.5 py-1 rounded-md bg-mbgBlue-800 text-white cursor-pointer">Login</button>
+          <button type="button" id="mbg-mode-register-btn" onclick="setMbgBoxMode('register')" class="px-2.5 py-1 rounded-md text-mbgBlue-900 hover:bg-white cursor-pointer">Register</button>
+        </div>
       </div>
 
-      <!-- Login na Password -->
-      <div id="mbg-password-group" class="mb-3">
-        <label for="mbg-auth-password" class="block font-semibold text-sm mb-1">Password</label>
-        <input type="password" id="mbg-auth-password" placeholder="shyiramo password yawe" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
-      </div>
+      <!-- Login View (Email & Password + Forgot Password trigger) -->
+      <div id="mbg-box-login-view">
+        <div class="mb-3">
+          <label for="mbg-auth-email" class="block font-semibold text-sm mb-1">Email</label>
+          <input type="email" id="mbg-auth-email" placeholder="shyiramo email yawe" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+        </div>
 
-      <div class="flex gap-2 flex-wrap mb-3.5">
-        <button type="button" id="mbg-login-password-btn" class="px-3.5 py-2.5 bg-mbgBlue-700 hover:bg-mbgBlue-800 text-white border-0 rounded-lg font-semibold text-xs sm:text-sm cursor-pointer transition">
-          Login (Email &amp; Password)
-        </button>
+        <div id="mbg-password-group" class="mb-3">
+          <label for="mbg-auth-password" class="block font-semibold text-sm mb-1">Password</label>
+          <input type="password" id="mbg-auth-password" placeholder="shyiramo password yawe" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+        </div>
 
-        <button type="button" id="mbg-send-otp-btn" class="px-3.5 py-2.5 bg-mbgYellow-400 hover:bg-mbgYellow-500 text-slate-900 border-0 rounded-lg font-bold text-xs sm:text-sm cursor-pointer transition">
-          Ohereza 6-Digit OTP
-        </button>
-      </div>
-
-      <!-- Kwemeza 6-Digit OTP -->
-      <div class="mb-3 pt-2.5 border-t border-slate-200">
-        <label for="mbg-otp-code" class="block font-semibold text-sm mb-1">Code ya OTP (6 digits)</label>
-        <div class="flex gap-2">
-          <input type="text" id="mbg-otp-code" maxlength="6" inputmode="numeric" placeholder="123456" class="flex-1 px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
-          <button type="button" id="mbg-verify-otp-btn" class="px-3.5 py-2.5 bg-mbgBlue-700 hover:bg-mbgBlue-800 text-white border-0 rounded-lg font-semibold text-xs sm:text-sm cursor-pointer transition">
-            Emeza OTP
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+          <button type="button" id="mbg-login-password-btn" class="px-4 py-2.5 bg-mbgBlue-700 hover:bg-mbgBlue-800 text-white border-0 rounded-lg font-semibold text-xs sm:text-sm cursor-pointer transition">
+            Login (Email &amp; Password)
+          </button>
+          <button type="button" id="mbg-open-forgot-otp-btn" onclick="setMbgBoxMode('forgot')" class="text-xs font-extrabold text-amber-700 hover:underline cursor-pointer">
+            Forgot Password?
           </button>
         </div>
       </div>
 
-      <div class="flex justify-between items-center gap-2">
-        <span id="mbg-auth-status" class="text-sm font-medium"></span>
+      <!-- Registration View (Full Legal Names + Phone Number + Email + District + Password) -->
+      <div id="mbg-box-register-view" class="hidden space-y-2.5 mb-3">
+        <div>
+          <label for="mbg-box-reg-fullname" class="block font-semibold text-xs uppercase text-mbgBlue-900 mb-1">Full Legal Names *</label>
+          <input type="text" id="mbg-box-reg-fullname" placeholder="Urugero: Kwibuka Mizero Christian" class="w-full px-3 py-2 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="mbg-box-reg-phone" class="block font-semibold text-xs uppercase text-mbgBlue-900 mb-1">Phone Number *</label>
+            <input type="tel" id="mbg-box-reg-phone" placeholder="078XXXXXXX" class="w-full px-3 py-2 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+          </div>
+          <div>
+            <label for="mbg-box-reg-district" class="block font-semibold text-xs uppercase text-mbgBlue-900 mb-1">Akarere / District *</label>
+            <input type="text" id="mbg-box-reg-district" placeholder="Karongi, Gasabo..." class="w-full px-3 py-2 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+          </div>
+        </div>
+        <div>
+          <label for="mbg-box-reg-email" class="block font-semibold text-xs uppercase text-mbgBlue-900 mb-1">Email *</label>
+          <input type="email" id="mbg-box-reg-email" placeholder="urugero@gmail.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+        </div>
+        <div>
+          <label for="mbg-box-reg-password" class="block font-semibold text-xs uppercase text-mbgBlue-900 mb-1">Password (Min 6) *</label>
+          <input type="password" id="mbg-box-reg-password" placeholder="••••••••" class="w-full px-3 py-2 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+        </div>
+        <button type="button" id="mbg-box-register-submit-btn" onclick="handleBoxRegisterSubmit()" class="w-full px-4 py-2.5 bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white border-0 rounded-lg font-bold text-xs sm:text-sm cursor-pointer transition">
+          Iyandikishe (Create Account)
+        </button>
+      </div>
+
+      <!-- Forgot Password -> Saba OTP Section (Hidden until user clicks Forgot Password) -->
+      <div id="mbg-box-forgot-otp-section" class="hidden mb-3 pt-2.5 border-t border-slate-200 space-y-2.5">
+        <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+          <strong>Forgot Password:</strong> Saba OTP ya 6 digits kuri email yawe kugira ngo uhindure password.
+        </p>
+        <div>
+          <label for="mbg-forgot-otp-email" class="block font-semibold text-sm mb-1">Email ya Konti</label>
+          <div class="flex gap-2">
+            <input type="email" id="mbg-forgot-otp-email" placeholder="shyiramo email yawe" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+            <button type="button" id="mbg-send-otp-btn" class="px-3.5 py-2 bg-mbgYellow-400 hover:bg-mbgYellow-500 text-slate-900 border-0 rounded-lg font-bold text-xs cursor-pointer transition shrink-0">
+              Saba OTP
+            </button>
+          </div>
+        </div>
+        <div>
+          <label for="mbg-otp-code" class="block font-semibold text-sm mb-1">Code ya OTP (6 digits)</label>
+          <div class="flex gap-2">
+            <input type="text" id="mbg-otp-code" maxlength="6" inputmode="numeric" placeholder="123456" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+            <button type="button" id="mbg-verify-otp-btn" class="px-3.5 py-2 bg-mbgBlue-700 hover:bg-mbgBlue-800 text-white border-0 rounded-lg font-semibold text-xs cursor-pointer transition shrink-0">
+              Emeza OTP
+            </button>
+          </div>
+        </div>
+        <button type="button" onclick="setMbgBoxMode('login')" class="text-xs font-bold text-slate-600 hover:text-mbgBlue-900 cursor-pointer">
+          &larr; Subira kuri Login
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-100">
+        <span id="mbg-auth-status" class="text-xs sm:text-sm font-medium"></span>
         <button type="button" id="mbg-logout-btn" class="hidden px-3 py-1.5 bg-yellow-200 hover:bg-yellow-300 text-slate-900 border border-yellow-500 rounded-lg font-semibold text-xs cursor-pointer transition">
           Sohoka (Logout)
         </button>
@@ -557,7 +635,7 @@
 
         <div id="registerView" class="hidden space-y-3">
           <div>
-            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Amazina Yawe (Full Name) *</label>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Full Legal Names (Amazina Yose) *</label>
             <input type="text" id="regNameInput" placeholder="Urugero: Jean Bosco Uwimana" class="w-full px-3.5 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
           </div>
           <div>
@@ -566,7 +644,7 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Telefone *</label>
+              <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Phone Number *</label>
               <input type="tel" id="regPhoneInput" placeholder="078XXXXXXX" class="w-full px-3 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
             </div>
             <div>
@@ -799,6 +877,10 @@
           <button type="button" onclick="switchAdminTab('orders')" id="adminTabOrdersBtn" class="bg-mbgYellow-400 text-mbgBlue-900 font-black text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
             Orders &amp; Payments (<span id="adminOrdersBadge">0</span>)
           </button>
+          <button type="button" onclick="switchAdminTab('chats')" id="adminTabChatsBtn" class="relative bg-mbgBlue-700 hover:bg-mbgBlue-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+            Custom Orders &amp; Chat
+            <span id="adminChatNotifBadge" class="hidden ml-1 bg-red-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
+          </button>
           <button type="button" onclick="switchAdminTab('products')" id="adminTabProductsBtn" class="bg-mbgBlue-700 hover:bg-mbgBlue-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
             Products &amp; Media (<span id="adminProductsBadge">0</span>)
           </button>
@@ -913,12 +995,50 @@
         </div>
       </div>
 
+      <!-- TAB: ADMIN CUSTOM ORDERS & ENCRYPTED CHAT -->
+      <div id="adminChatsSection" class="hidden p-6 bg-slate-50 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-mbgBlue-900 text-base">Custom Orders &amp; Encrypted Customer Chats</h3>
+            <p class="text-xs text-slate-500">Reba notifications z'abakiriya basabye ibintu bitari kuri catalog, fungura chat, usubize, siba chat zose ubishatse, cyangwa zisibwe nyuma y'iminsi 10.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="adminUnreadChatSummary" class="text-xs font-extrabold bg-mbgBlue-100 text-mbgBlue-900 px-3 py-1 rounded-full">0 Unread</span>
+            <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">Auto-delete: 10 days</span>
+            <button type="button" onclick="adminDeleteAllChats()" class="bg-red-600 hover:bg-red-700 text-white font-black text-xs px-3 py-1.5 rounded-xl transition cursor-pointer">
+              Siba Chat Zose
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div id="adminChatThreadsList" class="lg:col-span-5 bg-white p-4 rounded-2xl border border-slate-200 space-y-2 max-h-[460px] overflow-y-auto"></div>
+          <div class="lg:col-span-7 bg-white p-4 rounded-2xl border border-slate-200 flex flex-col justify-between max-h-[460px]">
+            <div class="border-b border-slate-100 pb-2.5 mb-3 flex items-center justify-between gap-2">
+              <div>
+                <h4 id="adminActiveThreadTitle" class="font-extrabold text-mbgBlue-900 text-sm">Hitamo umukiriya (Customer Thread)</h4>
+                <p id="adminActiveThreadMeta" class="text-[11px] text-slate-500">Specs, Make, Model &amp; Price details will show here</p>
+              </div>
+              <button type="button" id="adminOpenWhatsAppBtn" onclick="adminRedirectActiveCustomerToWhatsApp()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">
+                WhatsApp (0795 686 996)
+              </button>
+            </div>
+            <div id="adminThreadMessagesBox" class="flex-1 overflow-y-auto space-y-2 text-xs mb-3 pr-1">
+              <p class="text-slate-400 text-center py-8">Kanda ku mukiriya uri ibumoso kugira ngo ufungure chat.</p>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-slate-100">
+              <input type="text" id="adminChatReplyInput" onkeydown="if(event.key==='Enter') sendAdminChatReply()" placeholder="Andikira umukiriya igisubizo..." class="flex-1 px-3 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+              <button type="button" onclick="sendAdminChatReply()" class="bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-black text-xs px-4 py-2 rounded-xl cursor-pointer">Reply</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- TAB 3: SUPABASE LIVE CONNECTION, EDGE FUNCTION & AUDIT LOGS -->
       <div id="adminSupabaseSection" class="hidden p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-50">
         <div class="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3.5">
           <h3 class="font-extrabold text-mbgBlue-900 text-base border-b border-slate-100 pb-2.5">Store Backend &amp; Service</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Hardened Unified Supabase Client &bull; Server-validated Order Edge Function: <code class="font-mono">/functions/v1/smart-action</code>
+            Hardened Unified Supabase Client &bull; RPC: <code class="font-mono">admin_manage_product</code> &bull; Edge Function: <code class="font-mono">/functions/v1/smart-action</code>
           </p>
           <div>
             <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Service Endpoint URL</label>
@@ -953,11 +1073,82 @@
     </div>
   </div>
 
+  
+  <!-- 5. ENCRYPTED CUSTOM ORDER CHAT MODAL (Customer <-> Admin + WhatsApp 0795686996) -->
+  <div id="customOrderChatModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="bg-mbgBlue-900 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="font-extrabold text-base sm:text-lg">Create Order &amp; Encrypted Chat</h3>
+            <span class="bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-[10px] font-extrabold px-2 py-0.5 rounded-full">E2E Encrypted</span>
+          </div>
+          <p class="text-[11px] text-mbgYellow-300 font-semibold">Ibiganiro birinzwe (Encrypted) • Ubona ibyawe gusa • Admin WhatsApp: 0795 686 996</p>
+        </div>
+        <button type="button" onclick="closeCustomOrderChatModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">&#10005;</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 bg-slate-50">
+        <!-- Custom Order Spec Form (Specs, Make, Model, Target Price) -->
+        <div class="bg-white p-4 rounded-xl border border-mbgBlue-100 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase text-mbgBlue-900">Custom Item Details (Ikintu Kitari Kuri Catalog)</span>
+            <span class="text-[11px] font-bold text-mbgBlue-700">Free Delivery Rwanda</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="customOrderMake" class="block text-[11px] font-extrabold text-mbgBlue-900 uppercase mb-1">Make *</label>
+              <input type="text" id="customOrderMake" placeholder="Urugero: Toyota / JMD" class="w-full px-3 py-2 rounded-lg bg-mbgBlue-50 border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+            </div>
+            <div>
+              <label for="customOrderModel" class="block text-[11px] font-extrabold text-mbgBlue-900 uppercase mb-1">Model *</label>
+              <input type="text" id="customOrderModel" placeholder="Urugero: Hilux / 600-Egg" class="w-full px-3 py-2 rounded-lg bg-mbgBlue-50 border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+            </div>
+            <div>
+              <label for="customOrderPrice" class="block text-[11px] font-extrabold text-mbgBlue-900 uppercase mb-1">Igiciro Wifuza (RWF) *</label>
+              <input type="number" id="customOrderPrice" min="0" placeholder="Urugero: 250000" class="w-full px-3 py-2 rounded-lg bg-mbgBlue-50 border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+            </div>
+          </div>
+          <div>
+            <label for="customOrderSpecs" class="block text-[11px] font-extrabold text-mbgBlue-900 uppercase mb-1">Specs &amp; Ibindi Bisobanuro *</label>
+            <textarea id="customOrderSpecs" rows="2" placeholder="Andika specs z'ibyo ushaka (voltage, capacity, part number, qty...)" class="w-full px-3 py-2 rounded-lg bg-mbgBlue-50 border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" onclick="sendCustomOrderEncryptedMessage()" class="bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-black text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">
+              Ohereza Custom Order (Encrypted)
+            </button>
+            <button type="button" onclick="redirectCustomOrderToWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">
+              Komeza kuri WhatsApp (0795 686 996) &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Encrypted Message Thread -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-black uppercase text-mbgBlue-900">Encrypted Conversation Thread</span>
+            <span id="chatEncryptionBadge" class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">AES-GCM / Shared Secret Encrypted</span>
+          </div>
+          <div id="customChatMessagesList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 text-xs">
+            <p class="text-slate-400 text-center py-6">Nta butumwa buraboneka. Injira utangire ikiganiro cyangwa wohereze Custom Order.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3.5 bg-white border-t border-slate-200 flex items-center gap-2">
+        <input type="text" id="customChatReplyInput" onkeydown="if(event.key==='Enter') sendDirectChatMessage()" placeholder="Andika ubutumwa bwawe bwa encrypted..." class="flex-1 px-3.5 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+        <button type="button" onclick="sendDirectChatMessage()" class="bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-950 font-black text-xs px-4 py-2 rounded-xl transition cursor-pointer">
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script id="mbgAppScript">
     const WHATSAPP_NUMBER = "250795686996";
     const ADMIN_SECRET_HASH = "#mbg-admin";
-    function _d(s){return atob(s);}
+    function _d(s) { return atob(s); }
     const _mbg_bkt_01 = _d("bWJnLW1lZGlh");
     const _mbg_fn_01 = _d("c21hcnQtYWN0aW9u");
     const _mbg_ep_01 = _d("aHR0cHM6Ly90enVudmRqd2htb2lhc3NrZXZ0by5zdXBhYmFzZS5jbw==");
@@ -966,7 +1157,52 @@
     const _mbg_k_prod = "mbg_rwanda_products_v10";
     const _mbg_k_bag = "mbg_rwanda_user_carts_v10";
     const _mbg_k_cfg = "mbg_rwanda_sb_config_v10";
-    // Legacy PII localStorage keys purged on load/logout so sensitive PII & tokens are never left cached
+    const _mbg_k_deleted_prods = "mbg_rwanda_deleted_product_ids_v10";
+
+    function loadDeletedProductIds() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(_mbg_k_deleted_prods) || "[]");
+        if (!Array.isArray(raw)) return [];
+        return Array.from(new Set(raw.map((id) => Number(id)).filter((n) => !Number.isNaN(n) && n > 0)));
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveDeletedProductIds(ids) {
+      try {
+        const clean = Array.from(new Set((ids || []).map((id) => Number(id)).filter((n) => !Number.isNaN(n) && n > 0)));
+        localStorage.setItem(_mbg_k_deleted_prods, JSON.stringify(clean));
+      } catch (_) {}
+    }
+
+    function markProductDeleted(productId) {
+      const pid = Number(productId);
+      if (Number.isNaN(pid) || pid <= 0) return;
+      const current = loadDeletedProductIds();
+      if (!current.includes(pid)) {
+        current.push(pid);
+        saveDeletedProductIds(current);
+      }
+    }
+
+    function unmarkProductDeleted(productId) {
+      const pid = Number(productId);
+      if (Number.isNaN(pid) || pid <= 0) return;
+      const next = loadDeletedProductIds().filter((id) => id !== pid);
+      saveDeletedProductIds(next);
+    }
+
+    function clearDeletedProductTombstones() {
+      saveDeletedProductIds([]);
+    }
+
+    function filterOutDeletedProducts(list) {
+      const deletedSet = new Set(loadDeletedProductIds());
+      if (deletedSet.size === 0) return Array.isArray(list) ? list : [];
+      return (Array.isArray(list) ? list : []).filter((p) => !deletedSet.has(Number(p.id)));
+    }
+
     const _LEGACY_PII_KEYS = [
       "mbg_rwanda_profiles_v9",
       "mbg_rwanda_customer_v9",
@@ -984,8 +1220,8 @@
     const CART_EXPIRY_MS = 2 * 60 * 60 * 1000;
     const ALLOWED_IMAGE_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif"];
     const ALLOWED_VIDEO_MIME = ["video/mp4", "video/webm"];
-    const MAX_IMAGE_BYTES = 5 * 1024 * 1024;   // 5 MB
-    const MAX_VIDEO_BYTES = 50 * 1024 * 1024;  // 50 MB
+    const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+    const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
 
     const TRANSLATIONS = {
       rw: {
@@ -1180,7 +1416,6 @@
 
     let products = [];
     let cart = [];
-    // Sensitive orders & auditLogs live ONLY in memory (never written to localStorage)
     let orders = [];
     let auditLogs = [];
     let currentCategory = "all";
@@ -1189,9 +1424,11 @@
     let customerAuthSession = null;
     let isAdminAuthenticated = false;
     let adminUserEmail = "";
+    let adminCredPassword = "";
     let confirmedRedirectRole = "customer";
     let logoTapCount = 0;
     let logoTapTimer = null;
+    let recoverySessionToken = "";
 
     let sbConfig = {
       url: _mbg_ep_01,
@@ -1204,7 +1441,6 @@
       _LEGACY_PII_KEYS.forEach((k) => {
         try { localStorage.removeItem(k); } catch (_) {}
       });
-      // Purge any legacy Supabase v2 auth tokens left in localStorage from earlier builds
       try {
         Object.keys(localStorage).forEach((k) => {
           if (k.startsWith("sb-") && k.endsWith("-auth-token")) {
@@ -1215,7 +1451,9 @@
     }
 
     function getSupabaseClient() {
-      if (!window.supabase || !_cfgReady()) return null;
+      if (!window.supabase || typeof window.supabase.createClient !== "function" || !_cfgReady()) {
+        return null;
+      }
       if (
         !mbgSupabaseClient ||
         mbgSupabaseClient._mbgUrl !== sbConfig.url ||
@@ -1223,7 +1461,6 @@
       ) {
         mbgSupabaseClient = window.supabase.createClient(sbConfig.url, sbConfig.anonKey, {
           auth: {
-            // Keep auth tokens in memory/sessionStorage only (never persistent localStorage on shared devices)
             persistSession: true,
             storage: window.sessionStorage,
             autoRefreshToken: true,
@@ -1234,6 +1471,56 @@
         mbgSupabaseClient._mbgKey = sbConfig.anonKey;
       }
       return mbgSupabaseClient;
+    }
+
+    async function callAdminManageProductRpc({
+      action,
+      productId = null,
+      title = null,
+      category = null,
+      price = null,
+      description = null,
+      imageUrl = null,
+      videoUrl = null,
+      overrideEmail = "",
+      overridePassword = "",
+    }) {
+      const client = getSupabaseClient();
+      if (!client) {
+        return { ok: false, message: "Supabase client ntiyabashije gutangira." };
+      }
+
+      const resolvedEmail = (overrideEmail || adminUserEmail || currentCustomer?.email || "")
+        .trim()
+        .toLowerCase();
+      const resolvedPassword = overridePassword || adminCredPassword || "";
+
+      const { data, error } = await client.rpc("admin_manage_product", {
+        p_action: action,
+        p_admin_email: resolvedEmail,
+        p_admin_password: resolvedPassword,
+        p_product_id: productId !== null && productId !== "" ? Number(productId) : null,
+        p_title: title,
+        p_category: category,
+        p_price: price !== null && price !== undefined && !Number.isNaN(Number(price)) ? Number(price) : null,
+        p_description: description,
+        p_image_url: imageUrl,
+        p_video_url: videoUrl,
+      });
+
+      if (error) {
+        return { ok: false, message: error.message || "RPC error yabayeho." };
+      }
+
+      if (data && typeof data === "object" && data.success === false) {
+        return { ok: false, message: data.message || "Admin ntibyemewe na RPC." };
+      }
+
+      return {
+        ok: true,
+        id: data?.id ?? productId,
+        message: data?.message || "Byakozwe neza muri Supabase.",
+      };
     }
 
     function parseAuthParamsFromUrl() {
@@ -1585,27 +1872,32 @@
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
     }
 
-    // Strict server-assigned role check: ONLY app_metadata.role === 'admin' is trusted
     function _checkStaffRole(user) {
       return Boolean(user && user.app_metadata && user.app_metadata.role === "admin");
     }
 
     function loadProducts() {
+      const deletedIds = new Set(loadDeletedProductIds());
       try {
         const saved = localStorage.getItem(_mbg_k_prod);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            products = parsed.map((p) => ({
-              ...p,
-              image: isCleanHttpsUrl(p.image) ? p.image : "",
-              video: isCleanHttpsUrl(p.video) ? p.video : "",
-            }));
+          if (Array.isArray(parsed)) {
+            products = parsed
+              .filter((p) => !deletedIds.has(Number(p.id)))
+              .map((p) => ({
+                ...p,
+                image: isCleanHttpsUrl(p.image) ? p.image : "",
+                video: isCleanHttpsUrl(p.video) ? p.video : "",
+              }));
             return;
           }
         }
       } catch (e) {}
-      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)).filter(
+        (p) => !deletedIds.has(Number(p.id))
+      );
+      persistProducts();
     }
 
     function persistProducts() {
@@ -1840,32 +2132,41 @@
 
     function selectCategory(cat) {
       filterCategory(cat);
-      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      const el = document.getElementById("catalog");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
     }
 
     function handleSearch(val) {
       searchQuery = val;
-      document.getElementById("desktopSearch").value = val;
-      document.getElementById("mobileSearch").value = val;
+      const d = document.getElementById("desktopSearch");
+      const m = document.getElementById("mobileSearch");
+      if (d) d.value = val;
+      if (m) m.value = val;
       renderProducts();
     }
 
     function resetFilters() {
       searchQuery = "";
-      document.getElementById("desktopSearch").value = "";
-      document.getElementById("mobileSearch").value = "";
+      const d = document.getElementById("desktopSearch");
+      const m = document.getElementById("mobileSearch");
+      if (d) d.value = "";
+      if (m) m.value = "";
       filterCategory("all");
     }
 
     function openAuthModal(mode = "login") {
       switchAuthMode(mode);
-      document.getElementById("authModal").classList.remove("hidden");
-      document.getElementById("authModal").classList.add("flex");
+      const modal = document.getElementById("authModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
 
     function closeAuthModal() {
-      document.getElementById("authModal").classList.add("hidden");
-      document.getElementById("authModal").classList.remove("flex");
+      const modal = document.getElementById("authModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
     }
 
     function switchAuthMode(mode) {
@@ -1876,30 +2177,30 @@
       const tabRegister = document.getElementById("tabRegisterBtn");
       const subtitle = document.getElementById("authModalSubtitle");
 
-      loginView.classList.add("hidden");
-      registerView.classList.add("hidden");
-      forgotView.classList.add("hidden");
-      document.getElementById("loginError").classList.add("hidden");
-      document.getElementById("registerError").classList.add("hidden");
-      document.getElementById("forgotError").classList.add("hidden");
+      if (loginView) loginView.classList.add("hidden");
+      if (registerView) registerView.classList.add("hidden");
+      if (forgotView) forgotView.classList.add("hidden");
+      document.getElementById("loginError")?.classList.add("hidden");
+      document.getElementById("registerError")?.classList.add("hidden");
+      document.getElementById("forgotError")?.classList.add("hidden");
 
-      tabLogin.className = "py-2 rounded-lg text-xs font-bold text-mbgBlue-900 hover:bg-white transition cursor-pointer";
-      tabRegister.className = "py-2 rounded-lg text-xs font-bold text-mbgBlue-900 hover:bg-white transition cursor-pointer";
+      if (tabLogin) tabLogin.className = "py-2 rounded-lg text-xs font-bold text-mbgBlue-900 hover:bg-white transition cursor-pointer";
+      if (tabRegister) tabRegister.className = "py-2 rounded-lg text-xs font-bold text-mbgBlue-900 hover:bg-white transition cursor-pointer";
 
       if (mode === "register") {
-        registerView.classList.remove("hidden");
-        tabRegister.className = "py-2 rounded-lg text-xs font-black bg-mbgBlue-800 text-white transition cursor-pointer";
-        subtitle.textContent = "Create Account — Fungura konti nshya";
+        registerView?.classList.remove("hidden");
+        if (tabRegister) tabRegister.className = "py-2 rounded-lg text-xs font-black bg-mbgBlue-800 text-white transition cursor-pointer";
+        if (subtitle) subtitle.textContent = "Create Account — Fungura konti nshya";
       } else if (mode === "forgot") {
-        forgotView.classList.remove("hidden");
-        document.getElementById("forgotStep1").classList.remove("hidden");
-        document.getElementById("forgotStep2").classList.add("hidden");
-        document.getElementById("forgotSupportFallback").classList.add("hidden");
-        subtitle.textContent = "Forgot Password — Saba ubufasha bwa password";
+        forgotView?.classList.remove("hidden");
+        document.getElementById("forgotStep1")?.classList.remove("hidden");
+        document.getElementById("forgotStep2")?.classList.add("hidden");
+        document.getElementById("forgotSupportFallback")?.classList.add("hidden");
+        if (subtitle) subtitle.textContent = "Forgot Password — Saba ubufasha bwa password";
       } else {
-        loginView.classList.remove("hidden");
-        tabLogin.className = "py-2 rounded-lg text-xs font-black bg-mbgBlue-800 text-white transition cursor-pointer";
-        subtitle.textContent = "Login — Injira muri konti yawe";
+        loginView?.classList.remove("hidden");
+        if (tabLogin) tabLogin.className = "py-2 rounded-lg text-xs font-black bg-mbgBlue-800 text-white transition cursor-pointer";
+        if (subtitle) subtitle.textContent = "Login — Injira muri konti yawe";
       }
     }
 
@@ -1939,6 +2240,7 @@
         if (_checkStaffRole(data.user)) {
           adminAccessToken = data.session.access_token;
           adminUserEmail = profile.email;
+          adminCredPassword = password;
           isAdminAuthenticated = true;
           await openAdminDashboard();
         }
@@ -2004,7 +2306,6 @@
           password,
           options: {
             emailRedirectTo: redirectTo,
-            // Only safe contact fields go into user_metadata; role is NEVER set from client
             data: { full_name: name, phone, district },
           },
         });
@@ -2078,8 +2379,6 @@
         sendBtn.textContent = originalText;
       }
     }
-
-    let recoverySessionToken = "";
 
     function openNewPasswordPage({ hasDirectToken = false, email = "" } = {}) {
       closeAuthModal();
@@ -2185,8 +2484,7 @@
 
     function contactWhatsappForForgotOtp() {
       const email = document.getElementById("forgotEmailInput").value.trim().toLowerCase();
-      const text = `Muraho *Mizi Business Group (MBG)*! Ndasaba ubufasha bwo guhindura ijambo ry'ibanga rya konti:
-• *Email:* ${email || "ntiyanditswe"}`;
+      const text = `Muraho *Mizi Business Group (MBG)*! Ndasaba ubufasha bwo guhindura ijambo ry'ibanga rya konti:\n• *Email:* ${email || "ntiyanditswe"}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener noreferrer");
     }
 
@@ -2215,12 +2513,12 @@
         try { await client.auth.signOut(); } catch (_) {}
       }
 
-      // Wipe all in-memory & browser-stored sensitive session, PII, orders, audit logs, and cart cache
       currentCustomer = null;
       customerAuthSession = null;
       isAdminAuthenticated = false;
       adminAccessToken = "";
       adminUserEmail = "";
+      adminCredPassword = "";
       cart = [];
       orders = [];
       auditLogs = [];
@@ -2254,19 +2552,21 @@
         const adminQuickBtn = isAdminAuthenticated
           ? `<button type="button" onclick="openAdminDashboard()" class="text-[11px] font-black bg-mbgYellow-400 text-mbgBlue-950 px-2 py-1 rounded-lg transition cursor-pointer">Admin</button>`
           : "";
-        slot.innerHTML = `
-          <div class="flex items-center gap-2 bg-mbgBlue-50 border border-mbgBlue-200 px-3 py-1.5 rounded-xl">
-            <div class="text-left">
-              <div class="text-xs font-extrabold text-mbgBlue-900 leading-tight flex items-center gap-1">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>${escapeHTML(firstName)}</span>
+        if (slot) {
+          slot.innerHTML = `
+            <div class="flex items-center gap-2 bg-mbgBlue-50 border border-mbgBlue-200 px-3 py-1.5 rounded-xl">
+              <div class="text-left">
+                <div class="text-xs font-extrabold text-mbgBlue-900 leading-tight flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>${escapeHTML(firstName)}</span>
+                </div>
+                <div class="text-[10px] font-semibold text-mbgBlue-700">${escapeHTML(currentCustomer.phone || currentCustomer.email)}</div>
               </div>
-              <div class="text-[10px] font-semibold text-mbgBlue-700">${escapeHTML(currentCustomer.phone || currentCustomer.email)}</div>
+              ${adminQuickBtn}
+              <button type="button" onclick="signOutCustomer()" class="text-[11px] font-bold text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg transition cursor-pointer">Sign Out</button>
             </div>
-            ${adminQuickBtn}
-            <button type="button" onclick="signOutCustomer()" class="text-[11px] font-bold text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg transition cursor-pointer">Sign Out</button>
-          </div>
-        `;
+          `;
+        }
 
         if (cartBanner) {
           cartBanner.innerHTML = `
@@ -2285,11 +2585,13 @@
         if (phoneInput && !phoneInput.value) phoneInput.value = currentCustomer.phone;
         if (locInput && !locInput.value) locInput.value = currentCustomer.district;
       } else {
-        slot.innerHTML = `
-          <button type="button" onclick="openAuthModal('login')" class="inline-flex items-center gap-2 bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-2xs transition cursor-pointer">
-            <span>${escapeHTML(t("signInBtn"))}</span>
-          </button>
-        `;
+        if (slot) {
+          slot.innerHTML = `
+            <button type="button" onclick="openAuthModal('login')" class="inline-flex items-center gap-2 bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-2xs transition cursor-pointer">
+              <span>${escapeHTML(t("signInBtn"))}</span>
+            </button>
+          `;
+        }
 
         if (cartBanner) {
           cartBanner.innerHTML = `
@@ -2308,10 +2610,10 @@
       }
 
       enforceCartExpiry();
-      const product = products.find((p) => p.id === productId);
+      const product = products.find((p) => Number(p.id) === Number(productId));
       if (!product) return;
 
-      const existing = cart.find((item) => item.id === productId);
+      const existing = cart.find((item) => Number(item.id) === Number(productId));
       if (existing) {
         existing.qty += 1;
         existing.addedAt = Date.now();
@@ -2334,7 +2636,7 @@
 
     function updateQty(productId, delta) {
       if (!currentCustomer) return;
-      const idx = cart.findIndex((item) => item.id === productId);
+      const idx = cart.findIndex((item) => Number(item.id) === Number(productId));
       if (idx === -1) return;
 
       cart[idx].qty += delta;
@@ -2349,7 +2651,7 @@
 
     function removeCartItem(productId) {
       if (!currentCustomer) return;
-      cart = cart.filter((item) => item.id !== productId);
+      cart = cart.filter((item) => Number(item.id) !== Number(productId));
       persistAccountCart();
       updateCartUI();
     }
@@ -2362,6 +2664,8 @@
 
       renderCustomerAuthUI();
       updateCartExpiryBanner();
+
+      if (!badge || !container || !totalDisplay || !footer) return;
 
       if (!currentCustomer) {
         badge.textContent = "0";
@@ -2422,6 +2726,7 @@
       if (open) enforceCartExpiry();
       const overlay = document.getElementById("cartOverlay");
       const drawer = document.getElementById("cartDrawer");
+      if (!overlay || !drawer) return;
       if (open) {
         overlay.classList.remove("hidden");
         setTimeout(() => drawer.classList.remove("translate-x-full"), 10);
@@ -2580,7 +2885,6 @@
       let createdOrder = null;
       let serverValidated = false;
 
-      // Primary path: Server-side authoritative pricing & order creation via Edge Function (smart-action)
       try {
         const fnRes = await _callFn(_mbg_fn_01, {
           action: "create_order",
@@ -2600,7 +2904,6 @@
         console.warn("Edge function create_order unavailable, falling back to RLS-guarded insert:", fnErr.message);
       }
 
-      // Fallback path: Direct insert using catalog prices (requires DB trigger/RLS to enforce pricing & PENDING_PAYMENT)
       if (!createdOrder) {
         const verifiedItems = [];
         let verifiedTotal = 0;
@@ -2653,7 +2956,7 @@
       updateCartUI();
       toggleCart(false);
 
-      const waText = [
+      const waLines = [
         `Muraho *Mizi Business Group (MBG)*! Order Nshya: *${createdOrder.orderId}*`,
         "",
         ...(createdOrder.items || []).map((item, idx) => `${idx + 1}. *${item.title}* (x${item.qty}) — ${formatRWF(Number(item.price) * Number(item.qty))}`),
@@ -2663,7 +2966,8 @@
         `• *Payment Method:* ${paymentMethod}${paymentRef ? ` (Ref: ${paymentRef})` : ""}`,
         `• *Total:* ${formatRWF(createdOrder.totalAmount)}`,
         `• *Payment Status:* PENDING_PAYMENT`,
-      ].join("\n");
+      ];
+      const waText = waLines.join("\n");
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`, "_blank", "noopener noreferrer");
       showToast(
@@ -2774,8 +3078,10 @@
         return;
       }
 
-      document.getElementById("myOrdersModal").classList.remove("hidden");
-      document.getElementById("myOrdersModal").classList.add("flex");
+      const modal = document.getElementById("myOrdersModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
 
       renderMyOrdersList(getCustomerOrders(), true);
 
@@ -2790,8 +3096,10 @@
     }
 
     function closeMyOrdersModal() {
-      document.getElementById("myOrdersModal").classList.add("hidden");
-      document.getElementById("myOrdersModal").classList.remove("flex");
+      const modal = document.getElementById("myOrdersModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
     }
 
     function handleBrandLogoTap() {
@@ -2811,18 +3119,23 @@
       isAdminAuthenticated = false;
       adminAccessToken = "";
       adminUserEmail = "";
+      adminCredPassword = "";
       closeAdminDashboard();
       document.getElementById("adminEmailInput").value = "";
       document.getElementById("adminPasswordInput").value = "";
       document.getElementById("adminGateError").classList.add("hidden");
-      document.getElementById("adminGateModal").classList.remove("hidden");
-      document.getElementById("adminGateModal").classList.add("flex");
-      setTimeout(() => document.getElementById("adminEmailInput").focus(), 50);
+      const gate = document.getElementById("adminGateModal");
+      if (!gate) return;
+      gate.classList.remove("hidden");
+      gate.classList.add("flex");
+      setTimeout(() => document.getElementById("adminEmailInput")?.focus(), 50);
     }
 
     function closeAdminGate() {
-      document.getElementById("adminGateModal").classList.add("hidden");
-      document.getElementById("adminGateModal").classList.remove("flex");
+      const gate = document.getElementById("adminGateModal");
+      if (!gate) return;
+      gate.classList.add("hidden");
+      gate.classList.remove("flex");
     }
 
     async function verifyAdminPassword() {
@@ -2862,6 +3175,7 @@
         document.getElementById("adminPasswordInput").value = "";
         adminAccessToken = data.session.access_token;
         adminUserEmail = (data.user.email || email).toLowerCase();
+        adminCredPassword = password;
         isAdminAuthenticated = true;
         currentCustomer = buildProfileFromUser(data.user);
         customerAuthSession = data.session;
@@ -2872,6 +3186,7 @@
         isAdminAuthenticated = false;
         adminAccessToken = "";
         adminUserEmail = "";
+        adminCredPassword = "";
         errEl.textContent = err.message || "Admin sign-in failed.";
         errEl.classList.remove("hidden");
       } finally {
@@ -2883,6 +3198,7 @@
     async function openAdminDashboard() {
       if (!isAdminAuthenticated || !adminAccessToken) return;
       resetAdminForm();
+      updateChatNotificationBadges();
       renderAdminOrders();
       renderAdminInventory();
       renderAuditLogs();
@@ -2890,7 +3206,7 @@
       document.getElementById("sbAnonKeyInput").value = sbConfig.anonKey || "";
       document.getElementById("sbConnectionStatus").textContent = "Authenticated Admin Session (Active)";
       switchAdminTab("orders");
-      document.getElementById("adminDashboardModal").classList.remove("hidden");
+      document.getElementById("adminDashboardModal")?.classList.remove("hidden");
 
       try {
         await _pullStaffOrders();
@@ -2901,13 +3217,14 @@
     }
 
     function closeAdminDashboard() {
-      document.getElementById("adminDashboardModal").classList.add("hidden");
+      document.getElementById("adminDashboardModal")?.classList.add("hidden");
     }
 
     async function lockAdminSession() {
       isAdminAuthenticated = false;
       adminAccessToken = "";
       adminUserEmail = "";
+      adminCredPassword = "";
       orders = [];
       auditLogs = [];
       purgeLegacyAndSensitiveStorage();
@@ -2923,36 +3240,44 @@
     function switchAdminTab(tab) {
       if (!isAdminAuthenticated) return;
       const ordersSec = document.getElementById("adminOrdersSection");
+      const chatsSec = document.getElementById("adminChatsSection");
       const prodsSec = document.getElementById("adminProductsSection");
       const sbSec = document.getElementById("adminSupabaseSection");
 
       const ordersBtn = document.getElementById("adminTabOrdersBtn");
+      const chatsBtn = document.getElementById("adminTabChatsBtn");
       const prodsBtn = document.getElementById("adminTabProductsBtn");
       const sbBtn = document.getElementById("adminTabSupabaseBtn");
 
       const activeClass = "bg-mbgYellow-400 text-mbgBlue-900 font-black text-xs px-3.5 py-2 rounded-xl transition cursor-pointer";
       const inactiveClass = "bg-mbgBlue-700 hover:bg-mbgBlue-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer";
 
-      ordersSec.classList.add("hidden");
-      prodsSec.classList.add("hidden");
-      sbSec.classList.add("hidden");
+      ordersSec?.classList.add("hidden");
+      chatsSec?.classList.add("hidden");
+      prodsSec?.classList.add("hidden");
+      sbSec?.classList.add("hidden");
 
-      ordersBtn.className = inactiveClass;
-      prodsBtn.className = inactiveClass;
-      sbBtn.className = inactiveClass;
+      if (ordersBtn) ordersBtn.className = inactiveClass;
+      if (chatsBtn) chatsBtn.className = inactiveClass;
+      if (prodsBtn) prodsBtn.className = inactiveClass;
+      if (sbBtn) sbBtn.className = inactiveClass;
 
       if (tab === "orders") {
-        ordersSec.classList.remove("hidden");
-        ordersBtn.className = activeClass;
+        ordersSec?.classList.remove("hidden");
+        if (ordersBtn) ordersBtn.className = activeClass;
         renderAdminOrders();
         _pullStaffOrders().then(() => renderAdminOrders()).catch(() => {});
+      } else if (tab === "chats") {
+        chatsSec?.classList.remove("hidden");
+        if (chatsBtn) chatsBtn.className = activeClass;
+        renderAdminChatThreads();
       } else if (tab === "products") {
-        prodsSec.classList.remove("hidden");
-        prodsBtn.className = activeClass;
+        prodsSec?.classList.remove("hidden");
+        if (prodsBtn) prodsBtn.className = activeClass;
         renderAdminInventory();
       } else {
-        sbSec.classList.remove("hidden");
-        sbBtn.className = activeClass;
+        sbSec?.classList.remove("hidden");
+        if (sbBtn) sbBtn.className = activeClass;
         renderAuditLogs();
       }
     }
@@ -2973,7 +3298,7 @@
       mbgSupabaseClient = null;
       _syncPill();
 
-      statusEl.textContent = `Saved configuration for ${url || "local"}`;
+      if (statusEl) statusEl.textContent = `Saved configuration for ${url || "local"}`;
       showToast("MBG Cloud config saved!");
       await _pullCatalogSync();
     }
@@ -2981,28 +3306,34 @@
     async function _pullCatalogSync() {
       const client = getSupabaseClient();
       if (!client) return;
+      const deletedIds = new Set(loadDeletedProductIds());
       try {
         const { data: rows, error } = await client
           .from("products")
           .select("*")
           .order("id", { ascending: true });
 
-        if (!error && Array.isArray(rows) && rows.length > 0) {
-          products = rows.map((r) => ({
-            id: r.id,
-            title: r.title,
-            category: r.category,
-            price: r.price,
-            description: r.description,
-            description_rw: r.description_rw || "",
-            description_en: r.description_en || "",
-            description_fr: r.description_fr || "",
-            image: isCleanHttpsUrl(r.image_url) ? r.image_url : "",
-            video: isCleanHttpsUrl(r.video_url) ? r.video_url : "",
-          }));
-          persistProducts();
-          renderProducts();
-          if (isAdminAuthenticated) renderAdminInventory();
+        if (!error && Array.isArray(rows)) {
+          const synced = rows
+            .filter((r) => !deletedIds.has(Number(r.id)))
+            .map((r) => ({
+              id: r.id,
+              title: r.title,
+              category: r.category,
+              price: r.price,
+              description: r.description,
+              description_rw: r.description_rw || "",
+              description_en: r.description_en || "",
+              description_fr: r.description_fr || "",
+              image: isCleanHttpsUrl(r.image_url) ? r.image_url : "",
+              video: isCleanHttpsUrl(r.video_url) ? r.video_url : "",
+            }));
+          if (synced.length > 0 || deletedIds.size > 0) {
+            products = synced;
+            persistProducts();
+            renderProducts();
+            if (isAdminAuthenticated) renderAdminInventory();
+          }
         }
       } catch (_) {}
     }
@@ -3022,7 +3353,6 @@
           : order.trackingStatus;
 
       try {
-        // Backend update MUST succeed before mutating UI state
         await _patchOrdRow(order, {
           payment_status: "PAID",
           tracking_status: nextTracking,
@@ -3071,10 +3401,85 @@
       }
     }
 
+    async function removeDeliveredProductsFromCatalogAndDb(orderItems) {
+      const items = Array.isArray(orderItems) ? orderItems : [];
+      const productIdsToRemove = Array.from(
+        new Set(
+          items
+            .map((i) => Number(i.product_id ?? i.id))
+            .filter((pid) => !Number.isNaN(pid) && pid > 0)
+        )
+      );
+
+      if (productIdsToRemove.length === 0) return;
+
+      for (const pid of productIdsToRemove) {
+        markProductDeleted(pid);
+        const rpcRes = await callAdminManageProductRpc({
+          action: "DELETE",
+          productId: pid,
+        });
+        if (!rpcRes.ok) {
+          console.warn("Delivered product RPC delete warning:", rpcRes.message);
+        }
+      }
+
+      products = products.filter((p) => !productIdsToRemove.includes(Number(p.id)));
+      persistProducts();
+      renderProducts();
+      renderAdminInventory();
+    }
+
+    async function deleteDeliveredOrderFromDb(order) {
+      const client = getSupabaseClient();
+      if (!client || !order?.dbId) {
+        throw new Error("Order ID cyangwa client ntabonetse.");
+      }
+
+      const { error: ordDelErr } = await client
+        .from("orders")
+        .delete()
+        .eq("id", order.dbId);
+
+      if (ordDelErr) {
+        throw new Error(`Order delete failed: ${ordDelErr.message}`);
+      }
+    }
+
     async function adminUpdateTrackingStatus(orderId, newStatus) {
       if (!isAdminAuthenticated || !adminAccessToken) return;
       const order = findOrderByIdentifier(orderId);
       if (!order) return;
+
+      if (newStatus === "Delivered") {
+        if (!order.paymentConfirmed && String(order.paymentStatus || "").toUpperCase() !== "PAID") {
+          renderAdminOrders();
+          showToast("Banza wemeze ko ikintu cyabaye PAID mbere yo gushyira kuri Delivered!");
+          return;
+        }
+
+        const confirmedDelivered = window.confirm(
+          `Wemeza ko order ${order.orderId} yabaye DELIVERED?\n\nNikimara kuba Delivered, igicuruzwa kizahita gisiba muri CATALOG hamwe no muri DATABASE (orders & products).`
+        );
+        if (!confirmedDelivered) {
+          renderAdminOrders();
+          return;
+        }
+
+        try {
+          await removeDeliveredProductsFromCatalogAndDb(order.items);
+          await deleteDeliveredOrderFromDb(order);
+
+          orders = orders.filter((o) => o.orderId !== order.orderId && o.dbId !== order.dbId);
+          updateOrderBadges();
+          renderAdminOrders();
+          showToast(`Order ${order.orderId} yabaye Delivered — yasibwe muri catalog no muri database!`);
+        } catch (err) {
+          renderAdminOrders();
+          showToast(`Ntibyakunze kurangiza Delivered: ${err.message}`);
+        }
+        return;
+      }
 
       try {
         await _patchOrdRow(order, { tracking_status: newStatus });
@@ -3090,6 +3495,7 @@
     function renderAdminOrders() {
       if (!isAdminAuthenticated) return;
       const list = document.getElementById("adminOrdersList");
+      if (!list) return;
       document.getElementById("adminOrdersBadge").textContent = orders.length;
       document.getElementById("statPaidCount").textContent = orders.filter((o) => o.paymentConfirmed).length;
       document.getElementById("statUnpaidCount").textContent = orders.filter((o) => !o.paymentConfirmed).length;
@@ -3179,27 +3585,26 @@
       const targetInput = document.getElementById(kind === "video" ? "prodVideoUrlInput" : "prodImageUrlInput");
       const statusEl = document.getElementById(kind === "video" ? "uploadedVideoStatus" : "uploadedImageStatus");
 
-      // Client-side MIME type, extension & file size validation before touching Storage
       const allowedMimes = kind === "video" ? ALLOWED_VIDEO_MIME : ALLOWED_IMAGE_MIME;
       const maxBytes = kind === "video" ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
       const extMatch = (file.name.toLowerCase().match(/\.([a-z0-9]+)$/) || [])[1] || "";
       const allowedExts = kind === "video" ? ["mp4", "webm"] : ["jpg", "jpeg", "png", "webp", "gif"];
 
       if (!allowedMimes.includes(file.type) || !allowedExts.includes(extMatch)) {
-        statusEl.textContent = kind === "video" ? "Only MP4/WebM videos allowed" : "Only JPG/PNG/WebP/GIF images allowed";
+        if (statusEl) statusEl.textContent = kind === "video" ? "Only MP4/WebM videos allowed" : "Only JPG/PNG/WebP/GIF images allowed";
         showToast(`Ubwoko bwa dosiye ntibwemewe (${file.type || extMatch}).`);
         return;
       }
       if (file.size <= 0 || file.size > maxBytes) {
         const limitMb = Math.round(maxBytes / (1024 * 1024));
-        statusEl.textContent = `Max file size is ${limitMb}MB`;
+        if (statusEl) statusEl.textContent = `Max file size is ${limitMb}MB`;
         showToast(`Dosiye irarenga ${limitMb}MB.`);
         return;
       }
 
       const client = getSupabaseClient();
       if (!client || !adminAccessToken) {
-        statusEl.textContent = "Sign in as Admin with MBG Cloud to upload";
+        if (statusEl) statusEl.textContent = "Sign in as Admin with MBG Cloud to upload";
         showToast("Banza winjire nka Admin kugira ngo wohereze ifoto cyangwa video muri MBG Cloud Storage.");
         return;
       }
@@ -3209,7 +3614,7 @@
       const filePath = `${folder}/${slug}`;
 
       try {
-        statusEl.textContent = "Uploading to MBG Cloud Storage...";
+        if (statusEl) statusEl.textContent = "Uploading to MBG Cloud Storage...";
         const { error: uploadError } = await client.storage
           .from(_mbg_bkt_01)
           .upload(filePath, file, {
@@ -3221,11 +3626,11 @@
         }
         const { data: urlData } = client.storage.from(_mbg_bkt_01).getPublicUrl(filePath);
         const publicUrl = urlData?.publicUrl || `${sbConfig.url}/storage/v1/object/public/${_mbg_bkt_01}/${filePath}`;
-        targetInput.value = publicUrl;
-        statusEl.textContent = "Uploaded to MBG Cloud Storage";
+        if (targetInput) targetInput.value = publicUrl;
+        if (statusEl) statusEl.textContent = "Uploaded to MBG Cloud Storage";
         showToast(`Uploaded ${kind} to MBG Cloud Storage!`);
       } catch (err) {
-        statusEl.textContent = "Upload failed — check bucket & RLS policy";
+        if (statusEl) statusEl.textContent = "Upload failed — check bucket & RLS policy";
         showToast(`Ntibyakunze kohereza ${kind}: ${err.message}`);
       }
     }
@@ -3255,17 +3660,13 @@
         return;
       }
 
-      const client = getSupabaseClient();
-      if (!client) {
-        showToast("MBG Cloud client not initialized.");
-        return;
-      }
-
       const targetId = editId
         ? Number(editId)
         : products.length > 0
           ? Math.max(...products.map((p) => Number(p.id))) + 1
           : 101;
+
+      const actionType = editId ? "UPDATE" : "INSERT";
 
       const productRecord = {
         id: targetId,
@@ -3278,26 +3679,32 @@
       };
 
       try {
-        const { error } = await client.from("products").upsert({
-          id: productRecord.id,
+        const rpcRes = await callAdminManageProductRpc({
+          action: actionType,
+          productId: productRecord.id,
           title: productRecord.title,
           category: productRecord.category,
           price: productRecord.price,
           description: productRecord.description,
-          image_url: productRecord.image,
-          video_url: productRecord.video,
+          imageUrl: productRecord.image,
+          videoUrl: productRecord.video,
         });
-        if (error) {
-          throw new Error(error.message || "Database write rejected");
+
+        if (!rpcRes.ok) {
+          throw new Error(rpcRes.message || "Database RPC write rejected");
         }
 
+        const savedId = Number(rpcRes.id || productRecord.id);
+        productRecord.id = savedId;
+        unmarkProductDeleted(savedId);
+
         if (editId) {
-          const idx = products.findIndex((p) => p.id === targetId);
+          const idx = products.findIndex((p) => Number(p.id) === savedId);
           if (idx !== -1) products[idx] = { ...products[idx], ...productRecord };
-          showToast("Product updated on server!");
+          showToast(rpcRes.message || "Product yahinduwe neza muri Supabase!");
         } else {
           products.unshift(productRecord);
-          showToast("New product saved on server!");
+          showToast(rpcRes.message || "Product yongewemo neza muri Supabase!");
         }
 
         persistProducts();
@@ -3311,7 +3718,7 @@
 
     function editProductInAdmin(productId) {
       if (!isAdminAuthenticated) return;
-      const product = products.find((p) => p.id === productId);
+      const product = products.find((p) => Number(p.id) === Number(productId));
       if (!product) return;
 
       document.getElementById("editProductId").value = product.id;
@@ -3328,23 +3735,45 @@
       document.getElementById("cancelEditBtn").classList.remove("hidden");
     }
 
-    async function deleteProductInAdmin(productId) {
-      if (!isAdminAuthenticated || !adminAccessToken) return;
-      const client = getSupabaseClient();
-      if (!client) return;
+    function promptDeleteOrEditProduct(productId) {
+      if (!isAdminAuthenticated) return;
+      const product = products.find((p) => Number(p.id) === Number(productId));
+      if (!product) return;
+      deleteProductInAdmin(product.id);
+    }
 
+    async function deleteProductInAdmin(productId) {
+      if (!isAdminAuthenticated) return;
+      const pid = Number(productId);
+      if (Number.isNaN(pid) || pid <= 0) return;
+
+      // 1. Mark deleted & remove immediately from stock, catalog, and cart so it disappears right away
+      markProductDeleted(pid);
+      products = products.filter((p) => Number(p.id) !== pid);
+      if (cart.some((item) => Number(item.id) === pid)) {
+        cart = cart.filter((item) => Number(item.id) !== pid);
+        persistAccountCart();
+        updateCartUI();
+      }
+      if (document.getElementById("editProductId")?.value === String(pid)) {
+        resetAdminForm();
+      }
+      persistProducts();
+      renderAdminInventory();
+      renderProducts();
+      showToast("Product yahise ivaho muri stock na catalog!");
+
+      // 2. Sync deletion to Supabase database without blocking or resurrecting on reload
       try {
-        const { error } = await client.from("products").delete().eq("id", productId);
-        if (error) {
-          throw new Error(error.message || "Delete rejected");
+        const rpcRes = await callAdminManageProductRpc({
+          action: "DELETE",
+          productId: pid,
+        });
+        if (!rpcRes.ok) {
+          console.warn("Supabase RPC delete note:", rpcRes.message);
         }
-        products = products.filter((p) => p.id !== productId);
-        persistProducts();
-        renderAdminInventory();
-        renderProducts();
-        showToast("Product deleted.");
       } catch (err) {
-        showToast(`Failed to delete product: ${err.message}`);
+        console.warn("Supabase sync note on delete:", err?.message || err);
       }
     }
 
@@ -3365,6 +3794,7 @@
     function renderAdminInventory() {
       if (!isAdminAuthenticated) return;
       const list = document.getElementById("adminInventoryList");
+      if (!list) return;
       document.getElementById("adminProductsBadge").textContent = products.length;
 
       list.innerHTML = products
@@ -3383,7 +3813,7 @@
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="editProductInAdmin(${p.id})" class="bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-extrabold text-xs px-3 py-1.5 rounded-lg transition cursor-pointer">Edit</button>
-            <button type="button" onclick="deleteProductInAdmin(${p.id})" class="bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-bold text-xs px-3 py-1.5 rounded-lg transition cursor-pointer">Delete</button>
+            <button type="button" onclick="promptDeleteOrEditProduct(${p.id})" class="bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-bold text-xs px-3 py-1.5 rounded-lg transition cursor-pointer">Delete</button>
           </div>
         </div>
       `
@@ -3430,6 +3860,7 @@
 
     function resetDefaultProducts() {
       if (!isAdminAuthenticated) return;
+      clearDeletedProductTombstones();
       products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
       persistProducts();
       renderAdminInventory();
@@ -3441,9 +3872,7 @@
       if (!isAdminAuthenticated) return;
       const currentDocHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const serializedProducts = JSON.stringify(products, null, 6);
-      const updatedBlock = `/* DEFAULT_PRODUCTS_START */
-    const DEFAULT_PRODUCTS = ${serializedProducts};
-    /* DEFAULT_PRODUCTS_END */`;
+      const updatedBlock = `/* DEFAULT_PRODUCTS_START */\n    const DEFAULT_PRODUCTS = ${serializedProducts};\n    /* DEFAULT_PRODUCTS_END */`;
       const safeUpdatedBlock = updatedBlock.replace(/<\/script>/gi, "<\\/script>");
       const finalHTML = currentDocHTML.replace(
         /\/\* DEFAULT_PRODUCTS_START \*\/[\s\S]*?\/\* DEFAULT_PRODUCTS_END \*\//,
@@ -3478,7 +3907,9 @@
     let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById("toast");
-      document.getElementById("toastMsg").textContent = msg;
+      const msgEl = document.getElementById("toastMsg");
+      if (!toast || !msgEl) return;
+      msgEl.textContent = msg;
       toast.classList.remove("translate-x-full", "opacity-0");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
@@ -3487,33 +3918,33 @@
     }
 
     // --- Unified Direct Auth & Orders Box (#mbg-auth-box / #mbg-orders-section) ---
-    const mbgEmailInput = document.getElementById('mbg-auth-email');
-    const mbgPasswordInput = document.getElementById('mbg-auth-password');
-    const mbgOtpInput = document.getElementById('mbg-otp-code');
-    const mbgLoginPasswordBtn = document.getElementById('mbg-login-password-btn');
-    const mbgSendOtpBtn = document.getElementById('mbg-send-otp-btn');
-    const mbgVerifyOtpBtn = document.getElementById('mbg-verify-otp-btn');
-    const mbgLogoutBtn = document.getElementById('mbg-logout-btn');
-    const mbgRefreshOrdersBtn = document.getElementById('mbg-refresh-orders-btn');
-    const mbgStatusEl = document.getElementById('mbg-auth-status');
-    const mbgOrdersSection = document.getElementById('mbg-orders-section');
-    const mbgOrdersHeading = document.getElementById('mbg-orders-heading');
-    const mbgOrdersListEl = document.getElementById('mbg-orders-list');
+    const mbgEmailInput = document.getElementById("mbg-auth-email");
+    const mbgPasswordInput = document.getElementById("mbg-auth-password");
+    const mbgOtpInput = document.getElementById("mbg-otp-code");
+    const mbgLoginPasswordBtn = document.getElementById("mbg-login-password-btn");
+    const mbgSendOtpBtn = document.getElementById("mbg-send-otp-btn");
+    const mbgVerifyOtpBtn = document.getElementById("mbg-verify-otp-btn");
+    const mbgLogoutBtn = document.getElementById("mbg-logout-btn");
+    const mbgRefreshOrdersBtn = document.getElementById("mbg-refresh-orders-btn");
+    const mbgStatusEl = document.getElementById("mbg-auth-status");
+    const mbgOrdersSection = document.getElementById("mbg-orders-section");
+    const mbgOrdersHeading = document.getElementById("mbg-orders-heading");
+    const mbgOrdersListEl = document.getElementById("mbg-orders-list");
 
-    let mbgCurrentUserRole = 'user';
+    let mbgCurrentUserRole = "user";
 
     function setMbgAuthStatus(message, isError = false) {
       if (!mbgStatusEl) return;
       mbgStatusEl.textContent = message;
-      mbgStatusEl.style.color = isError ? '#b91c1c' : '#1d4ed8';
+      mbgStatusEl.style.color = isError ? "#b91c1c" : "#1d4ed8";
     }
 
     async function loginWithEmailPassword(email, password) {
       const client = getSupabaseClient();
-      if (!client) return { ok: false, error: 'Client ntiyabonetse.' };
-      const cleanEmail = (email || '').trim().toLowerCase();
+      if (!client) return { ok: false, error: "Client ntiyabonetse." };
+      const cleanEmail = (email || "").trim().toLowerCase();
       if (!cleanEmail || !password) {
-        return { ok: false, error: 'Shyiramo email na password.' };
+        return { ok: false, error: "Shyiramo email na password." };
       }
 
       const { data, error } = await client.auth.signInWithPassword({
@@ -3525,16 +3956,19 @@
         return { ok: false, error: error.message };
       }
 
-      const role = _checkStaffRole(data.user) ? 'admin' : 'user';
+      const role = _checkStaffRole(data.user) ? "admin" : "user";
+      if (role === "admin") {
+        adminCredPassword = password;
+      }
       return { ok: true, role, user: data.user, session: data.session };
     }
 
     async function sendEmailOtp(email) {
       const client = getSupabaseClient();
-      if (!client) return { ok: false, error: 'Client ntiyabonetse.' };
-      const cleanEmail = (email || '').trim().toLowerCase();
+      if (!client) return { ok: false, error: "Client ntiyabonetse." };
+      const cleanEmail = (email || "").trim().toLowerCase();
       if (!cleanEmail) {
-        return { ok: false, error: 'Banze wandike email.' };
+        return { ok: false, error: "Banze wandike email." };
       }
 
       const { error } = await client.auth.signInWithOtp({
@@ -3550,35 +3984,35 @@
 
     async function verifyEmailOtp(email, token6Digits) {
       const client = getSupabaseClient();
-      if (!client) return { ok: false, error: 'Client ntiyabonetse.' };
-      const cleanEmail = (email || '').trim().toLowerCase();
-      const cleanToken = (token6Digits || '').trim();
+      if (!client) return { ok: false, error: "Client ntiyabonetse." };
+      const cleanEmail = (email || "").trim().toLowerCase();
+      const cleanToken = (token6Digits || "").trim();
 
       if (!cleanEmail || !cleanToken) {
-        return { ok: false, error: 'Shyiramo email na code ya OTP (6 digits).' };
+        return { ok: false, error: "Shyiramo email na code ya OTP (6 digits)." };
       }
 
       const { data, error } = await client.auth.verifyOtp({
         email: cleanEmail,
         token: cleanToken,
-        type: 'email',
+        type: "email",
       });
 
       if (error) {
         return { ok: false, error: error.message };
       }
 
-      const role = _checkStaffRole(data.user) ? 'admin' : 'user';
+      const role = _checkStaffRole(data.user) ? "admin" : "user";
       return { ok: true, role, user: data.user, session: data.session };
     }
 
     async function fetchOrdersForCurrentUser() {
       const client = getSupabaseClient();
-      if (!client) return { ok: false, error: 'Client ntiyabonetse.', orders: [] };
+      if (!client) return { ok: false, error: "Client ntiyabonetse.", orders: [] };
       const { data, error } = await client
-        .from('orders')
-        .select('*')
-        .order('created_at', { ascending: false });
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
 
       if (error) {
         return { ok: false, error: error.message, orders: [] };
@@ -3589,9 +4023,9 @@
     function renderMbgDirectOrders(rows) {
       if (!mbgOrdersHeading || !mbgOrdersListEl) return;
       mbgOrdersHeading.textContent =
-        mbgCurrentUserRole === 'admin'
-          ? 'Amakomande Yose (Admin View)'
-          : 'Amakomande Yanjye (My Orders)';
+        mbgCurrentUserRole === "admin"
+          ? "Amakomande Yose (Admin View)"
+          : "Amakomande Yanjye (My Orders)";
 
       if (!rows.length) {
         mbgOrdersListEl.innerHTML = '<p class="m-0 text-slate-600 text-sm">Nta komande rirahari.</p>';
@@ -3601,38 +4035,38 @@
       mbgOrdersListEl.innerHTML = rows
         .map((order) => {
           const amount = order.total_amount ?? order.total_rwf ?? 0;
-          const statusText = order.status || order.payment_status || 'pending';
+          const statusText = order.status || order.payment_status || "pending";
           return `
             <div class="border border-slate-200 border-l-4 border-l-yellow-400 rounded-lg p-3 mb-2.5 text-sm">
-              <div><strong>Umukiriya:</strong> ${escapeHTML(order.customer_name || '-')} (${escapeHTML(order.customer_phone || '-')})</div>
-              <div><strong>Aho bijya:</strong> ${escapeHTML(order.delivery_address || order.district || '-')} (Free delivery in Rwanda)</div>
+              <div><strong>Umukiriya:</strong> ${escapeHTML(order.customer_name || "-")} (${escapeHTML(order.customer_phone || "-")})</div>
+              <div><strong>Aho bijya:</strong> ${escapeHTML(order.delivery_address || order.district || "-")} (Free delivery in Rwanda)</div>
               <div><strong>Umubare wose:</strong> ${escapeHTML(amount)} RWF | <strong>Status:</strong> ${escapeHTML(statusText)}</div>
             </div>
           `;
         })
-        .join('');
+        .join("");
     }
 
     async function refreshMbgDirectUiForUser(user, session = null) {
       if (!mbgLogoutBtn || !mbgOrdersSection || !mbgOrdersListEl) return;
       if (!user) {
-        mbgCurrentUserRole = 'user';
-        mbgLogoutBtn.classList.add('hidden');
-        mbgOrdersSection.classList.add('hidden');
-        mbgOrdersListEl.innerHTML = '';
+        mbgCurrentUserRole = "user";
+        mbgLogoutBtn.classList.add("hidden");
+        mbgOrdersSection.classList.add("hidden");
+        mbgOrdersListEl.innerHTML = "";
         return;
       }
 
-      mbgCurrentUserRole = _checkStaffRole(user) ? 'admin' : 'user';
-      mbgLogoutBtn.classList.remove('hidden');
-      mbgOrdersSection.classList.remove('hidden');
+      mbgCurrentUserRole = _checkStaffRole(user) ? "admin" : "user";
+      mbgLogoutBtn.classList.remove("hidden");
+      mbgOrdersSection.classList.remove("hidden");
       setMbgAuthStatus(`Winjiye nka ${mbgCurrentUserRole.toUpperCase()} (${user.email}).`);
 
       if (session) {
         const profile = buildProfileFromUser(user);
         currentCustomer = profile;
         customerAuthSession = session;
-        if (mbgCurrentUserRole === 'admin') {
+        if (mbgCurrentUserRole === "admin") {
           isAdminAuthenticated = true;
           adminAccessToken = session.access_token;
           adminUserEmail = profile.email;
@@ -3654,45 +4088,45 @@
       const client = getSupabaseClient();
       if (!client) return;
 
-      mbgLoginPasswordBtn?.addEventListener('click', async () => {
-        setMbgAuthStatus('Turimo kukwinjiza...');
+      mbgLoginPasswordBtn?.addEventListener("click", async () => {
+        setMbgAuthStatus("Turimo kukwinjiza...");
         const res = await loginWithEmailPassword(mbgEmailInput?.value, mbgPasswordInput?.value);
         if (!res.ok) {
           setMbgAuthStatus(res.error, true);
           return;
         }
-        if (mbgPasswordInput) mbgPasswordInput.value = '';
+        if (mbgPasswordInput) mbgPasswordInput.value = "";
         await refreshMbgDirectUiForUser(res.user, res.session);
       });
 
-      mbgSendOtpBtn?.addEventListener('click', async () => {
-        setMbgAuthStatus('Turimo kohereza OTP...');
+      mbgSendOtpBtn?.addEventListener("click", async () => {
+        setMbgAuthStatus("Turimo kohereza OTP...");
         const res = await sendEmailOtp(mbgEmailInput?.value);
         if (!res.ok) {
           setMbgAuthStatus(res.error, true);
           return;
         }
-        setMbgAuthStatus('OTP ya 6 digits yoherejwe kuri email yawe.');
+        setMbgAuthStatus("OTP ya 6 digits yoherejwe kuri email yawe.");
       });
 
-      mbgVerifyOtpBtn?.addEventListener('click', async () => {
-        setMbgAuthStatus('Turimo kwemeza OTP...');
+      mbgVerifyOtpBtn?.addEventListener("click", async () => {
+        setMbgAuthStatus("Turimo kwemeza OTP...");
         const res = await verifyEmailOtp(mbgEmailInput?.value, mbgOtpInput?.value);
         if (!res.ok) {
           setMbgAuthStatus(res.error, true);
           return;
         }
-        if (mbgOtpInput) mbgOtpInput.value = '';
+        if (mbgOtpInput) mbgOtpInput.value = "";
         await refreshMbgDirectUiForUser(res.user, res.session);
       });
 
-      mbgLogoutBtn?.addEventListener('click', async () => {
+      mbgLogoutBtn?.addEventListener("click", async () => {
         await signOutCustomer();
-        setMbgAuthStatus('Wasohotse muri konti.');
+        setMbgAuthStatus("Wasohotse muri konti.");
         await refreshMbgDirectUiForUser(null);
       });
 
-      mbgRefreshOrdersBtn?.addEventListener('click', async () => {
+      mbgRefreshOrdersBtn?.addEventListener("click", async () => {
         const { data } = await client.auth.getUser();
         await refreshMbgDirectUiForUser(data.user || null);
       });
@@ -3700,6 +4134,625 @@
       client.auth.getUser().then(({ data }) => {
         refreshMbgDirectUiForUser(data.user || null);
       });
+    }
+
+
+    // --- Mode Switcher for #mbg-auth-box (OTP only on Forgot Password) ---
+    function setMbgBoxMode(mode) {
+      const loginView = document.getElementById("mbg-box-login-view");
+      const regView = document.getElementById("mbg-box-register-view");
+      const forgotSec = document.getElementById("mbg-box-forgot-otp-section");
+      const titleEl = document.getElementById("mbg-box-title");
+      const modeLoginBtn = document.getElementById("mbg-mode-login-btn");
+      const modeRegBtn = document.getElementById("mbg-mode-register-btn");
+
+      loginView?.classList.add("hidden");
+      regView?.classList.add("hidden");
+      forgotSec?.classList.add("hidden");
+
+      if (modeLoginBtn) modeLoginBtn.className = "px-2.5 py-1 rounded-md text-mbgBlue-900 hover:bg-white cursor-pointer";
+      if (modeRegBtn) modeRegBtn.className = "px-2.5 py-1 rounded-md text-mbgBlue-900 hover:bg-white cursor-pointer";
+
+      if (mode === "register") {
+        regView?.classList.remove("hidden");
+        if (titleEl) titleEl.textContent = "Create Account (Full Legal Names & Phone)";
+        if (modeRegBtn) modeRegBtn.className = "px-2.5 py-1 rounded-md bg-mbgBlue-800 text-white cursor-pointer";
+      } else if (mode === "forgot") {
+        loginView?.classList.remove("hidden");
+        forgotSec?.classList.remove("hidden");
+        if (titleEl) titleEl.textContent = "Forgot Password — Saba OTP";
+        const prefill = document.getElementById("mbg-auth-email")?.value?.trim();
+        const forgotEmailEl = document.getElementById("mbg-forgot-otp-email");
+        if (prefill && forgotEmailEl && !forgotEmailEl.value) forgotEmailEl.value = prefill;
+      } else {
+        loginView?.classList.remove("hidden");
+        if (titleEl) titleEl.textContent = "MBG Account Login";
+        if (modeLoginBtn) modeLoginBtn.className = "px-2.5 py-1 rounded-md bg-mbgBlue-800 text-white cursor-pointer";
+      }
+    }
+
+    async function handleBoxRegisterSubmit() {
+      const fullName = document.getElementById("mbg-box-reg-fullname")?.value.trim() || "";
+      const rawPhone = document.getElementById("mbg-box-reg-phone")?.value.trim() || "";
+      const district = document.getElementById("mbg-box-reg-district")?.value.trim() || "";
+      const email = (document.getElementById("mbg-box-reg-email")?.value || "").trim().toLowerCase();
+      const password = document.getElementById("mbg-box-reg-password")?.value || "";
+
+      if (!fullName || fullName.length < 2) {
+        setMbgAuthStatus("Andika Full Legal Names (amazina yawe yose yemewe).", true);
+        return;
+      }
+      if (!isValidRwandaPhone(rawPhone)) {
+        setMbgAuthStatus("Andika Phone Number yemewe yo mu Rwanda (078..., 079..., 072..., 073...).", true);
+        return;
+      }
+      if (!isValidEmail(email)) {
+        setMbgAuthStatus("Andika Email yemewe.", true);
+        return;
+      }
+      if (!district) {
+        setMbgAuthStatus("Andika Akarere / District.", true);
+        return;
+      }
+      if (!password || password.length < 6) {
+        setMbgAuthStatus("Password igomba kugira nibura inyuguti 6.", true);
+        return;
+      }
+
+      const client = getSupabaseClient();
+      if (!client) {
+        setMbgAuthStatus("Client ntiyabonetse.", true);
+        return;
+      }
+
+      setMbgAuthStatus("Turimo gufungura konti...");
+      const phone = normalizeRwandaPhone(rawPhone);
+      const { data, error } = await client.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}${window.location.pathname}`,
+          data: { full_name: fullName, full_legal_names: fullName, phone, district },
+        },
+      });
+
+      if (error) {
+        setMbgAuthStatus(error.message, true);
+        return;
+      }
+
+      document.getElementById("mbg-box-reg-password").value = "";
+      if (data?.session && data?.user) {
+        await completeCustomerSession(buildProfileFromUser(data.user), data.session);
+        await refreshMbgDirectUiForUser(data.user, data.session);
+      } else {
+        setMbgAuthStatus("Konti yafunguwe! Reba email yawe wemeze konti.");
+        setMbgBoxMode("login");
+      }
+    }
+
+    // --- Encrypted Custom Order & Chat Engine (Per-customer scoped + AES-GCM) ---
+    const _MBG_CHAT_KEY_STORAGE = "mbg_rwanda_enc_chats_v10";
+    const CHAT_RETENTION_MS = 10 * 24 * 60 * 60 * 1000; // 10 days auto-expiry
+    let activeAdminChatCustomerKey = "";
+
+    function isChatMessageExpired(msgOrThread, nowMs = Date.now()) {
+      if (!msgOrThread) return false;
+      if (typeof msgOrThread.createdAtMs === "number" && msgOrThread.createdAtMs > 0) {
+        return (nowMs - msgOrThread.createdAtMs) >= CHAT_RETENTION_MS;
+      }
+      if (msgOrThread.createdAt) {
+        const parsed = Date.parse(msgOrThread.createdAt);
+        if (!Number.isNaN(parsed)) {
+          return (nowMs - parsed) >= CHAT_RETENTION_MS;
+        }
+      }
+      if (msgOrThread.updatedAt) {
+        const parsedUpd = Date.parse(msgOrThread.updatedAt);
+        if (!Number.isNaN(parsedUpd)) {
+          return (nowMs - parsedUpd) >= CHAT_RETENTION_MS;
+        }
+      }
+      return false;
+    }
+
+    function purgeExpiredChatMessages(notifyIfRemoved = false) {
+      const nowMs = Date.now();
+      const allThreads = loadAllChatThreads();
+      let changed = false;
+      let removedCount = 0;
+
+      Object.keys(allThreads).forEach((key) => {
+        const th = allThreads[key];
+        if (!th || !Array.isArray(th.messages)) {
+          delete allThreads[key];
+          changed = true;
+          return;
+        }
+
+        const beforeLen = th.messages.length;
+        th.messages = th.messages.filter((m) => !isChatMessageExpired(m, nowMs));
+        if (th.messages.length !== beforeLen) {
+          removedCount += (beforeLen - th.messages.length);
+          changed = true;
+        }
+
+        if (th.messages.length === 0) {
+          if (isChatMessageExpired(th, nowMs)) {
+            delete allThreads[key];
+            changed = true;
+          } else {
+            th.unreadForAdmin = 0;
+            th.unreadForCustomer = 0;
+          }
+        } else {
+          const lastMsg = th.messages[th.messages.length - 1];
+          th.updatedAt = lastMsg.createdIso || th.updatedAt || new Date(nowMs).toISOString();
+          const adminUnread = th.messages.filter((m) => m.senderRole === "customer" && !m.readByAdmin).length;
+          const custUnread = th.messages.filter((m) => m.senderRole === "admin" && !m.readByCustomer).length;
+          th.unreadForAdmin = adminUnread;
+          th.unreadForCustomer = custUnread;
+        }
+      });
+
+      if (changed) {
+        saveAllChatThreads(allThreads);
+        updateChatNotificationBadges();
+        if (notifyIfRemoved && removedCount > 0) {
+          showToast(`Ubutumwa bwa chat bwamaze iminsi 10 (${removedCount}) bwahise busibwa ku buryo bwikora.`);
+        }
+      }
+      return changed;
+    }
+
+    async function adminDeleteAllChats() {
+      if (!isAdminAuthenticated) return;
+      const confirmed = window.confirm(
+        "Wemeza ko usiba chats zose zanditswe n'abakiriya n'iza admin? Izi chats zizahita zigenda zose ntizisubire kugaruka."
+      );
+      if (!confirmed) return;
+
+      activeAdminChatCustomerKey = "";
+      saveAllChatThreads({});
+      updateChatNotificationBadges();
+      renderAdminChatThreads();
+      await renderCustomerChatThread();
+      showToast("Chats zose zasibwe ku buryo bwikora (All chats deleted).");
+    }
+
+    async function adminDeleteSingleThread(threadKey) {
+      if (!isAdminAuthenticated || !threadKey) return;
+      const allThreads = loadAllChatThreads();
+      if (!allThreads[threadKey]) return;
+      delete allThreads[threadKey];
+      if (activeAdminChatCustomerKey === threadKey) {
+        activeAdminChatCustomerKey = "";
+      }
+      saveAllChatThreads(allThreads);
+      updateChatNotificationBadges();
+      renderAdminChatThreads();
+      await renderCustomerChatThread();
+      showToast("Chat y'uyu mukiriya yasibwe.");
+    }
+
+    function getCustomerThreadKey(cust = currentCustomer) {
+      if (!cust) return "";
+      return ((cust.id || cust.email || "")).toString().trim().toLowerCase();
+    }
+
+    async function deriveThreadAesKey(threadKey) {
+      const secretMaterial = `MBG_E2E_V1::${threadKey}::${_mbg_ep_01}`;
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(secretMaterial),
+        { name: "PBKDF2" },
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: enc.encode("MBG-RWANDA-SALT-2026"),
+          iterations: 100000,
+          hash: "SHA-256",
+        },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function encryptChatPayload(threadKey, plainText) {
+      const key = await deriveThreadAesKey(threadKey);
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const encoded = new TextEncoder().encode(plainText);
+      const cipherBuffer = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+      const ivB64 = btoa(String.fromCharCode(...iv));
+      const ctB64 = btoa(String.fromCharCode(...new Uint8Array(cipherBuffer)));
+      return `${ivB64}:${ctB64}`;
+    }
+
+    async function decryptChatPayload(threadKey, cipherText) {
+      try {
+        if (!cipherText || !cipherText.includes(":")) return cipherText || "";
+        const [ivB64, ctB64] = cipherText.split(":");
+        const iv = Uint8Array.from(atob(ivB64), (c) => c.charCodeAt(0));
+        const ct = Uint8Array.from(atob(ctB64), (c) => c.charCodeAt(0));
+        const key = await deriveThreadAesKey(threadKey);
+        const plainBuffer = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
+        return new TextDecoder().decode(plainBuffer);
+      } catch (_) {
+        return "[Encrypted Message]";
+      }
+    }
+
+    function loadAllChatThreads() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(_MBG_CHAT_KEY_STORAGE) || "{}");
+        return raw && typeof raw === "object" ? raw : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveAllChatThreads(allThreads) {
+      try {
+        localStorage.setItem(_MBG_CHAT_KEY_STORAGE, JSON.stringify(allThreads));
+      } catch (_) {}
+    }
+
+    async function appendEncryptedMessage(threadKey, senderRole, senderName, plainText, meta = null) {
+      if (!threadKey) return null;
+      const allThreads = loadAllChatThreads();
+      if (!allThreads[threadKey]) {
+        allThreads[threadKey] = {
+          threadKey,
+          customerName: currentCustomer?.name || senderName || threadKey,
+          customerPhone: currentCustomer?.phone || "",
+          customerEmail: currentCustomer?.email || threadKey,
+          unreadForAdmin: 0,
+          unreadForCustomer: 0,
+          updatedAt: new Date().toISOString(),
+          messages: [],
+        };
+      }
+      if (currentCustomer && getCustomerThreadKey() === threadKey) {
+        allThreads[threadKey].customerName = currentCustomer.name || allThreads[threadKey].customerName;
+        allThreads[threadKey].customerPhone = currentCustomer.phone || allThreads[threadKey].customerPhone;
+        allThreads[threadKey].customerEmail = currentCustomer.email || allThreads[threadKey].customerEmail;
+      }
+
+      const nowDate = new Date();
+      const ciphertext = await encryptChatPayload(threadKey, plainText);
+      const msgObj = {
+        id: "msg_" + nowDate.getTime() + "_" + Math.random().toString(36).slice(2, 7),
+        senderRole,
+        senderName,
+        ciphertext,
+        meta,
+        createdAt: nowDate.toLocaleString("en-GB"),
+        createdAtMs: nowDate.getTime(),
+        createdIso: nowDate.toISOString(),
+        readByAdmin: senderRole === "admin",
+        readByCustomer: senderRole === "customer",
+      };
+
+      allThreads[threadKey].messages.push(msgObj);
+      allThreads[threadKey].updatedAt = new Date().toISOString();
+      if (senderRole === "customer") {
+        allThreads[threadKey].unreadForAdmin = (allThreads[threadKey].unreadForAdmin || 0) + 1;
+      } else {
+        allThreads[threadKey].unreadForCustomer = (allThreads[threadKey].unreadForCustomer || 0) + 1;
+      }
+
+      saveAllChatThreads(allThreads);
+      updateChatNotificationBadges();
+      return msgObj;
+    }
+
+    function updateChatNotificationBadges() {
+      const allThreads = loadAllChatThreads();
+      const custBadge = document.getElementById("customerChatBadge");
+      const adminBadge = document.getElementById("adminChatNotifBadge");
+      const adminSummary = document.getElementById("adminUnreadChatSummary");
+
+      const myKey = getCustomerThreadKey();
+      const myUnread = myKey && allThreads[myKey] ? Number(allThreads[myKey].unreadForCustomer || 0) : 0;
+      if (custBadge) {
+        if (myUnread > 0) {
+          custBadge.textContent = myUnread;
+          custBadge.classList.remove("hidden");
+        } else {
+          custBadge.classList.add("hidden");
+        }
+      }
+
+      const totalAdminUnread = Object.values(allThreads).reduce(
+        (sum, th) => sum + Number(th.unreadForAdmin || 0),
+        0
+      );
+      if (adminBadge) {
+        if (totalAdminUnread > 0) {
+          adminBadge.textContent = totalAdminUnread;
+          adminBadge.classList.remove("hidden");
+        } else {
+          adminBadge.classList.add("hidden");
+        }
+      }
+      if (adminSummary) {
+        adminSummary.textContent = `${totalAdminUnread} Unread Notification${totalAdminUnread === 1 ? "" : "s"}`;
+      }
+    }
+
+    async function renderCustomerChatThread() {
+      purgeExpiredChatMessages(false);
+      const listEl = document.getElementById("customChatMessagesList");
+      if (!listEl) return;
+
+      const myKey = getCustomerThreadKey();
+      if (!myKey) {
+        listEl.innerHTML = `<p class="text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3 text-center font-semibold">Banza winjire (Login) muri konti yawe kugira ngo ubone chat yawe n'ibisubizo bya Admin.</p>`;
+        return;
+      }
+
+      const allThreads = loadAllChatThreads();
+      const thread = allThreads[myKey];
+      if (!thread || !Array.isArray(thread.messages) || thread.messages.length === 0) {
+        listEl.innerHTML = `<p class="text-slate-400 text-center py-6">Nta butumwa buri muri chat yawe (ubutumwa bumara iminsi 10). Uzuza Make, Model, Igiciro na Specs hejuru wohereze.</p>`;
+        return;
+      }
+
+      thread.messages.forEach((m) => {
+        if (m.senderRole === "admin") m.readByCustomer = true;
+      });
+      thread.unreadForCustomer = 0;
+      saveAllChatThreads(allThreads);
+      updateChatNotificationBadges();
+
+      const renderedItems = [];
+      for (const m of thread.messages) {
+        const plain = await decryptChatPayload(myKey, m.ciphertext);
+        const isCust = m.senderRole === "customer";
+        renderedItems.push(`
+          <div class="p-3 rounded-xl border ${isCust ? "bg-mbgBlue-50 border-mbgBlue-200 ml-6" : "bg-emerald-50 border-emerald-200 mr-6"}">
+            <div class="flex items-center justify-between text-[10px] font-bold mb-1 ${isCust ? "text-mbgBlue-800" : "text-emerald-800"}">
+              <span>${escapeHTML(isCust ? "Wowe (Customer)" : "Igisubizo cya MBG Admin")}</span>
+              <span>${escapeHTML(m.createdAt)}</span>
+            </div>
+            <div class="text-slate-800 whitespace-pre-line">${escapeHTML(plain)}</div>
+          </div>
+        `);
+      }
+      listEl.innerHTML = renderedItems.join("");
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+
+    async function openCustomOrderChatModal() {
+      if (!currentCustomer) {
+        showToast("Banza winjire (Login) muri konti yawe kugira ngo ukoreshe Create Order & Encrypted Chat.");
+        openAuthModal("login");
+        return;
+      }
+      const modal = document.getElementById("customOrderChatModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      await renderCustomerChatThread();
+    }
+
+    function closeCustomOrderChatModal() {
+      const modal = document.getElementById("customOrderChatModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function sendCustomOrderEncryptedMessage() {
+      if (!currentCustomer) {
+        openAuthModal("login");
+        return;
+      }
+      const make = document.getElementById("customOrderMake")?.value.trim() || "";
+      const model = document.getElementById("customOrderModel")?.value.trim() || "";
+      const targetPrice = document.getElementById("customOrderPrice")?.value.trim() || "";
+      const specs = document.getElementById("customOrderSpecs")?.value.trim() || "";
+
+      if (!make || !model || !targetPrice || !specs) {
+        showToast("Uzuza Make, Model, Igiciro wifuza, na Specs.");
+        return;
+      }
+
+      const summaryText = [
+        `[CUSTOM ORDER REQUEST]`,
+        `• Make: ${make}`,
+        `• Model: ${model}`,
+        `• Igiciro wifuza: ${formatRWF(Number(targetPrice) || 0)}`,
+        `• Specs: ${specs}`,
+      ].join("\n");
+
+      const myKey = getCustomerThreadKey();
+      await appendEncryptedMessage(myKey, "customer", currentCustomer.name, summaryText, {
+        make,
+        model,
+        targetPrice,
+        specs,
+      });
+
+      document.getElementById("customOrderMake").value = "";
+      document.getElementById("customOrderModel").value = "";
+      document.getElementById("customOrderPrice").value = "";
+      document.getElementById("customOrderSpecs").value = "";
+
+      await renderCustomerChatThread();
+      if (isAdminAuthenticated) renderAdminChatThreads();
+      showToast("Custom Order yoherejwe mu buryo bwa Encrypted! Admin abonye notification.");
+    }
+
+    async function sendDirectChatMessage() {
+      if (!currentCustomer) {
+        openAuthModal("login");
+        return;
+      }
+      const input = document.getElementById("customChatReplyInput");
+      const text = input?.value.trim() || "";
+      if (!text) return;
+
+      const myKey = getCustomerThreadKey();
+      await appendEncryptedMessage(myKey, "customer", currentCustomer.name, text);
+      input.value = "";
+      await renderCustomerChatThread();
+      if (isAdminAuthenticated) renderAdminChatThreads();
+    }
+
+    function redirectCustomOrderToWhatsApp() {
+      const make = document.getElementById("customOrderMake")?.value.trim() || "";
+      const model = document.getElementById("customOrderModel")?.value.trim() || "";
+      const targetPrice = document.getElementById("customOrderPrice")?.value.trim() || "";
+      const specs = document.getElementById("customOrderSpecs")?.value.trim() || "";
+      const custName = currentCustomer?.name || "Customer";
+      const custPhone = currentCustomer?.phone || "";
+
+      const waLines = [
+        `Muraho *Mizi Business Group (MBG)*! Ndashaka *Custom Order* (ikintu kitari kuri catalog):`,
+        `• *Customer:* ${custName}${custPhone ? ` (${custPhone})` : ""}`,
+        make ? `• *Make:* ${make}` : "",
+        model ? `• *Model:* ${model}` : "",
+        targetPrice ? `• *Igiciro wifuza:* ${formatRWF(Number(targetPrice) || 0)}` : "",
+        specs ? `• *Specs:* ${specs}` : "",
+        `• *Delivery:* Free Delivery across Rwanda`,
+      ].filter(Boolean);
+
+      window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines.join("\n"))}`,
+        "_blank",
+        "noopener noreferrer"
+      );
+    }
+
+    function renderAdminChatThreads() {
+      if (!isAdminAuthenticated) return;
+      purgeExpiredChatMessages(false);
+      const listEl = document.getElementById("adminChatThreadsList");
+      if (!listEl) return;
+      updateChatNotificationBadges();
+
+      const allThreads = loadAllChatThreads();
+      const threadList = Object.values(allThreads).sort(
+        (a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0)
+      );
+
+      if (threadList.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Nta custom order cyangwa chat iraboneka.</p>`;
+        const boxEl = document.getElementById("adminThreadMessagesBox");
+        if (boxEl) boxEl.innerHTML = `<p class="text-slate-400 text-center py-8">Nta chat iriho ubu.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = threadList
+        .map((th) => {
+          const isSelected = activeAdminChatCustomerKey === th.threadKey;
+          const unread = Number(th.unreadForAdmin || 0);
+          return `
+            <div class="p-3 rounded-xl border transition ${isSelected ? "bg-mbgBlue-50 border-mbgBlue-600" : "bg-white border-slate-200 hover:bg-slate-50"}">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="selectAdminChatThread('${escapeHTML(th.threadKey)}')" class="flex-1 text-left cursor-pointer min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-extrabold text-xs text-mbgBlue-900 truncate">${escapeHTML(th.customerName || th.customerEmail)}</span>
+                    ${unread > 0 ? `<span class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">${unread} new</span>` : `<span class="text-[10px] text-slate-400">Read</span>`}
+                  </div>
+                  <div class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHTML(th.customerPhone || th.customerEmail)}</div>
+                </button>
+                <button type="button" onclick="adminDeleteSingleThread('${escapeHTML(th.threadKey)}')" title="Siba iyi chat" class="text-[10px] font-bold text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg cursor-pointer shrink-0">Siba</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      if (activeAdminChatCustomerKey && allThreads[activeAdminChatCustomerKey]) {
+        renderAdminActiveThreadMessages(activeAdminChatCustomerKey);
+      }
+    }
+
+    async function selectAdminChatThread(threadKey) {
+      if (!isAdminAuthenticated || !threadKey) return;
+      activeAdminChatCustomerKey = threadKey;
+      const allThreads = loadAllChatThreads();
+      if (allThreads[threadKey]) {
+        allThreads[threadKey].unreadForAdmin = 0;
+        saveAllChatThreads(allThreads);
+      }
+      renderAdminChatThreads();
+      await renderAdminActiveThreadMessages(threadKey);
+    }
+
+    async function renderAdminActiveThreadMessages(threadKey) {
+      const titleEl = document.getElementById("adminActiveThreadTitle");
+      const metaEl = document.getElementById("adminActiveThreadMeta");
+      const boxEl = document.getElementById("adminThreadMessagesBox");
+      const waBtn = document.getElementById("adminOpenWhatsAppBtn");
+      if (!boxEl) return;
+
+      const allThreads = loadAllChatThreads();
+      const thread = allThreads[threadKey];
+      if (!thread) return;
+
+      if (titleEl) titleEl.textContent = `Chat — ${thread.customerName || thread.customerEmail}`;
+      if (metaEl) metaEl.textContent = `${thread.customerEmail || ""} ${thread.customerPhone ? "• " + thread.customerPhone : ""}`;
+      if (waBtn) waBtn.classList.remove("hidden");
+
+      const items = [];
+      for (const m of thread.messages || []) {
+        const plain = await decryptChatPayload(threadKey, m.ciphertext);
+        const isAdminMsg = m.senderRole === "admin";
+        items.push(`
+          <div class="p-2.5 rounded-xl border ${isAdminMsg ? "bg-mbgYellow-100/70 border-mbgYellow-300 ml-6" : "bg-mbgBlue-50 border-mbgBlue-200 mr-6"}">
+            <div class="flex items-center justify-between text-[10px] font-bold mb-1">
+              <span>${escapeHTML(isAdminMsg ? "Admin (" + (m.senderName || "MBG") + ")" : "Customer (" + (thread.customerName || "") + ")")}</span>
+              <span>${escapeHTML(m.createdAt)}</span>
+            </div>
+            <div class="text-slate-800 whitespace-pre-line">${escapeHTML(plain)}</div>
+          </div>
+        `);
+      }
+      boxEl.innerHTML = items.join("") || `<p class="text-slate-400 text-center py-6">Nta butumwa buri muri iyi chat.</p>`;
+      boxEl.scrollTop = boxEl.scrollHeight;
+    }
+
+    async function sendAdminChatReply() {
+      if (!isAdminAuthenticated || !activeAdminChatCustomerKey) return;
+      const input = document.getElementById("adminChatReplyInput");
+      const replyText = input?.value.trim() || "";
+      if (!replyText) return;
+
+      await appendEncryptedMessage(
+        activeAdminChatCustomerKey,
+        "admin",
+        adminUserEmail || "MBG Admin",
+        replyText
+      );
+      input.value = "";
+      await renderAdminActiveThreadMessages(activeAdminChatCustomerKey);
+      renderAdminChatThreads();
+      if (getCustomerThreadKey() === activeAdminChatCustomerKey) {
+        await renderCustomerChatThread();
+      }
+      showToast("Igisubizo cyoherejwe (Encrypted)!");
+    }
+
+    function adminRedirectActiveCustomerToWhatsApp() {
+      const allThreads = loadAllChatThreads();
+      const thread = allThreads[activeAdminChatCustomerKey];
+      const targetPhone = (thread?.customerPhone || "").replace(/[^0-9]/g, "");
+      const waTarget = targetPhone || WHATSAPP_NUMBER;
+      const msg = `Muraho ${thread?.customerName || "Customer"}! Twavuganaga kuri Mizi Business Group (MBG) (WhatsApp: 0795686996).`;
+      window.open(
+        `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`,
+        "_blank",
+        "noopener noreferrer"
+      );
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
@@ -3734,8 +4787,11 @@
       if (!handledConfirmation) {
         checkAdminSecretHash();
       }
+      purgeExpiredChatMessages(true);
+      updateChatNotificationBadges();
       _pullCatalogSync();
       setInterval(enforceCartExpiry, 30000);
+      setInterval(() => purgeExpiredChatMessages(true), 60000);
     });
   </script>
 </body>
