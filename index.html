@@ -1,1 +1,3744 @@
+<!DOCTYPE html>
+<html lang="rw" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://tzunvdjwhmoiasskevto.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; media-src 'self' https:; connect-src 'self' https://tzunvdjwhmoiasskevto.supabase.co wss://tzunvdjwhmoiasskevto.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>MBG | Mizi Business Group - Incubators, Auto Tools &amp; Poultry Rwanda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            mbgBlue: {
+              950: '#051E47',
+              900: '#082E6B',
+              800: '#0D47A1',
+              700: '#1565C0',
+              600: '#1976D2',
+              100: '#E3F2FD',
+              50: '#F4F8FE',
+            },
+            mbgYellow: {
+              500: '#FFB300',
+              400: '#FFC107',
+              300: '#FFD54F',
+              100: '#FFF8E1',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #1565C0; border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-mbgYellow-400 selection:text-mbgBlue-900">
 
+  <!-- Email Confirmed Banner (Appears immediately on Supabase email confirmation redirect) -->
+  <div id="emailConfirmedBanner" class="hidden bg-emerald-900 text-white border-b-2 border-mbgYellow-400 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <span class="bg-mbgYellow-400 text-mbgBlue-950 font-black text-xs px-3 py-1 rounded-full uppercase shrink-0">
+          Email Confirmed
+        </span>
+        <div>
+          <p id="emailConfirmedTitle" class="text-sm font-extrabold text-white">Email confirmed — Konti yawe yemejwe!</p>
+          <p id="emailConfirmedSub" class="text-xs text-emerald-100">Urashobora guhita ujya muri konti yawe nonaha.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="emailConfirmedActionBtn"
+          type="button"
+          onclick="goToConfirmedAccount()"
+          class="bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-950 font-black text-xs px-4 py-2 rounded-xl shadow-sm transition cursor-pointer"
+        >
+          Jya muri Konti Yanjye
+        </button>
+        <button
+          type="button"
+          onclick="dismissEmailConfirmedBanner()"
+          class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer"
+        >
+          &#10005;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-mbgBlue-900 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-mbgBlue-700">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center">
+      <div class="flex items-center gap-2 font-bold tracking-wide">
+        <span class="bg-mbgYellow-400 text-mbgBlue-900 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase">100% FREE</span>
+        <span data-i18n="topBannerText">FREE DELIVERY ACROSS RWANDA &bull; Kugeza ibicuruzwa aho uri ku buntu!</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a
+          href="https://wa.me/250795686996?text=Muraho%20Mizi%20Business%20Group!%20Ndashaka%20ibisobanuro%20ku%20bicuruzwa%20byanyu."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-mbgYellow-300 hover:text-white font-semibold transition"
+        >
+          WhatsApp: +250 795 686 996
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3 gap-3">
+
+        <!-- Brand Logo (5 quick taps opens Admin Access Gate) -->
+        <div
+          id="brandLogoTrigger"
+          onclick="handleBrandLogoTap()"
+          class="flex items-center gap-3 shrink-0 group cursor-pointer select-none"
+          title="Mizi Business Group (MBG)"
+        >
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-mbgBlue-800 to-mbgBlue-600 flex items-center justify-center shadow-md border-2 border-mbgYellow-400 group-hover:scale-105 transition">
+            <span class="text-mbgYellow-400 font-black text-lg tracking-tighter">MBG</span>
+          </div>
+          <div>
+            <div class="font-extrabold text-mbgBlue-900 text-base sm:text-lg leading-tight tracking-tight">MIZI BUSINESS GROUP</div>
+            <div class="text-[11px] font-semibold text-mbgBlue-600 uppercase tracking-wider">Poultry &bull; Incubators &bull; Auto Tools</div>
+          </div>
+        </div>
+
+        <!-- Desktop Search Input -->
+        <div class="hidden lg:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <input
+              type="text"
+              id="desktopSearch"
+              oninput="handleSearch(this.value)"
+              placeholder="Shakisha 400-egg incubator, STC-1000, OBD2, inkoko..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-mbgBlue-50 border border-mbgBlue-100 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white transition"
+            />
+            <svg class="w-4 h-4 text-mbgBlue-700 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Header Controls: Language Switcher, My Orders, Sign In, Cart -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <div id="lang-switcher" class="hidden sm:inline-flex items-center gap-1 rounded-xl border border-mbgBlue-200 bg-mbgBlue-50 p-1">
+            <button type="button" data-lang-btn="rw" class="rounded-lg px-2.5 py-1 text-xs font-extrabold transition cursor-pointer">RW</button>
+            <button type="button" data-lang-btn="en" class="rounded-lg px-2.5 py-1 text-xs font-extrabold transition cursor-pointer">EN</button>
+            <button type="button" data-lang-btn="fr" class="rounded-lg px-2.5 py-1 text-xs font-extrabold transition cursor-pointer">FR</button>
+          </div>
+
+          <button
+            type="button"
+            onclick="openMyOrdersModal()"
+            class="inline-flex items-center gap-1.5 bg-mbgBlue-50 hover:bg-mbgBlue-100 text-mbgBlue-900 border border-mbgBlue-200 font-bold text-xs sm:text-sm px-3 py-2.5 rounded-xl transition cursor-pointer"
+          >
+            <span data-i18n="myOrdersBtn">My Orders</span>
+            <span id="customerOrderBadge" class="hidden bg-mbgBlue-800 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+
+          <div id="authHeaderSlot">
+            <button
+              type="button"
+              onclick="openAuthModal('login')"
+              class="inline-flex items-center gap-2 bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-xs transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-mbgYellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <span data-i18n="signInBtn">Sign In</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleCart(true)"
+            class="relative inline-flex items-center gap-2 bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline" data-i18n="cartBtn">Cart</span>
+            <span id="cartBadge" class="bg-mbgBlue-900 text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile & Tablet Search + Language Row -->
+      <div class="pb-3 lg:hidden flex items-center gap-2">
+        <div class="relative flex-1">
+          <input
+            type="text"
+            id="mobileSearch"
+            oninput="handleSearch(this.value)"
+            placeholder="Shakisha incubator, thermostat, OBD2, inkoko..."
+            class="w-full pl-9 pr-4 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-100 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white"
+          />
+          <svg class="w-4 h-4 text-mbgBlue-700 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+        </div>
+        <div class="sm:hidden inline-flex items-center gap-0.5 rounded-xl border border-mbgBlue-200 bg-mbgBlue-50 p-1 shrink-0">
+          <button type="button" data-lang-btn="rw" class="rounded-lg px-2 py-1 text-[11px] font-extrabold cursor-pointer">RW</button>
+          <button type="button" data-lang-btn="en" class="rounded-lg px-2 py-1 text-[11px] font-extrabold cursor-pointer">EN</button>
+          <button type="button" data-lang-btn="fr" class="rounded-lg px-2 py-1 text-[11px] font-extrabold cursor-pointer">FR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-mbgBlue-900 via-mbgBlue-800 to-mbgBlue-700 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-mbgYellow-400/20 border border-mbgYellow-400/60 text-mbgYellow-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">
+            <span class="w-2.5 h-2.5 rounded-full bg-mbgYellow-400 animate-ping"></span>
+            <span data-i18n="heroBadge">FREE DELIVERY ACROSS RWANDA</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+            Egg Incubators, DIY Parts, Poultry &amp; <span class="text-mbgYellow-400">Automotive Tools</span>
+          </h1>
+
+          <p class="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="heroSubtitle">
+            Murakaza neza muri Mizi Business Group (MBG). Tubagezaho incubator zikoresha amashanyarazi na solar (12V DC / AC), ibikoresho byo kuzikora, imishwi y'inkoko, n'ibikoresho bigezweho by'imodoka — tukabikugezaho ku buntu mu Rwanda hose!
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a
+              href="#catalog"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-extrabold px-7 py-3.5 rounded-xl shadow-lg shadow-mbgBlue-950/40 transition transform hover:-translate-y-0.5 text-sm sm:text-base"
+            >
+              <span data-i18n="heroOrderCta">Order Now / Reba Ibicuruzwa</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" /></svg>
+            </a>
+            <button
+              type="button"
+              onclick="openMyOrdersModal()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold px-6 py-3.5 rounded-xl transition text-sm sm:text-base cursor-pointer"
+            >
+              <span data-i18n="heroTrackCta">Track My Orders</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Clickable Category Cards -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 sm:gap-4">
+          <div onclick="selectCategory('Incubators')" class="cursor-pointer bg-white text-slate-800 p-4 sm:p-5 rounded-2xl shadow-xl border-b-4 border-mbgYellow-400 hover:-translate-y-1 transition">
+            <h3 class="font-extrabold text-mbgBlue-900 text-sm sm:text-base">Incubators</h3>
+            <p class="text-xs text-slate-500 mt-1">120 to 400-Egg 12V DC / AC automatic machines</p>
+          </div>
+
+          <div onclick="selectCategory('Incubator Parts')" class="cursor-pointer bg-white text-slate-800 p-4 sm:p-5 rounded-2xl shadow-xl border-b-4 border-mbgYellow-400 hover:-translate-y-1 transition">
+            <h3 class="font-extrabold text-mbgBlue-900 text-sm sm:text-base">Incubator Parts</h3>
+            <p class="text-xs text-slate-500 mt-1">STC-1000, W1209, misting pumps &amp; egg trays</p>
+          </div>
+
+          <div onclick="selectCategory('Auto Tools')" class="cursor-pointer bg-white text-slate-800 p-4 sm:p-5 rounded-2xl shadow-xl border-b-4 border-mbgYellow-400 hover:-translate-y-1 transition">
+            <h3 class="font-extrabold text-mbgBlue-900 text-sm sm:text-base">Auto Tools</h3>
+            <p class="text-xs text-slate-500 mt-1">OBD2 scanners, digital calipers &amp; wrench kits</p>
+          </div>
+
+          <div onclick="selectCategory('Poultry')" class="cursor-pointer bg-white text-slate-800 p-4 sm:p-5 rounded-2xl shadow-xl border-b-4 border-mbgYellow-400 hover:-translate-y-1 transition">
+            <h3 class="font-extrabold text-mbgBlue-900 text-sm sm:text-base">Poultry (Inkoko)</h3>
+            <p class="text-xs text-slate-500 mt-1">Day-old Kuroiler &amp; Sasso chicks</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-mbgBlue-700 bg-mbgBlue-50 px-3 py-1 rounded-full">MBG Rwanda Catalog</span>
+          <span id="backendSyncPill" class="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">MBG Verified Store</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-mbgBlue-900 mt-2" data-i18n="catalogHeading">Ibicuruzwa Byacu (Featured Products)</h2>
+        <p class="text-slate-500 text-sm mt-1" data-i18n="catalogSubheading">
+          Injira (Login) cyangwa ufungure konti (Create Account) ushyire ibicuruzwa muri Cart (ibikwa amasaha 2) — FREE DELIVERY ACROSS RWANDA!
+        </p>
+      </div>
+
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-cat="all" onclick="filterCategory('all')" class="cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mbgBlue-800 text-white shadow-sm transition cursor-pointer">All Products</button>
+        <button type="button" data-cat="Incubators" onclick="filterCategory('Incubators')" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mbgBlue-50 text-mbgBlue-900 hover:bg-mbgYellow-400 transition cursor-pointer">Incubators</button>
+        <button type="button" data-cat="Incubator Parts" onclick="filterCategory('Incubator Parts')" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mbgBlue-50 text-mbgBlue-900 hover:bg-mbgYellow-400 transition cursor-pointer">Incubator Parts</button>
+        <button type="button" data-cat="Auto Tools" onclick="filterCategory('Auto Tools')" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mbgBlue-50 text-mbgBlue-900 hover:bg-mbgYellow-400 transition cursor-pointer">Auto Tools</button>
+        <button type="button" data-cat="Poultry" onclick="filterCategory('Poultry')" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mbgBlue-50 text-mbgBlue-900 hover:bg-mbgYellow-400 transition cursor-pointer">Poultry (Inkoko)</button>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+    <div id="emptyState" class="hidden text-center py-16 bg-mbgBlue-50 rounded-2xl border border-mbgBlue-100">
+      <h3 class="text-lg font-extrabold text-mbgBlue-900">Nta gicuruzwa kibonetse</h3>
+      <p class="text-sm text-slate-600 mt-1 mb-5">Gerageza gushakisha irindi jambo cyangwa utubaze kuri WhatsApp ibyo wifuza byose.</p>
+      <button type="button" onclick="resetFilters()" class="bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">Erekana Ibicuruzwa Byose</button>
+    </div>
+
+    <!-- Akarima ka Login (Email + Password cyangwa 6-digit OTP) -->
+    <section id="mbg-auth-box" class="max-w-md mx-auto mt-12 p-5 border-2 border-mbgBlue-700 rounded-2xl bg-white text-slate-900 shadow-sm">
+      <h3 class="mt-0 text-lg font-extrabold text-mbgBlue-800">MBG Account Login</h3>
+
+      <div class="mb-3">
+        <label for="mbg-auth-email" class="block font-semibold text-sm mb-1">Email</label>
+        <input type="email" id="mbg-auth-email" placeholder="shyiramo email yawe" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+      </div>
+
+      <!-- Login na Password -->
+      <div id="mbg-password-group" class="mb-3">
+        <label for="mbg-auth-password" class="block font-semibold text-sm mb-1">Password</label>
+        <input type="password" id="mbg-auth-password" placeholder="shyiramo password yawe" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg box-border text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+      </div>
+
+      <div class="flex gap-2 flex-wrap mb-3.5">
+        <button type="button" id="mbg-login-password-btn" class="px-3.5 py-2.5 bg-mbgBlue-700 hover:bg-mbgBlue-800 text-white border-0 rounded-lg font-semibold text-xs sm:text-sm cursor-pointer transition">
+          Login (Email &amp; Password)
+        </button>
+
+        <button type="button" id="mbg-send-otp-btn" class="px-3.5 py-2.5 bg-mbgYellow-400 hover:bg-mbgYellow-500 text-slate-900 border-0 rounded-lg font-bold text-xs sm:text-sm cursor-pointer transition">
+          Ohereza 6-Digit OTP
+        </button>
+      </div>
+
+      <!-- Kwemeza 6-Digit OTP -->
+      <div class="mb-3 pt-2.5 border-t border-slate-200">
+        <label for="mbg-otp-code" class="block font-semibold text-sm mb-1">Code ya OTP (6 digits)</label>
+        <div class="flex gap-2">
+          <input type="text" id="mbg-otp-code" maxlength="6" inputmode="numeric" placeholder="123456" class="flex-1 px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+          <button type="button" id="mbg-verify-otp-btn" class="px-3.5 py-2.5 bg-mbgBlue-700 hover:bg-mbgBlue-800 text-white border-0 rounded-lg font-semibold text-xs sm:text-sm cursor-pointer transition">
+            Emeza OTP
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center gap-2">
+        <span id="mbg-auth-status" class="text-sm font-medium"></span>
+        <button type="button" id="mbg-logout-btn" class="hidden px-3 py-1.5 bg-yellow-200 hover:bg-yellow-300 text-slate-900 border border-yellow-500 rounded-lg font-semibold text-xs cursor-pointer transition">
+          Sohoka (Logout)
+        </button>
+      </div>
+    </section>
+
+    <!-- Aho Orders Zigaragarira Nyuma yo Kwinjira -->
+    <section id="mbg-orders-section" class="hidden max-w-3xl mx-auto mt-6 p-4 border border-slate-300 rounded-2xl bg-white shadow-sm">
+      <div class="flex justify-between items-center mb-3 gap-2">
+        <h3 id="mbg-orders-heading" class="m-0 text-lg font-extrabold text-mbgBlue-800">Amakomande (Orders)</h3>
+        <button type="button" id="mbg-refresh-orders-btn" class="px-3 py-2 bg-mbgYellow-400 hover:bg-mbgYellow-500 text-slate-900 border-0 rounded-lg font-bold text-xs cursor-pointer transition">
+          Refresh Orders
+        </button>
+      </div>
+      <div id="mbg-orders-list"></div>
+    </section>
+  </main>
+
+  <!-- Why Choose MBG Trust Section -->
+  <section class="bg-mbgBlue-50 border-y border-mbgBlue-100 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-mbgBlue-700 bg-white px-3 py-1 rounded-full shadow-2xs">Why Choose MBG</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-mbgBlue-900 mt-2">Serivisi Zizewe muri Mizi Business Group</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-2xs border border-mbgBlue-100">
+          <div class="w-12 h-12 rounded-xl bg-mbgYellow-400 text-mbgBlue-900 flex items-center justify-center mb-4 font-black text-base">FREE</div>
+          <h3 class="font-extrabold text-mbgBlue-900 text-base">Free Delivery Across Rwanda</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Aho waba uri hose mu ntara zose z'u Rwanda no muri Kigali, tukugezaho ibyo watumije ku buntu.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-2xs border border-mbgBlue-100">
+          <div class="w-12 h-12 rounded-xl bg-mbgBlue-800 text-mbgYellow-400 flex items-center justify-center mb-4 font-black text-base">12V</div>
+          <h3 class="font-extrabold text-mbgBlue-900 text-base">12V DC Solar &amp; AC Electric</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Incubators zacu zikoresha umuriro usanzwe na batiri ya 12V / Solar kugira ngo umuriro utazima amagi akangirika.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-2xs border border-mbgBlue-100">
+          <div class="w-12 h-12 rounded-xl bg-mbgYellow-400 text-mbgBlue-900 flex items-center justify-center mb-4 font-black text-base">TRACK</div>
+          <h3 class="font-extrabold text-mbgBlue-900 text-base">Live Order &amp; Payment Tracking</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Kurikirana aho order yawe igeze n'uko ubwishyu bwawe bwemejwe kuri konti yawe.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-2xs border border-mbgBlue-100">
+          <div class="w-12 h-12 rounded-xl bg-mbgBlue-800 text-mbgYellow-400 flex items-center justify-center mb-4 font-black text-base">24/7</div>
+          <h3 class="font-extrabold text-mbgBlue-900 text-base">Instant WhatsApp Support</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Injira ukoresheje konti yawe cyangwa uvugane natwe kuri WhatsApp (+250 795 686 996).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-mbgBlue-900 text-white pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-mbgBlue-700">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-mbgYellow-400 text-mbgBlue-900 flex items-center justify-center font-black text-base">MBG</div>
+            <span class="font-extrabold text-lg tracking-tight">MIZI BUSINESS GROUP</span>
+          </div>
+          <p class="text-blue-200 text-sm leading-relaxed">
+            Isoko ryawe ryizewe mu Rwanda ry'ibyuma bituraga amagi (Incubators), ibikoresho byazo, inkoko nziza, n'ibikoresho by'imodoka.
+          </p>
+          <div class="inline-block bg-mbgYellow-400 text-mbgBlue-900 text-xs font-extrabold px-3 py-1 rounded-full">
+            FREE DELIVERY ACROSS RWANDA
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-mbgYellow-400 uppercase text-xs tracking-wider mb-4">Product Categories</h4>
+          <ul class="space-y-2.5 text-sm text-blue-100">
+            <li><a href="#catalog" onclick="selectCategory('Incubators')" class="hover:text-mbgYellow-400 transition">Egg Incubators (12V DC / AC)</a></li>
+            <li><a href="#catalog" onclick="selectCategory('Incubator Parts')" class="hover:text-mbgYellow-400 transition">Incubator Parts (STC-1000, W1209, Pumps)</a></li>
+            <li><a href="#catalog" onclick="selectCategory('Auto Tools')" class="hover:text-mbgYellow-400 transition">Auto Tools (OBD2, Calipers, Kits)</a></li>
+            <li><a href="#catalog" onclick="selectCategory('Poultry')" class="hover:text-mbgYellow-400 transition">Poultry &amp; Chicks (Inkoko)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-mbgYellow-400 uppercase text-xs tracking-wider mb-4">Contact Us</h4>
+          <ul class="space-y-3 text-sm text-blue-100">
+            <li>Kigali, Rwanda (Free Delivery mu Ntara zose)</li>
+            <li><a href="tel:+250795686996" class="hover:text-white font-semibold">+250 795 686 996</a></li>
+            <li class="pt-1">
+              <a
+                href="https://wa.me/250795686996?text=Muraho%20Mizi%20Business%20Group!%20Ndashaka%20kubaza%20ibiciro%20by'ibicuruzwa."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition"
+              >
+                <span>WhatsApp: 0795 686 996</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-blue-300 gap-2">
+        <p>&copy; 2026 Mizi Business Group (MBG) Rwanda. All rights reserved.</p>
+        <p>Free Delivery Nationwide &bull; Order Support: +250 795 686 996</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toast"
+    class="fixed top-20 right-4 z-50 transform translate-x-full opacity-0 transition-all duration-300 bg-mbgBlue-900 text-white px-4 py-3 rounded-xl shadow-xl border-l-4 border-mbgYellow-400 flex items-center gap-2.5 text-sm font-semibold max-w-sm"
+  >
+    <span class="text-mbgYellow-400 font-black">OK</span>
+    <span id="toastMsg">Byongewe muri Cart!</span>
+  </div>
+
+  <!-- First-Visit Language Prompt Modal -->
+  <div id="lang-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-mbgBlue-100">
+      <h2 id="lang-modal-title" class="text-xl font-extrabold text-mbgBlue-900">
+        Hitamo ururimi rwawe
+      </h2>
+      <p id="lang-modal-sub" class="mt-1 text-sm text-slate-600">
+        Hitamo ururimi wifuza gukoresha kuri Mizi Business Group (MBG).
+      </p>
+      <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <button type="button" data-choose-lang="rw" class="rounded-xl border border-mbgBlue-800 bg-mbgBlue-800 px-4 py-3 text-sm font-bold text-white hover:bg-mbgBlue-900 transition cursor-pointer">
+          Kinyarwanda
+        </button>
+        <button type="button" data-choose-lang="en" class="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:bg-mbgBlue-50 transition cursor-pointer">
+          English
+        </button>
+        <button type="button" data-choose-lang="fr" class="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:bg-mbgBlue-50 transition cursor-pointer">
+          Fran&ccedil;ais
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="detail-category" class="inline-block rounded-full bg-mbgBlue-100 px-3 py-1 text-xs font-extrabold text-mbgBlue-900"></span>
+          <h3 id="detail-name" class="mt-2 text-xl font-extrabold text-mbgBlue-900"></h3>
+        </div>
+        <button id="close-detail-modal" type="button" onclick="closeProductDetail()" class="rounded-xl px-2.5 py-1.5 text-slate-500 hover:bg-slate-100 font-bold cursor-pointer">&#10005;</button>
+      </div>
+
+      <div id="detail-media-slot" class="mt-4 rounded-xl bg-mbgBlue-50 p-4 border border-mbgBlue-100 flex items-center justify-center min-h-[180px]"></div>
+
+      <div class="mt-4 flex items-center justify-between">
+        <span id="detail-price" class="text-lg font-black text-mbgBlue-900"></span>
+        <span id="detail-stock" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full"></span>
+      </div>
+
+      <div class="mt-3">
+        <h4 id="detail-desc-label" class="text-xs font-extrabold uppercase tracking-wide text-slate-500"></h4>
+        <p id="detail-description" class="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-700"></p>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <button type="button" onclick="closeProductDetail()" class="rounded-xl bg-slate-100 hover:bg-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 transition cursor-pointer">
+          Close
+        </button>
+        <button id="detail-add-cart" type="button" class="rounded-xl bg-mbgYellow-400 hover:bg-mbgYellow-500 px-4 py-2.5 text-sm font-extrabold text-mbgBlue-900 transition cursor-pointer"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. CUSTOMER AUTH MODAL -->
+  <div id="authModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-mbgBlue-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="authModalTitle" class="font-extrabold text-lg">Sign In &mdash; Mizi Business Group</h3>
+          <p id="authModalSubtitle" class="text-xs text-mbgYellow-300 font-semibold">Hitamo Login cyangwa Create Account</p>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">&#10005;</button>
+      </div>
+
+      <div id="authModeTabs" class="grid grid-cols-2 bg-mbgBlue-50 p-1.5 m-4 mb-0 rounded-xl border border-mbgBlue-100">
+        <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-xs font-black bg-mbgBlue-800 text-white transition cursor-pointer">
+          Login
+        </button>
+        <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-xs font-bold text-mbgBlue-900 hover:bg-white transition cursor-pointer">
+          Create Account
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div id="loginView" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Email ya Konti *</label>
+            <input type="email" id="loginIdentifierInput" placeholder="urugero@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Ijambo Ry'ibanga (Password) *</label>
+            <input type="password" id="loginPasswordInput" autocomplete="current-password" onkeydown="if(event.key==='Enter') handleLoginSubmit()" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+          </div>
+
+          <div class="flex items-center justify-between text-xs gap-2">
+            <button type="button" onclick="switchAuthMode('register')" class="font-bold text-mbgBlue-700 hover:underline cursor-pointer text-left">
+              Nta konti ufite? Create Account
+            </button>
+            <button type="button" onclick="switchAuthMode('forgot')" class="font-extrabold text-amber-700 hover:underline cursor-pointer text-right">
+              Forgot Password?
+            </button>
+          </div>
+
+          <p id="loginError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl"></p>
+
+          <button type="button" id="loginSubmitBtn" onclick="handleLoginSubmit()" class="w-full bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-black py-3 rounded-xl shadow-sm transition cursor-pointer text-sm">
+            Login to Account
+          </button>
+        </div>
+
+        <div id="registerView" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Amazina Yawe (Full Name) *</label>
+            <input type="text" id="regNameInput" placeholder="Urugero: Jean Bosco Uwimana" class="w-full px-3.5 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Email *</label>
+            <input type="email" id="regEmailInput" placeholder="urugero@gmail.com" class="w-full px-3.5 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Telefone *</label>
+              <input type="tel" id="regPhoneInput" placeholder="078XXXXXXX" class="w-full px-3 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Akarere *</label>
+              <input type="text" id="regDistrictInput" placeholder="Gasabo, Musanze..." class="w-full px-3 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Hanga Password (Min 6 characters) *</label>
+            <input type="password" id="regPasswordInput" autocomplete="new-password" placeholder="••••••••" class="w-full px-3.5 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+          </div>
+
+          <p id="registerError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl"></p>
+
+          <button type="button" id="registerSubmitBtn" onclick="handleCreateAccountSubmit()" class="w-full bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-black py-3 rounded-xl shadow-sm transition cursor-pointer text-sm">
+            Create Account
+          </button>
+        </div>
+
+        <div id="forgotView" class="hidden space-y-3.5">
+          <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 leading-relaxed">
+            <strong>Forgot Password:</strong> Saba ubutumwa bwo guhindura password kuri email yawe cyangwa uvugane na WhatsApp support (<strong>+250 795 686 996</strong>).
+          </div>
+
+          <div id="forgotStep1" class="space-y-3">
+            <div>
+              <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Email ya Konti Yawe *</label>
+              <input type="email" id="forgotEmailInput" placeholder="urugero@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+            </div>
+
+            <p id="forgotError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl"></p>
+
+            <div id="forgotSupportFallback" class="hidden bg-mbgBlue-50 border border-mbgBlue-200 rounded-xl p-3 text-xs text-mbgBlue-950 space-y-2">
+              <p>Ushobora no gusaba ubufasha kuri WhatsApp (<strong>+250 795 686 996</strong>).</p>
+              <button type="button" onclick="contactWhatsappForForgotOtp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-xl text-[11px] transition cursor-pointer">
+                WhatsApp Support (+250 795 686 996)
+              </button>
+            </div>
+
+            <button type="button" id="sendForgotOtpBtn" onclick="requestForgotPasswordOtp()" class="w-full bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-black py-3 rounded-xl shadow-sm transition cursor-pointer text-sm">
+              Saba Reset Link kuri Email
+            </button>
+          </div>
+
+          <div id="forgotStep2" class="hidden space-y-3">
+            <p id="forgotOtpNotice" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-xl p-3"></p>
+            <button
+              type="button"
+              onclick="openNewPasswordPage()"
+              class="w-full bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-black py-2.5 rounded-xl text-xs transition cursor-pointer"
+            >
+              Injiza Code &rarr; Create New Password
+            </button>
+            <button
+              type="button"
+              onclick="document.getElementById('forgotStep2').classList.add('hidden'); document.getElementById('forgotStep1').classList.remove('hidden');"
+              class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs transition cursor-pointer"
+            >
+              &larr; Ongera ugerageze
+            </button>
+          </div>
+
+          <button type="button" onclick="switchAuthMode('login')" class="w-full text-xs font-bold text-slate-600 hover:text-mbgBlue-900 py-1 cursor-pointer">
+            &larr; Subira kuri Login
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED CREATE NEW PASSWORD & CONFIRM NEW PASSWORD PAGE -->
+  <div id="resetPasswordPage" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-mbgBlue-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-lg">Create New Password</h3>
+          <p class="text-xs text-mbgYellow-300 font-semibold">Shyiramo ijambo ry'ibanga rishya unaryemeze</p>
+        </div>
+        <button type="button" onclick="closeNewPasswordPage()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">&#10005;</button>
+      </div>
+
+      <form onsubmit="event.preventDefault(); _saveResetPwd();" autocomplete="off" class="p-6 space-y-3.5">
+        <div id="resetCodeFields" class="space-y-3">
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Email ya Konti *</label>
+            <input type="email" id="resetAccountEmailInput" autocomplete="off" placeholder="urugero@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Verification / Recovery Code *</label>
+            <input type="text" id="resetRecoveryCodeInput" autocomplete="one-time-code" placeholder="Shyiramo code woherejwe" class="w-full px-3.5 py-2.5 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Create New Password *</label>
+          <input type="password" id="createNewPasswordInput" autocomplete="new-password" placeholder="Min 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Confirm New Password *</label>
+          <input type="password" id="confirmNewPasswordInput" autocomplete="new-password" placeholder="Subiramo password nshya" class="w-full px-3.5 py-2.5 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+        </div>
+
+        <p id="newPasswordError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl"></p>
+
+        <button type="submit" id="saveNewPasswordBtn" class="w-full bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-black py-3 rounded-xl shadow-sm transition cursor-pointer text-sm">
+          Save New Password
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="bg-mbgBlue-900 text-white p-5 flex items-center justify-between">
+      <div>
+        <h3 class="font-extrabold text-lg">Your Account Cart</h3>
+        <p id="cartExpiryBanner" class="text-xs text-mbgYellow-300 font-semibold">Cart items expire automatically after 2 hours</p>
+      </div>
+      <button type="button" onclick="toggleCart(false)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">&#10005;</button>
+    </div>
+
+    <div id="cartCustomerBanner" class="bg-mbgBlue-50 border-b border-mbgBlue-100 px-5 py-3 text-xs flex items-center justify-between"></div>
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div id="cartFooter" class="border-t border-slate-200 p-4 bg-mbgBlue-50 space-y-3 max-h-[62vh] overflow-y-auto">
+      <div class="text-xs font-black text-mbgBlue-900 uppercase tracking-wide">Delivery &amp; Payment Form (Complete to Order)</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label for="orderFullName" class="block text-[11px] font-extrabold text-mbgBlue-900 uppercase mb-1">Customer Full Name *</label>
+          <input type="text" id="orderFullName" placeholder="Amazina yawe yose" class="w-full px-3 py-2 rounded-xl bg-white border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+        </div>
+        <div>
+          <label for="orderPhone" class="block text-[11px] font-extrabold text-mbgBlue-900 uppercase mb-1">Phone / WhatsApp *</label>
+          <input type="tel" id="orderPhone" placeholder="078XXXXXXX" class="w-full px-3 py-2 rounded-xl bg-white border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label for="customerLocation" class="block text-[11px] font-extrabold text-mbgBlue-900 uppercase mb-1">Delivery District / Address *</label>
+          <input type="text" id="customerLocation" placeholder="Gasabo, Musanze, Huye..." class="w-full px-3 py-2 rounded-xl bg-white border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+        </div>
+        <div>
+          <label for="orderPaymentMethod" class="block text-[11px] font-extrabold text-mbgBlue-900 uppercase mb-1">Payment Method *</label>
+          <select id="orderPaymentMethod" class="w-full px-3 py-2 rounded-xl bg-white border border-mbgBlue-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-mbgBlue-600">
+            <option value="">-- Hitamo uburyo bwo kwishyura --</option>
+            <option value="MTN MoMo (0795 686 996)">MTN MoMo (0795 686 996)</option>
+            <option value="Airtel Money">Airtel Money</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="orderPaymentRef" class="block text-[11px] font-extrabold text-mbgBlue-900 uppercase mb-1">Payment Reference / Delivery Note (Optional)</label>
+        <input type="text" id="orderPaymentRef" placeholder="Transaction ID cyangwa aho baguhamagara..." class="w-full px-3 py-2 rounded-xl bg-white border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+      </div>
+
+      <div class="space-y-1 text-xs">
+        <div class="flex justify-between text-slate-600">
+          <span>Delivery Fee (Rwanda):</span>
+          <span class="font-extrabold text-emerald-700">FREE (0 RWF)</span>
+        </div>
+        <div class="flex justify-between text-sm font-black text-mbgBlue-900 pt-1 border-t border-slate-200">
+          <span>Total Amount:</span>
+          <span id="cartTotalDisplay">0 RWF</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="submitOrderAndNotify()" class="w-full bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-black py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition cursor-pointer text-xs sm:text-sm">
+        <span>Submit Order &amp; Track Status</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 3. CUSTOMER ORDER TRACKING MODAL -->
+  <div id="myOrdersModal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="bg-mbgBlue-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-lg">Track My Orders</h3>
+          <p class="text-xs text-mbgYellow-300 font-semibold">Kurikirana aho order yawe igeze n'iyemezwa ry'ubwishyu</p>
+        </div>
+        <button type="button" onclick="closeMyOrdersModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">&#10005;</button>
+      </div>
+      <div id="myOrdersBody" class="p-6 overflow-y-auto space-y-4 bg-slate-50 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- 4. SUPABASE ADMIN ACCESS GATE & OPERATIONS DASHBOARD -->
+  <div id="adminGateModal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-mbgBlue-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">MBG Admin Sign In</h3>
+          <p class="text-[11px] text-mbgYellow-300 font-semibold">Account Verification</p>
+        </div>
+        <button type="button" onclick="closeAdminGate()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">&#10005;</button>
+      </div>
+      <div class="p-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Admin Email</label>
+          <input type="email" id="adminEmailInput" placeholder="admin@mbg.rw" class="w-full px-3.5 py-2.5 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Admin Password</label>
+          <input type="password" id="adminPasswordInput" autocomplete="new-password" onkeydown="if(event.key==='Enter') verifyAdminPassword()" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+        </div>
+        <p id="adminGateError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl"></p>
+        <button type="button" id="adminLoginSubmitBtn" onclick="verifyAdminPassword()" class="w-full bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-extrabold py-3 rounded-xl text-sm transition cursor-pointer">Sign In as Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminDashboardModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-xs z-50 hidden overflow-y-auto p-3 sm:p-6">
+    <div class="bg-white w-full max-w-6xl mx-auto rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+      <div class="bg-mbgBlue-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-mbgYellow-400 text-mbgBlue-900 font-black flex items-center justify-center">MBG</div>
+          <div>
+            <h2 class="font-black text-lg">MBG Store Operations &amp; Tracking</h2>
+            <p class="text-xs text-mbgYellow-300 font-semibold">Payment Approvals &bull; Clean Media URLs &bull; Secure Sign-In</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="switchAdminTab('orders')" id="adminTabOrdersBtn" class="bg-mbgYellow-400 text-mbgBlue-900 font-black text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+            Orders &amp; Payments (<span id="adminOrdersBadge">0</span>)
+          </button>
+          <button type="button" onclick="switchAdminTab('products')" id="adminTabProductsBtn" class="bg-mbgBlue-700 hover:bg-mbgBlue-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+            Products &amp; Media (<span id="adminProductsBadge">0</span>)
+          </button>
+          <button type="button" onclick="switchAdminTab('supabase')" id="adminTabSupabaseBtn" class="bg-mbgBlue-700 hover:bg-mbgBlue-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+            Store &amp; Logs
+          </button>
+          <button type="button" onclick="downloadUpdatedHTML()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+            Export HTML
+          </button>
+          <button type="button" onclick="lockAdminSession()" class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+            Lock &amp; Exit
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: ORDERS -->
+      <div id="adminOrdersSection" class="p-6 bg-slate-50 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-mbgBlue-900 text-base">Customer Orders &amp; Payment Verification</h3>
+            <p class="text-xs text-slate-500">Only authenticated Admin confirms an order as <strong>PAID</strong> and records an entry in Payment Confirmation Logs.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg">Pending / Unpaid: <span id="statUnpaidCount">0</span></span>
+            <span class="bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg">Paid: <span id="statPaidCount">0</span></span>
+          </div>
+        </div>
+        <div id="adminOrdersList" class="space-y-3 max-h-[560px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- TAB 2: PRODUCTS & CLEAN STORAGE URLS -->
+      <div id="adminProductsSection" class="hidden p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-50">
+        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3.5 h-fit">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 id="adminFormTitle" class="font-extrabold text-mbgBlue-900 text-base">+ Add / Edit Product</h3>
+            <button type="button" id="cancelEditBtn" onclick="resetAdminForm()" class="hidden text-xs font-bold text-slate-500 hover:text-red-600 cursor-pointer">Cancel Edit</button>
+          </div>
+
+          <input type="hidden" id="editProductId" value="" />
+
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Product Title *</label>
+            <input type="text" id="prodTitleInput" placeholder="e.g., 400-Egg 12V DC / AC Incubator" class="w-full px-3.5 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Category *</label>
+              <select id="prodCategoryInput" class="w-full px-3 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white">
+                <option value="Incubators">Incubators</option>
+                <option value="Incubator Parts">Incubator Parts</option>
+                <option value="Auto Tools">Auto Tools</option>
+                <option value="Poultry">Poultry</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Price (RWF) *</label>
+              <input type="number" id="prodPriceInput" placeholder="e.g., 350000" min="0" class="w-full px-3.5 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Technical Description *</label>
+            <textarea id="prodDescInput" rows="2" placeholder="Specs, voltage, capacity, warranty..." class="w-full px-3.5 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-sm focus:outline-none focus:ring-2 focus:ring-mbgBlue-600 focus:bg-white"></textarea>
+          </div>
+
+          <div class="space-y-1.5 bg-mbgBlue-50/60 p-3 rounded-xl border border-mbgBlue-100">
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase">Product Image URL (https://)</label>
+            <input type="url" id="prodImageUrlInput" placeholder="https://.../storage/v1/object/public/mbg-media/products/item.jpg" class="w-full px-3 py-1.5 rounded-lg bg-white border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+            <div class="flex items-center gap-2 pt-1">
+              <label class="inline-flex items-center gap-1.5 bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-bold text-[11px] px-3 py-1.5 rounded-lg cursor-pointer transition">
+                <span>Upload / Build URL</span>
+                <input type="file" accept="image/*" onchange="handleMediaFileSelection(event, 'image')" class="hidden" />
+              </label>
+              <span id="uploadedImageStatus" class="text-[11px] text-mbgBlue-800 font-semibold truncate">Clean https:// URL only</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 bg-mbgYellow-100/60 p-3 rounded-xl border border-mbgYellow-300">
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase">Product Video URL (https:// .mp4 / .webm)</label>
+            <input type="url" id="prodVideoUrlInput" placeholder="https://.../storage/v1/object/public/mbg-media/videos/demo.mp4" class="w-full px-3 py-1.5 rounded-lg bg-white border border-mbgYellow-400 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+            <div class="flex items-center gap-2 pt-1">
+              <label class="inline-flex items-center gap-1.5 bg-mbgBlue-900 hover:bg-mbgBlue-800 text-mbgYellow-300 font-bold text-[11px] px-3 py-1.5 rounded-lg cursor-pointer transition">
+                <span>Upload / Build Video URL</span>
+                <input type="file" accept="video/mp4,video/webm,video/*" onchange="handleMediaFileSelection(event, 'video')" class="hidden" />
+              </label>
+              <span id="uploadedVideoStatus" class="text-[11px] text-mbgBlue-900 font-semibold truncate">Direct streaming link only</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="saveProductFromAdmin()" class="w-full bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-black py-3 rounded-xl shadow-xs transition cursor-pointer text-sm">
+            Save Product to Store
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+            <div>
+              <h3 class="font-extrabold text-mbgBlue-900 text-base">Product Catalog &amp; Media Links</h3>
+              <p class="text-xs text-slate-500">Clean https:// media links only (no base64 bloat).</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="exportProductsJSON()" class="bg-mbgBlue-100 hover:bg-mbgBlue-200 text-mbgBlue-900 font-bold text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Export JSON</button>
+              <label class="bg-mbgBlue-100 hover:bg-mbgBlue-200 text-mbgBlue-900 font-bold text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">
+                Import JSON
+                <input type="file" accept=".json" onchange="importProductsJSON(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="resetDefaultProducts()" class="bg-red-100 hover:bg-red-200 text-red-700 font-bold text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Reset</button>
+            </div>
+          </div>
+          <div id="adminInventoryList" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SUPABASE LIVE CONNECTION, EDGE FUNCTION & AUDIT LOGS -->
+      <div id="adminSupabaseSection" class="hidden p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-50">
+        <div class="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3.5">
+          <h3 class="font-extrabold text-mbgBlue-900 text-base border-b border-slate-100 pb-2.5">Store Backend &amp; Service</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Hardened Unified Supabase Client &bull; Server-validated Order Edge Function: <code class="font-mono">/functions/v1/smart-action</code>
+          </p>
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Service Endpoint URL</label>
+            <input type="url" id="sbUrlInput" placeholder="https://tzunvdjwhmoiasskevto.supabase.co" class="w-full px-3 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-mbgBlue-900 uppercase mb-1">Public Client Token</label>
+            <input type="text" id="sbAnonKeyInput" placeholder="sb_publishable_..." class="w-full px-3 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-xs focus:outline-none focus:ring-2 focus:ring-mbgBlue-600" />
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="_saveCfgAndSync()" class="bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">
+              Save MBG Cloud Config
+            </button>
+            <button type="button" onclick="_pullCatalogSync()" class="bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-extrabold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">
+              Sync Now
+            </button>
+            <button type="button" onclick="_testFn()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">
+              Check Service
+            </button>
+          </div>
+          <p id="sbConnectionStatus" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl">Status: Connected to https://tzunvdjwhmoiasskevto.supabase.co</p>
+        </div>
+
+        <div class="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col">
+          <div class="border-b border-slate-100 pb-2.5 mb-3">
+            <h3 class="font-extrabold text-mbgBlue-900 text-base">Payment Approval Audit Trail</h3>
+            <p class="text-xs text-slate-500">Record of every payment confirmed by Admin.</p>
+          </div>
+          <div id="auditLogList" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script id="mbgAppScript">
+    const WHATSAPP_NUMBER = "250795686996";
+    const ADMIN_SECRET_HASH = "#mbg-admin";
+    function _d(s){return atob(s);}
+    const _mbg_bkt_01 = _d("bWJnLW1lZGlh");
+    const _mbg_fn_01 = _d("c21hcnQtYWN0aW9u");
+    const _mbg_ep_01 = _d("aHR0cHM6Ly90enVudmRqd2htb2lhc3NrZXZ0by5zdXBhYmFzZS5jbw==");
+    const _mbg_pk_02 = _d("c2JfcHVibGlzaGFibGVfVjltQkNWR1B6dEJoMDNHalNDNlFOZ19HRzRTMnQ5dg==");
+
+    const _mbg_k_prod = "mbg_rwanda_products_v10";
+    const _mbg_k_bag = "mbg_rwanda_user_carts_v10";
+    const _mbg_k_cfg = "mbg_rwanda_sb_config_v10";
+    // Legacy PII localStorage keys purged on load/logout so sensitive PII & tokens are never left cached
+    const _LEGACY_PII_KEYS = [
+      "mbg_rwanda_profiles_v9",
+      "mbg_rwanda_customer_v9",
+      "mbg_rwanda_orders_v9",
+      "mbg_rwanda_audit_v9",
+      "mbg_rwanda_products_v9",
+      "mbg_rwanda_user_carts_v9",
+      "mbg_rwanda_sb_config_v9",
+    ];
+
+    const LANG_STORAGE_KEY = "mbg_lang";
+    const LANG_CHOSEN_KEY = "mbg_lang_chosen";
+    const SUPPORTED_LANGS = ["rw", "en", "fr"];
+
+    const CART_EXPIRY_MS = 2 * 60 * 60 * 1000;
+    const ALLOWED_IMAGE_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+    const ALLOWED_VIDEO_MIME = ["video/mp4", "video/webm"];
+    const MAX_IMAGE_BYTES = 5 * 1024 * 1024;   // 5 MB
+    const MAX_VIDEO_BYTES = 50 * 1024 * 1024;  // 50 MB
+
+    const TRANSLATIONS = {
+      rw: {
+        topBannerText: "FREE DELIVERY ACROSS RWANDA • Kugeza ibicuruzwa aho uri ku buntu!",
+        myOrdersBtn: "My Orders",
+        signInBtn: "Sign In",
+        cartBtn: "Cart",
+        heroBadge: "FREE DELIVERY ACROSS RWANDA",
+        heroSubtitle: "Murakaza neza muri Mizi Business Group (MBG). Tubagezaho incubator zikoresha amashanyarazi na solar (12V DC / AC), ibikoresho byo kuzikora, imishwi y'inkoko, n'ibikoresho bigezweho by'imodoka — tukabikugezaho ku buntu mu Rwanda hose!",
+        heroOrderCta: "Order Now / Reba Ibicuruzwa",
+        heroTrackCta: "Track My Orders",
+        catalogHeading: "Ibicuruzwa Byacu (Featured Products)",
+        catalogSubheading: "Injira (Login) cyangwa ufungure konti (Create Account) ushyire ibicuruzwa muri Cart (ibikwa amasaha 2) — FREE DELIVERY ACROSS RWANDA!",
+        langModalTitle: "Hitamo ururimi rwawe",
+        langModalSub: "Hitamo ururimi wifuza gukoresha kuri Mizi Business Group (MBG).",
+        viewDetails: "Ibisobanuro birambuye",
+        addToCart: "Shyira mu Gitebo",
+        orderNow: "Order Now",
+        descriptionLabel: "Ibisobanuro by'igicuruzwa",
+        noDescription: "Nta bisobanuro by'inyongera byashyizwe kuri iki gicuruzwa.",
+        inStock: "Kirahari mu bubiko",
+        outOfStock: "Gishize mu bubiko",
+      },
+      en: {
+        topBannerText: "FREE DELIVERY ACROSS RWANDA • Complimentary delivery nationwide!",
+        myOrdersBtn: "My Orders",
+        signInBtn: "Sign In",
+        cartBtn: "Cart",
+        heroBadge: "FREE DELIVERY ACROSS RWANDA",
+        heroSubtitle: "Welcome to Mizi Business Group (MBG). We supply 12V DC / AC egg incubators, DIY incubator parts, day-old chicks, and modern automotive tools — with free delivery across Rwanda!",
+        heroOrderCta: "Order Now / Browse Catalog",
+        heroTrackCta: "Track My Orders",
+        catalogHeading: "Our Featured Products",
+        catalogSubheading: "Sign in or create an account to add items to your 2-hour cart — FREE DELIVERY ACROSS RWANDA!",
+        langModalTitle: "Choose your language",
+        langModalSub: "Select your preferred language for Mizi Business Group (MBG).",
+        viewDetails: "View Details",
+        addToCart: "Add to Cart",
+        orderNow: "Order Now",
+        descriptionLabel: "Product Description",
+        noDescription: "No additional description provided for this product.",
+        inStock: "In Stock",
+        outOfStock: "Out of Stock",
+      },
+      fr: {
+        topBannerText: "LIVRAISON GRATUITE AU RWANDA • Livraison gratuite dans tout le pays !",
+        myOrdersBtn: "Mes Commandes",
+        signInBtn: "Connexion",
+        cartBtn: "Panier",
+        heroBadge: "LIVRAISON GRATUITE AU RWANDA",
+        heroSubtitle: "Bienvenue chez Mizi Business Group (MBG). Couveuses 12V DC / AC, pièces détachées, poussins d'un jour et outils automobiles — livraison gratuite partout au Rwanda !",
+        heroOrderCta: "Commander / Catalogue",
+        heroTrackCta: "Suivre mes commandes",
+        catalogHeading: "Nos Produits Vedettes",
+        catalogSubheading: "Connectez-vous ou créez un compte pour ajouter des articles au panier (2h) — LIVRAISON GRATUITE AU RWANDA !",
+        langModalTitle: "Choisissez votre langue",
+        langModalSub: "Sélectionnez votre langue préférée pour Mizi Business Group (MBG).",
+        viewDetails: "Voir détails",
+        addToCart: "Ajouter au panier",
+        orderNow: "Commander",
+        descriptionLabel: "Description du produit",
+        noDescription: "Aucune description supplémentaire fournie pour ce produit.",
+        inStock: "En stock",
+        outOfStock: "Rupture de stock",
+      },
+    };
+
+    /* DEFAULT_PRODUCTS_START */
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 101,
+        title: "400-Egg 12V DC / AC Automated Poultry Incubator",
+        category: "Incubators",
+        price: 350000,
+        description: "Dual-power 12V DC solar/battery & 220V AC automatic egg turning incubator with digital temperature & humidity control.",
+        description_rw: "Incubator y'amagi 400 ikoresha umuriro wa 12V DC (Solar/Batiri) n'uw'amashanyarazi asanzwe (220V AC), ihindura amagi ku buryo bw'ikoranabuhanga kandi igenzura ubushyuhe n'ubushuhe.",
+        description_en: "Dual-power 12V DC solar/battery & 220V AC automatic egg turning incubator with digital temperature & humidity control.",
+        description_fr: "Couveuse automatique 400 œufs 12V DC (solaire/batterie) et 220V AC avec retournement automatique et contrôle numérique de la température et de l'humidité.",
+        image: "",
+        video: "",
+      },
+      {
+        id: 102,
+        title: "120-Egg Solar & Electric Digital Incubator",
+        category: "Incubators",
+        price: 185000,
+        description: "High hatch-rate 120-egg automatic roller incubator supporting both solar 12V battery and regular electricity.",
+        description_rw: "Incubator y'amagi 120 ifite umuvuduko mwiza wo guturaga, ikoresha batiri ya solar 12V n'umuriro usanzwe.",
+        description_en: "High hatch-rate 120-egg automatic roller incubator supporting both solar 12V battery and regular electricity.",
+        description_fr: "Couveuse numérique automatique 120 œufs à fort taux d'éclosion, compatible batterie solaire 12V et secteur.",
+        image: "",
+        video: "",
+      },
+      {
+        id: 103,
+        title: "STC-1000 Digital Temperature Controller Thermostat",
+        category: "Incubator Parts",
+        price: 15000,
+        description: "Precision dual-relay heating & cooling digital thermostat with waterproof NTC temperature sensor probe.",
+        description_rw: "Thermostat ya STC-1000 igenzura ubushyuhe n'ubukonje neza, ijyanye na incubator zikoresha amashanyarazi cyangwa solar.",
+        description_en: "Precision dual-relay heating & cooling digital thermostat with waterproof NTC temperature sensor probe.",
+        description_fr: "Thermostat numérique STC-1000 à double relais pour chauffage et refroidissement avec sonde étanche.",
+        image: "",
+        video: "",
+      },
+      {
+        id: 104,
+        title: "W1209 12V Digital Thermostat Module with Sensor",
+        category: "Incubator Parts",
+        price: 8500,
+        description: "Compact 12V DC digital temperature controller with 0.1°C accuracy and LED display for DIY solar incubators.",
+        description_rw: "Modulo nto ya W1209 ya 12V DC ifite ubushobozi bwo kugenzura ubushyuhe ku kigero cya 0.1°C.",
+        description_en: "Compact 12V DC digital temperature controller with 0.1°C accuracy and LED display for DIY solar incubators.",
+        description_fr: "Module thermostat numérique 12V DC W1209 précis à 0,1 °C avec écran LED pour couveuses 12V.",
+        image: "",
+        video: "",
+      },
+      {
+        id: 105,
+        title: "Automated Misting Water Pump & Nozzle Kit",
+        category: "Incubator Parts",
+        price: 22000,
+        description: "Complete micro misting pump, tubing, and fine-spray nozzle kit to maintain ideal incubator humidity levels.",
+        description_rw: "Pompe itera ifu y'amazi yuzuye hamwe n'imiyoboro yo gufasha incubator kugira ubushuhe bukwiye.",
+        description_en: "Complete micro misting pump, tubing, and fine-spray nozzle kit to maintain ideal incubator humidity levels.",
+        description_fr: "Kit complet de pompe de brumisation et buses pour maintenir une humidité optimale dans la couveuse.",
+        image: "",
+        video: "",
+      },
+      {
+        id: 106,
+        title: "Automatic Egg Turning Tray (88 Eggs Capacity)",
+        category: "Incubator Parts",
+        price: 28000,
+        description: "Heavy-duty 88-egg automatic turning tray equipped with slow-rotation synchronous turning motor.",
+        description_rw: "Tray y'amagi 88 ihindura amagi yonyine ifite moteri ikora buhoro kandi iramba.",
+        description_en: "Heavy-duty 88-egg automatic turning tray equipped with slow-rotation synchronous turning motor.",
+        description_fr: "Plateau de retournement automatique 88 œufs robuste avec moteur synchrone à rotation lente.",
+        image: "",
+        video: "",
+      },
+      {
+        id: 107,
+        title: "ELM327 OBD2 Bluetooth Car Diagnostic Scanner",
+        category: "Auto Tools",
+        price: 18000,
+        description: "Wireless OBD-II diagnostic scanner to read and clear engine fault codes and view live car sensor data.",
+        description_rw: "Akuma gasoma amakosa ya moteri y'imodoka (OBD2) binyuze kuri Bluetooth kandi kakerekana amakuru y'igihe nyacyo.",
+        description_en: "Wireless OBD-II diagnostic scanner to read and clear engine fault codes and view live car sensor data.",
+        description_fr: "Scanner de diagnostic automobile OBD2 Bluetooth sans fil pour lire et effacer les codes défaut moteur.",
+        image: "",
+        video: "",
+      },
+      {
+        id: 108,
+        title: "Digital Vernier Caliper 150mm Precision Tool",
+        category: "Auto Tools",
+        price: 25000,
+        description: "High-precision 0-150mm LCD digital caliper for measuring brake discs, engine components, and mechanical parts.",
+        description_rw: "Igikoresho cy'ubugenge gikoresha LCD (0-150mm) cyo gupima ibice by'imodoka n'ibyuma by'ubukanishi.",
+        description_en: "High-precision 0-150mm LCD digital caliper for measuring brake discs, engine components, and mechanical parts.",
+        description_fr: "Pied à coulisse numérique LCD 0-150 mm de haute précision pour mesures mécaniques et automobiles.",
+        image: "",
+        video: "",
+      },
+      {
+        id: 109,
+        title: "Complete Car Maintenance Socket & Wrench Kit",
+        category: "Auto Tools",
+        price: 65000,
+        description: "Durable chrome-vanadium ratchet, sockets, and combination wrench set in a portable heavy-duty case.",
+        description_rw: "Isanduku yuzuye y'ibikoresho byo gukora imodoka (sockets, wrenches na ratchet) bikomeye.",
+        description_en: "Durable chrome-vanadium ratchet, sockets, and combination wrench set in a portable heavy-duty case.",
+        description_fr: "Coffret complet de clés et douilles en chrome-vanadium pour l'entretien automobile.",
+        image: "",
+        video: "",
+      },
+      {
+        id: 110,
+        title: "Day-Old Kuroiler & Sasso Chicks (Inkoko) - Per Chick",
+        category: "Poultry",
+        price: 1200,
+        description: "Healthy, vaccinated dual-purpose Kuroiler and Sasso day-old chicks bred for fast growth and high egg production.",
+        description_rw: "Imishwi y'umunsi umwe ya Kuroiler na Sasso ikingirije neza, ikura vuba kandi itanga umusaruro mwiza w'inyama n'amagi.",
+        description_en: "Healthy, vaccinated dual-purpose Kuroiler and Sasso day-old chicks bred for fast growth and high egg production.",
+        description_fr: "Poussins d'un jour Kuroiler et Sasso vaccinés, à double usage, à croissance rapide.",
+        image: "",
+        video: "",
+      },
+    ];
+    /* DEFAULT_PRODUCTS_END */
+
+    let products = [];
+    let cart = [];
+    // Sensitive orders & auditLogs live ONLY in memory (never written to localStorage)
+    let orders = [];
+    let auditLogs = [];
+    let currentCategory = "all";
+    let searchQuery = "";
+    let currentCustomer = null;
+    let customerAuthSession = null;
+    let isAdminAuthenticated = false;
+    let adminUserEmail = "";
+    let confirmedRedirectRole = "customer";
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
+    let sbConfig = {
+      url: _mbg_ep_01,
+      anonKey: _mbg_pk_02,
+    };
+    let adminAccessToken = "";
+    let mbgSupabaseClient = null;
+
+    function purgeLegacyAndSensitiveStorage() {
+      _LEGACY_PII_KEYS.forEach((k) => {
+        try { localStorage.removeItem(k); } catch (_) {}
+      });
+      // Purge any legacy Supabase v2 auth tokens left in localStorage from earlier builds
+      try {
+        Object.keys(localStorage).forEach((k) => {
+          if (k.startsWith("sb-") && k.endsWith("-auth-token")) {
+            localStorage.removeItem(k);
+          }
+        });
+      } catch (_) {}
+    }
+
+    function getSupabaseClient() {
+      if (!window.supabase || !_cfgReady()) return null;
+      if (
+        !mbgSupabaseClient ||
+        mbgSupabaseClient._mbgUrl !== sbConfig.url ||
+        mbgSupabaseClient._mbgKey !== sbConfig.anonKey
+      ) {
+        mbgSupabaseClient = window.supabase.createClient(sbConfig.url, sbConfig.anonKey, {
+          auth: {
+            // Keep auth tokens in memory/sessionStorage only (never persistent localStorage on shared devices)
+            persistSession: true,
+            storage: window.sessionStorage,
+            autoRefreshToken: true,
+            detectSessionInUrl: true,
+          },
+        });
+        mbgSupabaseClient._mbgUrl = sbConfig.url;
+        mbgSupabaseClient._mbgKey = sbConfig.anonKey;
+      }
+      return mbgSupabaseClient;
+    }
+
+    function parseAuthParamsFromUrl() {
+      const params = new URLSearchParams();
+      const rawHash = (window.location.hash || "").replace(/^#/, "");
+      const rawSearch = (window.location.search || "").replace(/^\?/, "");
+
+      if (rawSearch) {
+        new URLSearchParams(rawSearch).forEach((v, k) => params.set(k, v));
+      }
+      if (rawHash) {
+        new URLSearchParams(rawHash).forEach((v, k) => params.set(k, v));
+      }
+      return params;
+    }
+
+    function clearAuthParamsFromUrl() {
+      const cleanSearch = window.location.search
+        .replace(/([?&])(code|token_hash|type|access_token|refresh_token|error|error_description)=[^&]*(&|$)/g, (_, p1, __, p3) => (p3 ? p1 : ""))
+        .replace(/[?&]$/, "");
+      try {
+        history.replaceState(null, "", window.location.pathname + cleanSearch);
+      } catch (_) {}
+    }
+
+    function showEmailConfirmedUi({ isAdmin, email, name }) {
+      confirmedRedirectRole = isAdmin ? "admin" : "customer";
+      const banner = document.getElementById("emailConfirmedBanner");
+      const titleEl = document.getElementById("emailConfirmedTitle");
+      const subEl = document.getElementById("emailConfirmedSub");
+      const actionBtn = document.getElementById("emailConfirmedActionBtn");
+
+      if (banner && titleEl && subEl && actionBtn) {
+        titleEl.textContent = `Email confirmed — ${email || "Konti yawe"} yemejwe neza!`;
+        if (isAdmin) {
+          subEl.textContent = `Wemejwe nka Admin (${name || email}). Kanda "Jya muri Admin Account" uhite ubona ibya Admin.`;
+          actionBtn.textContent = "Jya muri Admin Account";
+        } else {
+          subEl.textContent = `Murakaza neza ${name || ""}! Email yawe yemejwe, konti yawe irafunguye.`;
+          actionBtn.textContent = "Jya muri Konti Yanjye";
+        }
+        banner.classList.remove("hidden");
+      }
+    }
+
+    function dismissEmailConfirmedBanner() {
+      const banner = document.getElementById("emailConfirmedBanner");
+      if (banner) banner.classList.add("hidden");
+    }
+
+    async function goToConfirmedAccount() {
+      dismissEmailConfirmedBanner();
+      if (confirmedRedirectRole === "admin" && isAdminAuthenticated && adminAccessToken) {
+        await openAdminDashboard();
+        return;
+      }
+      if (currentCustomer) {
+        updateCartUI();
+        await openMyOrdersModal();
+      } else {
+        openAuthModal("login");
+      }
+    }
+
+    function buildProfileFromUser(user) {
+      const meta = user?.user_metadata || {};
+      const email = (user?.email || "").toLowerCase();
+      return {
+        id: user?.id || "",
+        name: meta.full_name || (email ? email.split("@")[0] : "Customer"),
+        email,
+        phone: meta.phone || "",
+        district: meta.district || "Kigali",
+      };
+    }
+
+    async function _onConfirmRedirect() {
+      const client = getSupabaseClient();
+      if (!client) return false;
+
+      const params = parseAuthParamsFromUrl();
+      const authType = (params.get("type") || "").toLowerCase();
+      const errorDesc = params.get("error_description") || params.get("error") || "";
+      const hasUrlAuthArtifacts = Boolean(
+        params.get("access_token") || params.get("code") || params.get("token_hash") || authType
+      );
+
+      if (errorDesc) {
+        showToast(`Email confirmation error: ${decodeURIComponent(errorDesc)}`);
+        clearAuthParamsFromUrl();
+        return false;
+      }
+
+      if (!hasUrlAuthArtifacts) return false;
+
+      try {
+        const { data, error } = await client.auth.getSession();
+        clearAuthParamsFromUrl();
+        if (error || !data?.session?.user) {
+          return false;
+        }
+
+        const session = data.session;
+        const userObj = session.user;
+
+        if (authType === "recovery") {
+          recoverySessionToken = session.access_token;
+          openNewPasswordPage({ hasDirectToken: true, email: userObj.email || "" });
+          return true;
+        }
+
+        const profile = buildProfileFromUser(userObj);
+        const userIsAdmin = _checkStaffRole(userObj);
+
+        if (userIsAdmin) {
+          adminAccessToken = session.access_token;
+          adminUserEmail = profile.email;
+          isAdminAuthenticated = true;
+        }
+
+        if (profile.email) {
+          await completeCustomerSession(profile, session);
+        }
+
+        showEmailConfirmedUi({
+          isAdmin: userIsAdmin,
+          email: profile.email || "Konti yawe",
+          name: profile.name,
+        });
+
+        showToast("Email confirmed! Konti yawe yemejwe neza.");
+
+        if (userIsAdmin && isAdminAuthenticated) {
+          await openAdminDashboard();
+        }
+        return true;
+      } catch (_) {
+        clearAuthParamsFromUrl();
+        return false;
+      }
+    }
+
+    function getCurrentLang() {
+      const saved = (localStorage.getItem(LANG_STORAGE_KEY) || "").toLowerCase();
+      return SUPPORTED_LANGS.includes(saved) ? saved : "rw";
+    }
+
+    function t(key) {
+      const lang = getCurrentLang();
+      return (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || TRANSLATIONS.rw[key] || key;
+    }
+
+    function getProductDescription(product, lang = getCurrentLang()) {
+      if (!product || typeof product !== "object") return t("noDescription");
+      const byLang =
+        (lang === "rw" && (product.description_rw || product.desc_rw)) ||
+        (lang === "en" && (product.description_en || product.desc_en)) ||
+        (lang === "fr" && (product.description_fr || product.desc_fr));
+
+      const fallback =
+        product.description ||
+        product.details ||
+        product.description_en ||
+        product.description_rw ||
+        product.description_fr ||
+        "";
+
+      const finalText = String(byLang || fallback || "").trim();
+      return finalText || t("noDescription");
+    }
+
+    function updateLangButtonsUI(lang) {
+      document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+        const isActive = btn.getAttribute("data-lang-btn") === lang;
+        btn.classList.toggle("bg-mbgBlue-800", isActive);
+        btn.classList.toggle("text-white", isActive);
+        btn.classList.toggle("text-mbgBlue-900", !isActive);
+      });
+    }
+
+    function applyLanguage(lang, { markChosen = true } = {}) {
+      const normalized = SUPPORTED_LANGS.includes(lang) ? lang : "rw";
+      localStorage.setItem(LANG_STORAGE_KEY, normalized);
+      if (markChosen) {
+        localStorage.setItem(LANG_CHOSEN_KEY, "1");
+      }
+      document.documentElement.lang = normalized;
+
+      const modalTitle = document.getElementById("lang-modal-title");
+      const modalSub = document.getElementById("lang-modal-sub");
+      if (modalTitle) modalTitle.textContent = t("langModalTitle");
+      if (modalSub) modalSub.textContent = t("langModalSub");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key && TRANSLATIONS[normalized]?.[key]) {
+          el.textContent = TRANSLATIONS[normalized][key];
+        }
+      });
+
+      updateLangButtonsUI(normalized);
+      renderProducts();
+    }
+
+    function openLangModal() {
+      const modal = document.getElementById("lang-modal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLangModal() {
+      const modal = document.getElementById("lang-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openProductDetail(productId) {
+      const product = products.find((p) => Number(p.id) === Number(productId));
+      const modal = document.getElementById("product-detail-modal");
+      if (!modal || !product) return;
+
+      document.getElementById("detail-category").textContent = product.category || "MBG";
+      document.getElementById("detail-name").textContent = product.title || "";
+      document.getElementById("detail-price").textContent = formatRWF(product.price);
+      document.getElementById("detail-stock").textContent = t("inStock");
+      document.getElementById("detail-desc-label").textContent = t("descriptionLabel");
+      document.getElementById("detail-description").textContent = getProductDescription(product);
+
+      const mediaSlot = document.getElementById("detail-media-slot");
+      if (isCleanHttpsUrl(product.video) && product.video) {
+        mediaSlot.innerHTML = `<video src="${escapeHTML(product.video.trim())}" controls playsinline class="w-full h-48 object-cover rounded-xl bg-slate-900"></video>`;
+      } else if (isCleanHttpsUrl(product.image) && product.image) {
+        mediaSlot.innerHTML = `<img src="${escapeHTML(product.image.trim())}" alt="${escapeHTML(product.title)}" onerror="this.outerHTML=${JSON.stringify(getCategorySVG(product.category)).replace(/</g, '<')};" class="max-h-48 object-contain rounded-xl" />`;
+      } else {
+        mediaSlot.innerHTML = getCategorySVG(product.category);
+      }
+
+      const addBtn = document.getElementById("detail-add-cart");
+      addBtn.textContent = t("addToCart");
+      addBtn.onclick = () => {
+        addToCart(product.id, true);
+        closeProductDetail();
+      };
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeProductDetail() {
+      const modal = document.getElementById("product-detail-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function _callFn(functionName = _mbg_fn_01, payload = {}) {
+      const client = getSupabaseClient();
+      if (!client) {
+        throw new Error("Igenamiterere rirabura.");
+      }
+      const { data, error } = await client.functions.invoke(functionName, {
+        body: payload,
+      });
+      if (error) {
+        throw new Error(error.message || "Edge Function error");
+      }
+      return data;
+    }
+
+    async function _testFn() {
+      const statusEl = document.getElementById("sbConnectionStatus");
+      try {
+        if (statusEl) statusEl.textContent = `Testing ${_mbg_fn_01}...`;
+        const result = await _callFn(_mbg_fn_01, { action: "health_check", name: "MBG Rwanda" });
+        const summary = JSON.stringify(result).slice(0, 140);
+        if (statusEl) statusEl.textContent = `${_mbg_fn_01} OK: ${summary}`;
+        showToast(`${_mbg_fn_01} yasubije neza!`);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `${_mbg_fn_01} error: ${err.message}`;
+        showToast(`Error: ${err.message}`);
+      }
+    }
+
+    function _cfgLoad() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(_mbg_k_cfg) || "{}");
+        const candidateUrl = ((saved.url || _mbg_ep_01).trim()).replace(/\/+$/, "");
+        sbConfig = {
+          url: /^https:\/\//i.test(candidateUrl) ? candidateUrl : _mbg_ep_01,
+          anonKey: (saved.anonKey || _mbg_pk_02).trim(),
+        };
+      } catch (e) {
+        sbConfig = { url: _mbg_ep_01, anonKey: _mbg_pk_02 };
+      }
+      _syncPill();
+    }
+
+    function _cfgReady() {
+      return Boolean(sbConfig.url && sbConfig.anonKey);
+    }
+
+    function _syncPill() {
+      const pill = document.getElementById("backendSyncPill");
+      if (!pill) return;
+      if (_cfgReady()) {
+        pill.textContent = "MBG Verified Store";
+        pill.className = "text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full";
+      } else {
+        pill.textContent = "MBG Cloud Config Required";
+        pill.className = "text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full";
+      }
+    }
+
+    function isCleanHttpsUrl(url) {
+      if (!url) return true;
+      if (url.startsWith("data:") || url.startsWith("blob:")) return false;
+      return /^https:\/\//i.test(url.trim());
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatRWF(amount) {
+      return Number(amount || 0).toLocaleString("en-US") + " RWF";
+    }
+
+    function isValidRwandaPhone(phone) {
+      const cleaned = phone.replace(/[\s\-()]/g, "");
+      return /^(\+?250|0)?7[2389]\d{7}$/.test(cleaned);
+    }
+
+    function normalizeRwandaPhone(phone) {
+      const cleaned = phone.replace(/[\s\-()]/g, "");
+      if (cleaned.startsWith("+250")) return cleaned;
+      if (cleaned.startsWith("250")) return "+" + cleaned;
+      if (cleaned.startsWith("0")) return "+250" + cleaned.slice(1);
+      return "+250" + cleaned;
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    }
+
+    // Strict server-assigned role check: ONLY app_metadata.role === 'admin' is trusted
+    function _checkStaffRole(user) {
+      return Boolean(user && user.app_metadata && user.app_metadata.role === "admin");
+    }
+
+    function loadProducts() {
+      try {
+        const saved = localStorage.getItem(_mbg_k_prod);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            products = parsed.map((p) => ({
+              ...p,
+              image: isCleanHttpsUrl(p.image) ? p.image : "",
+              video: isCleanHttpsUrl(p.video) ? p.video : "",
+            }));
+            return;
+          }
+        }
+      } catch (e) {}
+      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    }
+
+    function persistProducts() {
+      localStorage.setItem(_mbg_k_prod, JSON.stringify(products));
+    }
+
+    function getCustomerAccountKey(cust = currentCustomer) {
+      if (!cust) return "";
+      return (cust.id || cust.email || "").trim().toLowerCase();
+    }
+
+    function loadAccountCart() {
+      const accountKey = getCustomerAccountKey();
+      if (!accountKey) {
+        cart = [];
+        return;
+      }
+      try {
+        const allCarts = JSON.parse(localStorage.getItem(_mbg_k_bag) || "{}");
+        const userItems = Array.isArray(allCarts[accountKey]) ? allCarts[accountKey] : [];
+        const now = Date.now();
+        const validItems = userItems.filter((item) => item.addedAt && (now - item.addedAt) < CART_EXPIRY_MS);
+        cart = validItems;
+        if (validItems.length !== userItems.length) {
+          allCarts[accountKey] = validItems;
+          localStorage.setItem(_mbg_k_bag, JSON.stringify(allCarts));
+        }
+      } catch (e) {
+        cart = [];
+      }
+    }
+
+    function persistAccountCart() {
+      const accountKey = getCustomerAccountKey();
+      if (!accountKey) return;
+      try {
+        const allCarts = JSON.parse(localStorage.getItem(_mbg_k_bag) || "{}");
+        allCarts[accountKey] = cart;
+        localStorage.setItem(_mbg_k_bag, JSON.stringify(allCarts));
+      } catch (e) {}
+    }
+
+    function clearAccountCartStorage(accountKey) {
+      if (!accountKey) return;
+      try {
+        const allCarts = JSON.parse(localStorage.getItem(_mbg_k_bag) || "{}");
+        delete allCarts[accountKey];
+        localStorage.setItem(_mbg_k_bag, JSON.stringify(allCarts));
+      } catch (_) {}
+    }
+
+    function enforceCartExpiry() {
+      if (!currentCustomer || cart.length === 0) return;
+      const now = Date.now();
+      const beforeCount = cart.length;
+      cart = cart.filter((item) => item.addedAt && (now - item.addedAt) < CART_EXPIRY_MS);
+      if (cart.length !== beforeCount) {
+        persistAccountCart();
+        updateCartUI();
+        showToast("Ibicuruzwa byarengeje amasaha 2 muri Cart byavuyemo.");
+      } else {
+        updateCartExpiryBanner();
+      }
+    }
+
+    function updateCartExpiryBanner() {
+      const banner = document.getElementById("cartExpiryBanner");
+      if (!banner) return;
+      if (!currentCustomer || cart.length === 0) {
+        banner.textContent = "Cart items expire automatically after 2 hours";
+        return;
+      }
+      const oldestAdded = Math.min(...cart.map((i) => i.addedAt || Date.now()));
+      const remainingMs = Math.max(0, CART_EXPIRY_MS - (Date.now() - oldestAdded));
+      const minsLeft = Math.ceil(remainingMs / 60000);
+      banner.textContent = `Account Cart • Expires in ${minsLeft} min`;
+    }
+
+    async function restoreActiveSession() {
+      const client = getSupabaseClient();
+      if (!client) {
+        renderCustomerAuthUI();
+        updateOrderBadges();
+        return;
+      }
+      try {
+        const { data } = await client.auth.getSession();
+        const session = data?.session || null;
+        if (session?.user) {
+          const profile = buildProfileFromUser(session.user);
+          currentCustomer = profile;
+          customerAuthSession = session;
+          if (_checkStaffRole(session.user)) {
+            adminAccessToken = session.access_token;
+            adminUserEmail = profile.email;
+            isAdminAuthenticated = true;
+          }
+          loadAccountCart();
+          renderCustomerAuthUI();
+          updateOrderBadges();
+          await _pullCustOrders().catch(() => {});
+          updateOrderBadges();
+          return;
+        }
+      } catch (_) {}
+      currentCustomer = null;
+      customerAuthSession = null;
+      cart = [];
+      orders = [];
+      renderCustomerAuthUI();
+      updateOrderBadges();
+    }
+
+    function getCategorySVG(category) {
+      if (category === "Incubators") {
+        return `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><rect x="14" y="20" width="72" height="62" rx="10" fill="#E3F2FD" stroke="#0D47A1" stroke-width="4"/><rect x="22" y="28" width="56" height="26" rx="5" fill="#FFFFFF" stroke="#1565C0" stroke-width="2.5"/><ellipse cx="34" cy="42" rx="5" ry="7" fill="#FFC107"/><ellipse cx="50" cy="42" rx="5" ry="7" fill="#FFC107"/><ellipse cx="66" cy="42" rx="5" ry="7" fill="#FFC107"/><rect x="24" y="61" width="32" height="12" rx="3" fill="#0D47A1"/><text x="40" y="70" text-anchor="middle" fill="#FFC107" font-size="8" font-weight="bold" font-family="monospace">37.8°C</text><circle cx="69" cy="67" r="6" fill="#FFC107"/></svg>`;
+      }
+      if (category === "Incubator Parts") {
+        return `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><rect x="16" y="26" width="68" height="48" rx="8" fill="#0D47A1"/><rect x="24" y="34" width="38" height="22" rx="4" fill="#082E6B" stroke="#FFC107" stroke-width="2"/><text x="43" y="49" text-anchor="middle" fill="#FFC107" font-size="11" font-weight="bold" font-family="monospace">37.7</text><circle cx="72" cy="40" r="4" fill="#FFC107"/><circle cx="72" cy="52" r="4" fill="#FFFFFF"/><path d="M30 74V84M45 74V84M60 74V84" stroke="#1565C0" stroke-width="3" stroke-linecap="round"/></svg>`;
+      }
+      if (category === "Auto Tools") {
+        return `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><rect x="28" y="18" width="44" height="64" rx="8" fill="#0D47A1"/><rect x="35" y="26" width="30" height="20" rx="3" fill="#FFC107"/><text x="50" y="39" text-anchor="middle" fill="#082E6B" font-size="8" font-weight="bold">AUTO</text><circle cx="42" cy="56" r="3" fill="#4ADE80"/><circle cx="50" cy="56" r="3" fill="#FFC107"/><circle cx="58" cy="56" r="3" fill="#FFFFFF"/><rect x="36" y="66" width="28" height="8" rx="2" fill="#1565C0"/></svg>`;
+      }
+      return `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="54" r="24" fill="#FFC107"/><circle cx="64" cy="38" r="13" fill="#FFB300"/><path d="M76 38L84 41L76 44Z" fill="#0D47A1"/><circle cx="67" cy="36" r="2" fill="#082E6B"/><path d="M44 77V85M56 77V85" stroke="#0D47A1" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+    }
+
+    function renderCleanProductMedia(product) {
+      const safeTitle = escapeHTML(product.title);
+      const safeCat = escapeHTML(product.category);
+      const safeImg = isCleanHttpsUrl(product.image) ? escapeHTML(product.image.trim()) : "";
+      const safeVid = isCleanHttpsUrl(product.video) ? escapeHTML(product.video.trim()) : "";
+
+      if (safeVid) {
+        return `<video src="${safeVid}" ${safeImg ? `poster="${safeImg}"` : ""} controls playsinline preload="metadata" aria-label="MBG ${safeTitle} - ${safeCat}" class="w-full h-40 object-cover rounded-xl bg-slate-900"></video>`;
+      }
+
+      if (safeImg) {
+        return `<img src="${safeImg}" alt="MBG ${safeTitle} - ${safeCat}" loading="lazy" onerror="this.classList.add('hidden'); if (this.nextElementSibling) { this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex'); }" class="w-full h-40 object-contain rounded-xl" /><div class="hidden w-full h-40 items-center justify-center">${getCategorySVG(product.category)}</div>`;
+      }
+
+      return `<div class="w-full h-40 flex items-center justify-center">${getCategorySVG(product.category)}</div>`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const emptyState = document.getElementById("emptyState");
+      if (!grid || !emptyState) return;
+
+      const filtered = products.filter((p) => {
+        const matchesCat = currentCategory === "all" || p.category === currentCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const localizedDesc = getProductDescription(p).toLowerCase();
+        const matchesSearch =
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          localizedDesc.includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered
+        .map(
+          (product) => `
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xl hover:border-mbgBlue-200 transition-all duration-200 flex flex-col overflow-hidden group">
+          <div class="relative bg-gradient-to-b from-mbgBlue-50 to-white p-4 flex items-center justify-center border-b border-slate-100">
+            <span class="absolute top-3 left-3 z-10 bg-mbgBlue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+              ${escapeHTML(product.category)}
+            </span>
+            <span class="absolute top-3 right-3 z-10 bg-mbgYellow-400 text-mbgBlue-900 text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
+              ${isCleanHttpsUrl(product.video) && product.video ? "Video" : "Free Delivery"}
+            </span>
+            <div class="w-full pt-5">
+              ${renderCleanProductMedia(product)}
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-extrabold text-mbgBlue-900 text-base leading-snug">${escapeHTML(product.title)}</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed line-clamp-2">${escapeHTML(getProductDescription(product))}</p>
+              <button
+                type="button"
+                onclick="openProductDetail(${product.id})"
+                class="mt-2 inline-block text-xs font-extrabold text-mbgBlue-700 hover:text-mbgBlue-900 underline cursor-pointer"
+              >
+                ${escapeHTML(t("viewDetails"))}
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <div class="flex items-baseline justify-between">
+                <span class="text-lg font-black text-mbgBlue-900">${formatRWF(product.price)}</span>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">${escapeHTML(t("inStock"))}</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="addToCart(${product.id}, false)" class="bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-extrabold text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 cursor-pointer">
+                  <span>+ ${escapeHTML(t("addToCart"))}</span>
+                </button>
+                <button type="button" onclick="addToCart(${product.id}, true)" class="bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-bold text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1 cursor-pointer">
+                  <span>${escapeHTML(t("orderNow"))}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.remove("bg-mbgBlue-50", "text-mbgBlue-900");
+          btn.classList.add("bg-mbgBlue-800", "text-white", "shadow-sm");
+        } else {
+          btn.classList.add("bg-mbgBlue-50", "text-mbgBlue-900");
+          btn.classList.remove("bg-mbgBlue-800", "text-white", "shadow-sm");
+        }
+      });
+      renderProducts();
+    }
+
+    function selectCategory(cat) {
+      filterCategory(cat);
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      document.getElementById("desktopSearch").value = val;
+      document.getElementById("mobileSearch").value = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      searchQuery = "";
+      document.getElementById("desktopSearch").value = "";
+      document.getElementById("mobileSearch").value = "";
+      filterCategory("all");
+    }
+
+    function openAuthModal(mode = "login") {
+      switchAuthMode(mode);
+      document.getElementById("authModal").classList.remove("hidden");
+      document.getElementById("authModal").classList.add("flex");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.add("hidden");
+      document.getElementById("authModal").classList.remove("flex");
+    }
+
+    function switchAuthMode(mode) {
+      const loginView = document.getElementById("loginView");
+      const registerView = document.getElementById("registerView");
+      const forgotView = document.getElementById("forgotView");
+      const tabLogin = document.getElementById("tabLoginBtn");
+      const tabRegister = document.getElementById("tabRegisterBtn");
+      const subtitle = document.getElementById("authModalSubtitle");
+
+      loginView.classList.add("hidden");
+      registerView.classList.add("hidden");
+      forgotView.classList.add("hidden");
+      document.getElementById("loginError").classList.add("hidden");
+      document.getElementById("registerError").classList.add("hidden");
+      document.getElementById("forgotError").classList.add("hidden");
+
+      tabLogin.className = "py-2 rounded-lg text-xs font-bold text-mbgBlue-900 hover:bg-white transition cursor-pointer";
+      tabRegister.className = "py-2 rounded-lg text-xs font-bold text-mbgBlue-900 hover:bg-white transition cursor-pointer";
+
+      if (mode === "register") {
+        registerView.classList.remove("hidden");
+        tabRegister.className = "py-2 rounded-lg text-xs font-black bg-mbgBlue-800 text-white transition cursor-pointer";
+        subtitle.textContent = "Create Account — Fungura konti nshya";
+      } else if (mode === "forgot") {
+        forgotView.classList.remove("hidden");
+        document.getElementById("forgotStep1").classList.remove("hidden");
+        document.getElementById("forgotStep2").classList.add("hidden");
+        document.getElementById("forgotSupportFallback").classList.add("hidden");
+        subtitle.textContent = "Forgot Password — Saba ubufasha bwa password";
+      } else {
+        loginView.classList.remove("hidden");
+        tabLogin.className = "py-2 rounded-lg text-xs font-black bg-mbgBlue-800 text-white transition cursor-pointer";
+        subtitle.textContent = "Login — Injira muri konti yawe";
+      }
+    }
+
+    async function handleLoginSubmit() {
+      const email = document.getElementById("loginIdentifierInput").value.trim().toLowerCase();
+      const password = document.getElementById("loginPasswordInput").value;
+      const errEl = document.getElementById("loginError");
+      const btn = document.getElementById("loginSubmitBtn");
+      errEl.classList.add("hidden");
+
+      if (!isValidEmail(email) || !password) {
+        errEl.textContent = "Andika Email yemewe n'ijambo ry'ibanga (Password).";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const client = getSupabaseClient();
+      if (!client) {
+        errEl.textContent = "Serivisi yo kwinjira ntiyabashije gufunguka. Ongera ugerageze.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Birimo kwinjira...";
+
+      try {
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        if (error || !data?.session || !data?.user) {
+          throw new Error(error?.message || "Email cyangwa password si byo.");
+        }
+
+        document.getElementById("loginPasswordInput").value = "";
+        const profile = buildProfileFromUser(data.user);
+        await completeCustomerSession(profile, data.session);
+
+        if (_checkStaffRole(data.user)) {
+          adminAccessToken = data.session.access_token;
+          adminUserEmail = profile.email;
+          isAdminAuthenticated = true;
+          await openAdminDashboard();
+        }
+      } catch (err) {
+        errEl.textContent = err.message || "Ntibikunze kwinjira. Reba email na password.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Login to Account";
+      }
+    }
+
+    async function handleCreateAccountSubmit() {
+      const name = document.getElementById("regNameInput").value.trim();
+      const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
+      const rawPhone = document.getElementById("regPhoneInput").value.trim();
+      const district = document.getElementById("regDistrictInput").value.trim();
+      const password = document.getElementById("regPasswordInput").value;
+      const errEl = document.getElementById("registerError");
+      const btn = document.getElementById("registerSubmitBtn");
+      errEl.classList.add("hidden");
+
+      if (!name || name.length < 2) {
+        errEl.textContent = "Andika amazina yawe yose (Full Name).";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!isValidEmail(email)) {
+        errEl.textContent = "Andika aderesi ya email yemewe.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!isValidRwandaPhone(rawPhone)) {
+        errEl.textContent = "Andika nimero ya telefone yo mu Rwanda yemewe (078..., 079..., 072..., 073...).";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!district) {
+        errEl.textContent = "Andika Akarere cyangwa aho uherereye.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!password || password.length < 6) {
+        errEl.textContent = "Hanga Password ifite nibura inyuguti 6.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      const client = getSupabaseClient();
+      if (!client) {
+        errEl.textContent = "Serivisi yo kwinjira ntiyabashije gufunguka. Ongera ugerageze.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const phone = normalizeRwandaPhone(rawPhone);
+      btn.disabled = true;
+      btn.textContent = "Birimo gufungura konti...";
+
+      try {
+        const redirectTo = `${window.location.origin}${window.location.pathname}`;
+        const { data, error } = await client.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: redirectTo,
+            // Only safe contact fields go into user_metadata; role is NEVER set from client
+            data: { full_name: name, phone, district },
+          },
+        });
+
+        if (error) {
+          throw new Error(error.message || "Ntibikunze gufungura konti.");
+        }
+
+        document.getElementById("regPasswordInput").value = "";
+        const userId = data.user?.id || "";
+        const profile = { id: userId, name, email, phone, district };
+
+        if (data.session) {
+          await completeCustomerSession(profile, data.session);
+          showEmailConfirmedUi({
+            isAdmin: Boolean(data.user && _checkStaffRole(data.user)),
+            email,
+            name,
+          });
+        } else {
+          closeAuthModal();
+          showToast("Konti yafunguwe! Reba email yawe ukande link yo kwemeza.");
+        }
+      } catch (err) {
+        errEl.textContent = err.message || "Ntibikunze gufungura konti.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+      }
+    }
+
+    async function requestForgotPasswordOtp() {
+      const email = document.getElementById("forgotEmailInput").value.trim().toLowerCase();
+      const errEl = document.getElementById("forgotError");
+      const fallbackBox = document.getElementById("forgotSupportFallback");
+      errEl.classList.add("hidden");
+      fallbackBox.classList.add("hidden");
+
+      if (!isValidEmail(email)) {
+        errEl.textContent = "Andika aderesi ya email yemewe.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const sendBtn = document.getElementById("sendForgotOtpBtn");
+      const originalText = sendBtn.textContent;
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Birimo koherezwa...";
+
+      try {
+        const client = getSupabaseClient();
+        if (!client) throw new Error("Service not ready");
+
+        const redirectTo = `${window.location.origin}${window.location.pathname}`;
+        const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+        if (error) {
+          throw new Error(error.message || "Recover request failed");
+        }
+        document.getElementById("forgotOtpNotice").innerHTML =
+          `Ubutumwa bwo guhindura password bwoherejwe kuri <strong>${escapeHTML(email)}</strong> kuri email yawe.`;
+        document.getElementById("forgotStep1").classList.add("hidden");
+        document.getElementById("forgotStep2").classList.remove("hidden");
+        showToast("Ubutumwa bwo guhindura password bwoherejwe kuri email!");
+      } catch (err) {
+        errEl.textContent = "Ntibikunze kohereza ubutumwa bwa email ako kanya. Ushobora kuvugana na WhatsApp Support (+250 795 686 996).";
+        errEl.classList.remove("hidden");
+        fallbackBox.classList.remove("hidden");
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = originalText;
+      }
+    }
+
+    let recoverySessionToken = "";
+
+    function openNewPasswordPage({ hasDirectToken = false, email = "" } = {}) {
+      closeAuthModal();
+      const page = document.getElementById("resetPasswordPage");
+      const codeFields = document.getElementById("resetCodeFields");
+      const emailInput = document.getElementById("resetAccountEmailInput");
+      const codeInput = document.getElementById("resetRecoveryCodeInput");
+      const p1 = document.getElementById("createNewPasswordInput");
+      const p2 = document.getElementById("confirmNewPasswordInput");
+      const errEl = document.getElementById("newPasswordError");
+
+      errEl.classList.add("hidden");
+      p1.value = "";
+      p2.value = "";
+      codeInput.value = "";
+
+      const prefillEmail = email || document.getElementById("forgotEmailInput")?.value?.trim() || "";
+      if (prefillEmail) emailInput.value = prefillEmail;
+
+      if (hasDirectToken && recoverySessionToken) {
+        codeFields.classList.add("hidden");
+      } else {
+        recoverySessionToken = "";
+        codeFields.classList.remove("hidden");
+      }
+
+      page.classList.remove("hidden");
+      page.classList.add("flex");
+    }
+
+    function closeNewPasswordPage() {
+      recoverySessionToken = "";
+      document.getElementById("resetRecoveryCodeInput").value = "";
+      document.getElementById("createNewPasswordInput").value = "";
+      document.getElementById("confirmNewPasswordInput").value = "";
+      const page = document.getElementById("resetPasswordPage");
+      page.classList.add("hidden");
+      page.classList.remove("flex");
+    }
+
+    async function _saveResetPwd() {
+      const email = document.getElementById("resetAccountEmailInput").value.trim().toLowerCase();
+      const code = document.getElementById("resetRecoveryCodeInput").value.trim();
+      const newPassword = document.getElementById("createNewPasswordInput").value;
+      const confirmPassword = document.getElementById("confirmNewPasswordInput").value;
+      const errEl = document.getElementById("newPasswordError");
+      const btn = document.getElementById("saveNewPasswordBtn");
+      errEl.classList.add("hidden");
+
+      if (!newPassword || newPassword.length < 6) {
+        errEl.textContent = "Ijambo ry'ibanga rishya rigomba kugira nibura inyuguti 6.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        errEl.textContent = "Create New Password na Confirm New Password ntibihura.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      const client = getSupabaseClient();
+      if (!client) {
+        errEl.textContent = "Ntibishobotse guhuza na serivisi. Ongera ugerageze.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Birimo kubikwa...";
+
+      try {
+        if (!recoverySessionToken) {
+          if (!isValidEmail(email) || !code) {
+            throw new Error("Andika Email yawe na Verification Code woherejwe.");
+          }
+          const { data: verifyData, error: verifyError } = await client.auth.verifyOtp({
+            email,
+            token: code,
+            type: "recovery",
+          });
+          if (verifyError || !verifyData?.session?.access_token) {
+            throw new Error(verifyError?.message || "Code yanditswe si yo cyangwa yarangiye.");
+          }
+          recoverySessionToken = verifyData.session.access_token;
+        }
+
+        const { error: updateError } = await client.auth.updateUser({ password: newPassword });
+        if (updateError) {
+          throw new Error(updateError.message || "Ntibikunze guhindura ijambo ry'ibanga.");
+        }
+
+        recoverySessionToken = "";
+        closeNewPasswordPage();
+        showToast("Ijambo ry'ibanga rishya ryabitswe neza! Injira ukoresheje password nshya.");
+        openAuthModal("login");
+      } catch (err) {
+        errEl.textContent = err.message || "Habayemo ikibazo mu guhindura ijambo ry'ibanga.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save New Password";
+      }
+    }
+
+    function contactWhatsappForForgotOtp() {
+      const email = document.getElementById("forgotEmailInput").value.trim().toLowerCase();
+      const text = `Muraho *Mizi Business Group (MBG)*! Ndasaba ubufasha bwo guhindura ijambo ry'ibanga rya konti:
+• *Email:* ${email || "ntiyanditswe"}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener noreferrer");
+    }
+
+    async function completeCustomerSession(user, sessionObj = null) {
+      currentCustomer = {
+        id: user.id || "",
+        name: user.name,
+        email: user.email.toLowerCase(),
+        phone: user.phone,
+        district: user.district,
+      };
+      customerAuthSession = sessionObj;
+      loadAccountCart();
+      closeAuthModal();
+      renderCustomerAuthUI();
+      updateCartUI();
+      updateOrderBadges();
+      await _pullCustOrders().then(() => updateOrderBadges()).catch(() => {});
+      showToast(`Murakaza neza, ${currentCustomer.name}!`);
+    }
+
+    async function signOutCustomer() {
+      const prevAccountKey = getCustomerAccountKey();
+      const client = getSupabaseClient();
+      if (client) {
+        try { await client.auth.signOut(); } catch (_) {}
+      }
+
+      // Wipe all in-memory & browser-stored sensitive session, PII, orders, audit logs, and cart cache
+      currentCustomer = null;
+      customerAuthSession = null;
+      isAdminAuthenticated = false;
+      adminAccessToken = "";
+      adminUserEmail = "";
+      cart = [];
+      orders = [];
+      auditLogs = [];
+      clearAccountCartStorage(prevAccountKey);
+      purgeLegacyAndSensitiveStorage();
+      try { sessionStorage.clear(); } catch (_) {}
+
+      const nameInput = document.getElementById("orderFullName");
+      const phoneInput = document.getElementById("orderPhone");
+      const locInput = document.getElementById("customerLocation");
+      const refInput = document.getElementById("orderPaymentRef");
+      if (nameInput) nameInput.value = "";
+      if (phoneInput) phoneInput.value = "";
+      if (locInput) locInput.value = "";
+      if (refInput) refInput.value = "";
+
+      closeAdminDashboard();
+      closeMyOrdersModal();
+      renderCustomerAuthUI();
+      updateCartUI();
+      updateOrderBadges();
+      showToast("Wasohotse muri konti yawe, amakuru yose yasibwe muri iyi browser.");
+    }
+
+    function renderCustomerAuthUI() {
+      const slot = document.getElementById("authHeaderSlot");
+      const cartBanner = document.getElementById("cartCustomerBanner");
+
+      if (currentCustomer) {
+        const firstName = currentCustomer.name.split(" ")[0];
+        const adminQuickBtn = isAdminAuthenticated
+          ? `<button type="button" onclick="openAdminDashboard()" class="text-[11px] font-black bg-mbgYellow-400 text-mbgBlue-950 px-2 py-1 rounded-lg transition cursor-pointer">Admin</button>`
+          : "";
+        slot.innerHTML = `
+          <div class="flex items-center gap-2 bg-mbgBlue-50 border border-mbgBlue-200 px-3 py-1.5 rounded-xl">
+            <div class="text-left">
+              <div class="text-xs font-extrabold text-mbgBlue-900 leading-tight flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>${escapeHTML(firstName)}</span>
+              </div>
+              <div class="text-[10px] font-semibold text-mbgBlue-700">${escapeHTML(currentCustomer.phone || currentCustomer.email)}</div>
+            </div>
+            ${adminQuickBtn}
+            <button type="button" onclick="signOutCustomer()" class="text-[11px] font-bold text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg transition cursor-pointer">Sign Out</button>
+          </div>
+        `;
+
+        if (cartBanner) {
+          cartBanner.innerHTML = `
+            <div>
+              <span class="font-extrabold text-mbgBlue-900">${escapeHTML(currentCustomer.name)}</span>
+              <span class="text-slate-600 block">${escapeHTML(currentCustomer.email)} • ${escapeHTML(currentCustomer.district)}</span>
+            </div>
+            <span class="bg-emerald-100 text-emerald-800 font-extrabold px-2 py-0.5 rounded-md text-[10px]">Active Account</span>
+          `;
+        }
+
+        const nameInput = document.getElementById("orderFullName");
+        const phoneInput = document.getElementById("orderPhone");
+        const locInput = document.getElementById("customerLocation");
+        if (nameInput && !nameInput.value) nameInput.value = currentCustomer.name;
+        if (phoneInput && !phoneInput.value) phoneInput.value = currentCustomer.phone;
+        if (locInput && !locInput.value) locInput.value = currentCustomer.district;
+      } else {
+        slot.innerHTML = `
+          <button type="button" onclick="openAuthModal('login')" class="inline-flex items-center gap-2 bg-mbgBlue-800 hover:bg-mbgBlue-900 text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-2xs transition cursor-pointer">
+            <span>${escapeHTML(t("signInBtn"))}</span>
+          </button>
+        `;
+
+        if (cartBanner) {
+          cartBanner.innerHTML = `
+            <span class="text-slate-700 font-semibold">Injira muri konti kugira ngo ubike Cart:</span>
+            <button type="button" onclick="toggleCart(false); openAuthModal('login');" class="font-extrabold text-mbgBlue-800 underline cursor-pointer">Sign In</button>
+          `;
+        }
+      }
+    }
+
+    function addToCart(productId, openDrawerAfter = false) {
+      if (!currentCustomer) {
+        showToast("Banza winjire (Login) cyangwa ufungure konti (Create Account).");
+        openAuthModal("login");
+        return;
+      }
+
+      enforceCartExpiry();
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+        existing.addedAt = Date.now();
+      } else {
+        cart.push({
+          id: product.id,
+          title: product.title,
+          category: product.category,
+          price: product.price,
+          qty: 1,
+          addedAt: Date.now(),
+        });
+      }
+
+      persistAccountCart();
+      updateCartUI();
+      showToast(`"${product.title}" yagiye muri Cart yawe (amasaha 2).`);
+      if (openDrawerAfter) toggleCart(true);
+    }
+
+    function updateQty(productId, delta) {
+      if (!currentCustomer) return;
+      const idx = cart.findIndex((item) => item.id === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      } else {
+        cart[idx].addedAt = Date.now();
+      }
+      persistAccountCart();
+      updateCartUI();
+    }
+
+    function removeCartItem(productId) {
+      if (!currentCustomer) return;
+      cart = cart.filter((item) => item.id !== productId);
+      persistAccountCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cartBadge");
+      const container = document.getElementById("cartItemsContainer");
+      const totalDisplay = document.getElementById("cartTotalDisplay");
+      const footer = document.getElementById("cartFooter");
+
+      renderCustomerAuthUI();
+      updateCartExpiryBanner();
+
+      if (!currentCustomer) {
+        badge.textContent = "0";
+        footer.classList.add("hidden");
+        container.innerHTML = `
+          <div class="text-center py-14 space-y-3">
+            <h4 class="font-extrabold text-mbgBlue-900">Sign In Required</h4>
+            <p class="text-xs text-slate-500 max-w-xs mx-auto">Injira (Login) cyangwa ufungure konti (Create Account) kugira ngo ubone Cart yawe (ibikwa amasaha 2).</p>
+            <button type="button" onclick="toggleCart(false); openAuthModal('login');" class="bg-mbgBlue-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer">Sign In Now</button>
+          </div>
+        `;
+        return;
+      }
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalItems;
+      totalDisplay.textContent = formatRWF(totalPrice);
+
+      if (cart.length === 0) {
+        footer.classList.add("hidden");
+        container.innerHTML = `
+          <div class="text-center py-14 space-y-3">
+            <h4 class="font-extrabold text-mbgBlue-900">Cart Yawe Iri Ubusa</h4>
+            <p class="text-xs text-slate-500 max-w-xs mx-auto">Hitamo incubators, ibikoresho by'imodoka cyangwa inkoko ushyire muri Cart (bimara amasaha 2).</p>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      container.innerHTML = cart
+        .map((item) => {
+          const minsLeft = Math.max(1, Math.ceil((CART_EXPIRY_MS - (Date.now() - item.addedAt)) / 60000));
+          return `
+          <div class="flex items-center justify-between gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-mbgBlue-900 text-xs sm:text-sm truncate">${escapeHTML(item.title)}</h4>
+              <p class="text-xs font-extrabold text-mbgBlue-700 mt-0.5">${formatRWF(item.price)} × ${item.qty}</p>
+              <span class="text-[10px] text-amber-700 font-semibold">${minsLeft} min left in cart</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1 bg-mbgBlue-50 p-1 rounded-lg">
+                <button type="button" onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-md bg-white text-mbgBlue-900 font-black shadow-2xs hover:bg-mbgYellow-400 transition cursor-pointer">-</button>
+                <span class="w-6 text-center text-xs font-extrabold text-mbgBlue-900">${item.qty}</span>
+                <button type="button" onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-md bg-white text-mbgBlue-900 font-black shadow-2xs hover:bg-mbgYellow-400 transition cursor-pointer">+</button>
+              </div>
+              <button type="button" onclick="removeCartItem(${item.id})" title="Remove" class="p-1.5 text-slate-400 hover:text-red-600 transition cursor-pointer">&#10005;</button>
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+    }
+
+    function toggleCart(open) {
+      if (open) enforceCartExpiry();
+      const overlay = document.getElementById("cartOverlay");
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        overlay.classList.remove("hidden");
+        setTimeout(() => drawer.classList.remove("translate-x-full"), 10);
+      } else {
+        drawer.classList.add("translate-x-full");
+        setTimeout(() => overlay.classList.add("hidden"), 300);
+      }
+    }
+
+    function _mapOrdRow(row) {
+      const statusStr = String(row.payment_status || "PENDING_PAYMENT").toUpperCase();
+      const isPaid = statusStr === "PAID";
+      const codePrefix = row.id ? "MBG-" + String(row.id).replace(/-/g, "").slice(0, 6).toUpperCase() : "MBG-ORDER";
+      return {
+        dbId: row.id || "",
+        orderId: codePrefix,
+        accountKey: (row.user_id || currentCustomer?.id || currentCustomer?.email || "").toString().trim().toLowerCase(),
+        userId: row.user_id || "",
+        customerName: row.customer_name || "",
+        customerEmail: (row.customer_email || currentCustomer?.email || "").toLowerCase(),
+        customerPhone: row.customer_phone || "",
+        district: row.district || row.delivery_address || "",
+        paymentMethod: row.payment_method || "",
+        paymentRef: row.payment_ref || "",
+        items: (() => {
+          if (Array.isArray(row.items)) return row.items;
+          if (typeof row.items === "string" && row.items.trim()) {
+            try {
+              const parsed = JSON.parse(row.items);
+              return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+              return [];
+            }
+          }
+          return [];
+        })(),
+        totalAmount: Number(row.total_rwf ?? row.total_amount ?? 0),
+        paymentConfirmed: isPaid,
+        paymentStatus: statusStr,
+        trackingStatus: row.tracking_status || (isPaid ? "Payment Confirmed • Preparing Delivery" : "Pending Payment Verification"),
+        createdAt: row.created_at ? new Date(row.created_at).toLocaleString("en-GB") : new Date().toLocaleString("en-GB"),
+      };
+    }
+
+    async function _pullCustOrders() {
+      const client = getSupabaseClient();
+      if (!currentCustomer || !client) {
+        return getCustomerOrders();
+      }
+
+      const { data: userData } = await client.auth.getUser();
+      const uid = userData?.user?.id || currentCustomer.id;
+      if (!uid) return [];
+
+      const { data: rows, error } = await client
+        .from("orders")
+        .select("*")
+        .eq("user_id", uid)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        throw new Error(error.message || "Orders fetch failed");
+      }
+
+      const mapped = Array.isArray(rows) ? rows.map(_mapOrdRow) : [];
+      orders = mapped;
+      updateOrderBadges();
+      return mapped;
+    }
+
+    async function _pullStaffOrders() {
+      const client = getSupabaseClient();
+      if (!isAdminAuthenticated || !client) {
+        return orders;
+      }
+
+      const { data: rows, error } = await client
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        throw new Error(error.message || "Admin orders fetch failed");
+      }
+
+      orders = Array.isArray(rows) ? rows.map(_mapOrdRow) : [];
+      updateOrderBadges();
+      return orders;
+    }
+
+    async function _patchOrdRow(order, payload) {
+      const client = getSupabaseClient();
+      if (!isAdminAuthenticated || !client || !order?.dbId) {
+        throw new Error("Admin session or order ID missing.");
+      }
+
+      const { error } = await client
+        .from("orders")
+        .update(payload)
+        .eq("id", order.dbId);
+
+      if (error) {
+        throw new Error(error.message || "Order update failed");
+      }
+      return true;
+    }
+
+    async function submitOrderAndNotify() {
+      if (!currentCustomer) {
+        showToast("Banza winjire muri konti yawe.");
+        openAuthModal("login");
+        return;
+      }
+
+      enforceCartExpiry();
+      if (cart.length === 0) {
+        showToast("Cart yawe iri ubusa cyangwa amasaha 2 yarangiye.");
+        return;
+      }
+
+      const fullName = document.getElementById("orderFullName").value.trim();
+      const phone = document.getElementById("orderPhone").value.trim();
+      const district = document.getElementById("customerLocation").value.trim();
+      const paymentMethod = document.getElementById("orderPaymentMethod").value;
+      const paymentRef = document.getElementById("orderPaymentRef").value.trim();
+
+      if (!fullName || !phone || !district || !paymentMethod) {
+        showToast("Uzuza Amazina, Telefone, Aho uherereye, n'Uburyo bwo Kwishyura.");
+        return;
+      }
+      if (!isValidRwandaPhone(phone)) {
+        showToast("Andika nimero ya telefone yo mu Rwanda yemewe (078..., 079..., 072..., 073...).");
+        return;
+      }
+
+      const client = getSupabaseClient();
+      if (!client) {
+        showToast("Ntibishobotse guhuza na serivisi. Ongera ugerageze.");
+        return;
+      }
+
+      const { data: userData } = await client.auth.getUser();
+      const uid = userData?.user?.id || currentCustomer.id;
+      if (!uid) {
+        showToast("Session yawe yarangiye. Ongera winjire.");
+        openAuthModal("login");
+        return;
+      }
+
+      const normalizedPhone = normalizeRwandaPhone(phone);
+      const lineItems = cart.map((i) => ({
+        product_id: Number(i.id),
+        qty: Math.max(1, Math.min(500, Math.floor(Number(i.qty) || 1))),
+      }));
+
+      let createdOrder = null;
+      let serverValidated = false;
+
+      // Primary path: Server-side authoritative pricing & order creation via Edge Function (smart-action)
+      try {
+        const fnRes = await _callFn(_mbg_fn_01, {
+          action: "create_order",
+          customer_name: fullName,
+          customer_phone: normalizedPhone,
+          district,
+          payment_method: paymentMethod,
+          payment_ref: paymentRef,
+          items: lineItems,
+        });
+        const row = fnRes?.order || (Array.isArray(fnRes?.data) ? fnRes.data[0] : fnRes?.data);
+        if (row && row.id) {
+          createdOrder = _mapOrdRow(row);
+          serverValidated = true;
+        }
+      } catch (fnErr) {
+        console.warn("Edge function create_order unavailable, falling back to RLS-guarded insert:", fnErr.message);
+      }
+
+      // Fallback path: Direct insert using catalog prices (requires DB trigger/RLS to enforce pricing & PENDING_PAYMENT)
+      if (!createdOrder) {
+        const verifiedItems = [];
+        let verifiedTotal = 0;
+        for (const item of lineItems) {
+          const catalogProd = products.find((p) => Number(p.id) === item.product_id);
+          if (!catalogProd) {
+            showToast("Hari igicuruzwa kitakiboneka muri catalog. Ongera ugerageze.");
+            return;
+          }
+          const unitPrice = Number(catalogProd.price);
+          verifiedTotal += unitPrice * item.qty;
+          verifiedItems.push({
+            id: catalogProd.id,
+            title: catalogProd.title,
+            qty: item.qty,
+            price: unitPrice,
+          });
+        }
+
+        const { data: rows, error: insertError } = await client
+          .from("orders")
+          .insert({
+            user_id: uid,
+            customer_name: fullName,
+            customer_phone: normalizedPhone,
+            district,
+            items: verifiedItems,
+            total_rwf: verifiedTotal,
+            payment_method: paymentMethod,
+            payment_ref: paymentRef,
+            payment_status: "PENDING_PAYMENT",
+            tracking_status: "Pending Payment Verification",
+          })
+          .select()
+          .single();
+
+        if (insertError || !rows) {
+          showToast(`Order ntiyoherejwe: ${insertError?.message || "Reba internet cyangwa RLS policy."}`);
+          return;
+        }
+        createdOrder = _mapOrdRow(rows);
+      }
+
+      orders.unshift(createdOrder);
+      updateOrderBadges();
+
+      const prevKey = getCustomerAccountKey();
+      cart = [];
+      clearAccountCartStorage(prevKey);
+      updateCartUI();
+      toggleCart(false);
+
+      const waText = [
+        `Muraho *Mizi Business Group (MBG)*! Order Nshya: *${createdOrder.orderId}*`,
+        "",
+        ...(createdOrder.items || []).map((item, idx) => `${idx + 1}. *${item.title}* (x${item.qty}) — ${formatRWF(Number(item.price) * Number(item.qty))}`),
+        "",
+        `• *Customer:* ${fullName} (${normalizedPhone})`,
+        `• *Delivery:* ${district} (FREE DELIVERY)`,
+        `• *Payment Method:* ${paymentMethod}${paymentRef ? ` (Ref: ${paymentRef})` : ""}`,
+        `• *Total:* ${formatRWF(createdOrder.totalAmount)}`,
+        `• *Payment Status:* PENDING_PAYMENT`,
+      ].join("
+");
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`, "_blank", "noopener noreferrer");
+      showToast(
+        serverValidated
+          ? `Order ${createdOrder.orderId} yemejwe na server! Kurikirana muri My Orders.`
+          : `Order ${createdOrder.orderId} yoherejwe! Kurikirana uko ubwishyu bwemezwa muri My Orders.`
+      );
+      openMyOrdersModal();
+    }
+
+    function getCustomerOrders() {
+      if (!currentCustomer) return [];
+      const uid = (currentCustomer.id || "").toLowerCase();
+      return orders.filter((o) => !uid || o.userId.toLowerCase() === uid || o.accountKey === uid);
+    }
+
+    function updateOrderBadges() {
+      const custBadge = document.getElementById("customerOrderBadge");
+      if (custBadge) {
+        const myOrders = getCustomerOrders();
+        if (myOrders.length > 0) {
+          custBadge.textContent = myOrders.length;
+          custBadge.classList.remove("hidden");
+        } else {
+          custBadge.classList.add("hidden");
+        }
+      }
+
+      const adminOrdersBadge = document.getElementById("adminOrdersBadge");
+      if (adminOrdersBadge) {
+        adminOrdersBadge.textContent = orders.length;
+      }
+    }
+
+    function renderMyOrdersList(myOrders, isLoading = false) {
+      const body = document.getElementById("myOrdersBody");
+      if (!body) return;
+
+      const loadingBanner = isLoading
+        ? `<div class="bg-mbgBlue-50 border border-mbgBlue-200 text-mbgBlue-900 text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center justify-between">
+             <span>Birimo kuvoma orders zawe...</span>
+             <span class="text-[11px] text-mbgBlue-700">Syncing</span>
+           </div>`
+        : "";
+
+      if (!myOrders || myOrders.length === 0) {
+        body.innerHTML = `
+          ${loadingBanner}
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <h4 class="font-extrabold text-mbgBlue-900">Nta Order Urakora</h4>
+            <p class="text-xs text-slate-500">Iyo umaze gutumiza igicuruzwa, ubona hano uko ubwishyu bwemejwe n'aho kigeze.</p>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML =
+        loadingBanner +
+        myOrders
+          .map(
+            (o) => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div>
+              <span class="font-black text-mbgBlue-900 text-sm">${escapeHTML(o.orderId)}</span>
+              <span class="text-[11px] text-slate-400 block">${escapeHTML(o.createdAt)}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${
+                o.paymentConfirmed
+                  ? `<span class="bg-emerald-100 text-emerald-800 font-extrabold text-[11px] px-2.5 py-1 rounded-full">PAID (Confirmed by Admin)</span>`
+                  : `<span class="bg-amber-100 text-amber-900 font-extrabold text-[11px] px-2.5 py-1 rounded-full">PENDING_PAYMENT</span>`
+              }
+              <span class="bg-mbgBlue-100 text-mbgBlue-900 font-bold text-[11px] px-2.5 py-1 rounded-full">${escapeHTML(o.trackingStatus)}</span>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-700 space-y-1">
+            ${(o.items || [])
+              .map(
+                (i) => `
+              <div class="flex justify-between">
+                <span>• ${escapeHTML(i.title)} (x${Number(i.qty || 1)})</span>
+                <span class="font-bold">${formatRWF(Number(i.price || 0) * Number(i.qty || 1))}</span>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+
+          <div class="bg-mbgBlue-50 rounded-xl p-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div><strong>Delivery:</strong> ${escapeHTML(o.district)}</div>
+              <div><strong>Payment Method:</strong> ${escapeHTML(o.paymentMethod)}</div>
+            </div>
+            <div class="text-sm font-black text-mbgBlue-900">Total: ${formatRWF(o.totalAmount)}</div>
+          </div>
+        </div>
+      `
+          )
+          .join("");
+    }
+
+    async function openMyOrdersModal() {
+      if (!currentCustomer) {
+        showToast("Injira muri konti yawe kugira ngo ukurikirane orders zawe.");
+        openAuthModal("login");
+        return;
+      }
+
+      document.getElementById("myOrdersModal").classList.remove("hidden");
+      document.getElementById("myOrdersModal").classList.add("flex");
+
+      renderMyOrdersList(getCustomerOrders(), true);
+
+      try {
+        const freshOrders = await _pullCustOrders();
+        updateOrderBadges();
+        renderMyOrdersList(freshOrders, false);
+      } catch (err) {
+        renderMyOrdersList(getCustomerOrders(), false);
+        showToast(`Ntibishobotse kuvugurura orders: ${err.message}`);
+      }
+    }
+
+    function closeMyOrdersModal() {
+      document.getElementById("myOrdersModal").classList.add("hidden");
+      document.getElementById("myOrdersModal").classList.remove("flex");
+    }
+
+    function handleBrandLogoTap() {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdminGate();
+        return;
+      }
+      logoTapTimer = setTimeout(() => {
+        logoTapCount = 0;
+      }, 2500);
+    }
+
+    function openAdminGate() {
+      isAdminAuthenticated = false;
+      adminAccessToken = "";
+      adminUserEmail = "";
+      closeAdminDashboard();
+      document.getElementById("adminEmailInput").value = "";
+      document.getElementById("adminPasswordInput").value = "";
+      document.getElementById("adminGateError").classList.add("hidden");
+      document.getElementById("adminGateModal").classList.remove("hidden");
+      document.getElementById("adminGateModal").classList.add("flex");
+      setTimeout(() => document.getElementById("adminEmailInput").focus(), 50);
+    }
+
+    function closeAdminGate() {
+      document.getElementById("adminGateModal").classList.add("hidden");
+      document.getElementById("adminGateModal").classList.remove("flex");
+    }
+
+    async function verifyAdminPassword() {
+      const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
+      const password = document.getElementById("adminPasswordInput").value;
+      const errEl = document.getElementById("adminGateError");
+      const btn = document.getElementById("adminLoginSubmitBtn");
+      errEl.classList.add("hidden");
+
+      if (!isValidEmail(email) || !password) {
+        errEl.textContent = "Andika Admin Email na Password.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const client = getSupabaseClient();
+      if (!client) {
+        errEl.textContent = "Igenamiterere rirabura.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Birimo kugenzurwa...";
+
+      try {
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        if (error || !data?.session || !data?.user) {
+          throw new Error(error?.message || "Invalid Admin credentials.");
+        }
+
+        if (!_checkStaffRole(data.user)) {
+          await client.auth.signOut().catch(() => {});
+          throw new Error("Iyi konti ntabwo ifite uburenganzira bwa Admin (app_metadata.role: admin).");
+        }
+
+        document.getElementById("adminPasswordInput").value = "";
+        adminAccessToken = data.session.access_token;
+        adminUserEmail = (data.user.email || email).toLowerCase();
+        isAdminAuthenticated = true;
+        currentCustomer = buildProfileFromUser(data.user);
+        customerAuthSession = data.session;
+        renderCustomerAuthUI();
+        closeAdminGate();
+        await openAdminDashboard();
+      } catch (err) {
+        isAdminAuthenticated = false;
+        adminAccessToken = "";
+        adminUserEmail = "";
+        errEl.textContent = err.message || "Admin sign-in failed.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In as Admin";
+      }
+    }
+
+    async function openAdminDashboard() {
+      if (!isAdminAuthenticated || !adminAccessToken) return;
+      resetAdminForm();
+      renderAdminOrders();
+      renderAdminInventory();
+      renderAuditLogs();
+      document.getElementById("sbUrlInput").value = sbConfig.url || "";
+      document.getElementById("sbAnonKeyInput").value = sbConfig.anonKey || "";
+      document.getElementById("sbConnectionStatus").textContent = "Authenticated Admin Session (Active)";
+      switchAdminTab("orders");
+      document.getElementById("adminDashboardModal").classList.remove("hidden");
+
+      try {
+        await _pullStaffOrders();
+        renderAdminOrders();
+      } catch (err) {
+        showToast(`Admin orders sync warning: ${err.message}`);
+      }
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById("adminDashboardModal").classList.add("hidden");
+    }
+
+    async function lockAdminSession() {
+      isAdminAuthenticated = false;
+      adminAccessToken = "";
+      adminUserEmail = "";
+      orders = [];
+      auditLogs = [];
+      purgeLegacyAndSensitiveStorage();
+      closeAdminDashboard();
+      closeAdminGate();
+      renderCustomerAuthUI();
+      updateOrderBadges();
+      if (window.location.hash === ADMIN_SECRET_HASH) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
+
+    function switchAdminTab(tab) {
+      if (!isAdminAuthenticated) return;
+      const ordersSec = document.getElementById("adminOrdersSection");
+      const prodsSec = document.getElementById("adminProductsSection");
+      const sbSec = document.getElementById("adminSupabaseSection");
+
+      const ordersBtn = document.getElementById("adminTabOrdersBtn");
+      const prodsBtn = document.getElementById("adminTabProductsBtn");
+      const sbBtn = document.getElementById("adminTabSupabaseBtn");
+
+      const activeClass = "bg-mbgYellow-400 text-mbgBlue-900 font-black text-xs px-3.5 py-2 rounded-xl transition cursor-pointer";
+      const inactiveClass = "bg-mbgBlue-700 hover:bg-mbgBlue-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer";
+
+      ordersSec.classList.add("hidden");
+      prodsSec.classList.add("hidden");
+      sbSec.classList.add("hidden");
+
+      ordersBtn.className = inactiveClass;
+      prodsBtn.className = inactiveClass;
+      sbBtn.className = inactiveClass;
+
+      if (tab === "orders") {
+        ordersSec.classList.remove("hidden");
+        ordersBtn.className = activeClass;
+        renderAdminOrders();
+        _pullStaffOrders().then(() => renderAdminOrders()).catch(() => {});
+      } else if (tab === "products") {
+        prodsSec.classList.remove("hidden");
+        prodsBtn.className = activeClass;
+        renderAdminInventory();
+      } else {
+        sbSec.classList.remove("hidden");
+        sbBtn.className = activeClass;
+        renderAuditLogs();
+      }
+    }
+
+    async function _saveCfgAndSync() {
+      if (!isAdminAuthenticated) return;
+      const url = document.getElementById("sbUrlInput").value.trim().replace(/\/+$/, "");
+      const anonKey = document.getElementById("sbAnonKeyInput").value.trim();
+      const statusEl = document.getElementById("sbConnectionStatus");
+
+      if (url && !/^https:\/\//i.test(url)) {
+        showToast("Service Endpoint URL must use https://");
+        return;
+      }
+
+      sbConfig = { url, anonKey };
+      localStorage.setItem(_mbg_k_cfg, JSON.stringify(sbConfig));
+      mbgSupabaseClient = null;
+      _syncPill();
+
+      statusEl.textContent = `Saved configuration for ${url || "local"}`;
+      showToast("MBG Cloud config saved!");
+      await _pullCatalogSync();
+    }
+
+    async function _pullCatalogSync() {
+      const client = getSupabaseClient();
+      if (!client) return;
+      try {
+        const { data: rows, error } = await client
+          .from("products")
+          .select("*")
+          .order("id", { ascending: true });
+
+        if (!error && Array.isArray(rows) && rows.length > 0) {
+          products = rows.map((r) => ({
+            id: r.id,
+            title: r.title,
+            category: r.category,
+            price: r.price,
+            description: r.description,
+            description_rw: r.description_rw || "",
+            description_en: r.description_en || "",
+            description_fr: r.description_fr || "",
+            image: isCleanHttpsUrl(r.image_url) ? r.image_url : "",
+            video: isCleanHttpsUrl(r.video_url) ? r.video_url : "",
+          }));
+          persistProducts();
+          renderProducts();
+          if (isAdminAuthenticated) renderAdminInventory();
+        }
+      } catch (_) {}
+    }
+
+    function findOrderByIdentifier(orderId) {
+      return orders.find((o) => o.orderId === orderId || o.dbId === orderId);
+    }
+
+    async function adminApproveOrderPayment(orderId) {
+      if (!isAdminAuthenticated || !adminAccessToken) return;
+      const order = findOrderByIdentifier(orderId);
+      if (!order) return;
+
+      const nextTracking =
+        order.trackingStatus === "Pending Payment Verification"
+          ? "Payment Confirmed • Preparing Delivery"
+          : order.trackingStatus;
+
+      try {
+        // Backend update MUST succeed before mutating UI state
+        await _patchOrdRow(order, {
+          payment_status: "PAID",
+          tracking_status: nextTracking,
+        });
+
+        order.paymentConfirmed = true;
+        order.paymentStatus = "PAID";
+        order.trackingStatus = nextTracking;
+        updateOrderBadges();
+
+        auditLogs.unshift({
+          orderCode: order.orderId,
+          approvedBy: adminUserEmail || "Admin",
+          amountRwf: order.totalAmount,
+          note: `Confirmed ${order.paymentMethod}`,
+          timestamp: new Date().toLocaleString("en-GB"),
+        });
+
+        renderAdminOrders();
+        renderAuditLogs();
+        showToast(`Payment confirmed (PAID) for ${order.orderId}!`);
+      } catch (err) {
+        showToast(`Failed to approve payment on server: ${err.message}`);
+      }
+    }
+
+    async function adminRevokeOrderPayment(orderId) {
+      if (!isAdminAuthenticated || !adminAccessToken) return;
+      const order = findOrderByIdentifier(orderId);
+      if (!order) return;
+
+      try {
+        await _patchOrdRow(order, {
+          payment_status: "PENDING_PAYMENT",
+          tracking_status: "Pending Payment Verification",
+        });
+
+        order.paymentConfirmed = false;
+        order.paymentStatus = "PENDING_PAYMENT";
+        order.trackingStatus = "Pending Payment Verification";
+        updateOrderBadges();
+        renderAdminOrders();
+        showToast(`Order ${order.orderId} set back to PENDING_PAYMENT.`);
+      } catch (err) {
+        showToast(`Failed to update payment status: ${err.message}`);
+      }
+    }
+
+    async function adminUpdateTrackingStatus(orderId, newStatus) {
+      if (!isAdminAuthenticated || !adminAccessToken) return;
+      const order = findOrderByIdentifier(orderId);
+      if (!order) return;
+
+      try {
+        await _patchOrdRow(order, { tracking_status: newStatus });
+        order.trackingStatus = newStatus;
+        renderAdminOrders();
+        showToast(`Tracking updated for ${order.orderId}.`);
+      } catch (err) {
+        renderAdminOrders();
+        showToast(`Failed to update tracking status: ${err.message}`);
+      }
+    }
+
+    function renderAdminOrders() {
+      if (!isAdminAuthenticated) return;
+      const list = document.getElementById("adminOrdersList");
+      document.getElementById("adminOrdersBadge").textContent = orders.length;
+      document.getElementById("statPaidCount").textContent = orders.filter((o) => o.paymentConfirmed).length;
+      document.getElementById("statUnpaidCount").textContent = orders.filter((o) => !o.paymentConfirmed).length;
+
+      if (orders.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">No customer orders submitted yet.</div>`;
+        return;
+      }
+
+      list.innerHTML = orders
+        .map(
+          (o) => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-black text-mbgBlue-900 text-sm">${escapeHTML(o.orderId)}</span>
+                ${
+                  o.paymentConfirmed
+                    ? `<span class="bg-emerald-100 text-emerald-800 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full">PAID</span>`
+                    : `<span class="bg-amber-100 text-amber-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full">PENDING_PAYMENT</span>`
+                }
+              </div>
+              <div class="text-xs text-slate-600 mt-0.5">
+                <strong>${escapeHTML(o.customerName)}</strong> • ${escapeHTML(o.customerPhone)} • ${escapeHTML(o.district)}
+              </div>
+              <div class="text-[11px] text-slate-500">
+                Payment: <strong>${escapeHTML(o.paymentMethod)}</strong> ${o.paymentRef ? `| Ref: ${escapeHTML(o.paymentRef)}` : ""} • ${escapeHTML(o.createdAt)}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              ${
+                !o.paymentConfirmed
+                  ? `<button type="button" onclick="adminApproveOrderPayment('${escapeHTML(o.orderId)}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-3 py-2 rounded-xl transition cursor-pointer">Approve Payment</button>`
+                  : `<button type="button" onclick="adminRevokeOrderPayment('${escapeHTML(o.orderId)}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer">Mark Pending</button>`
+              }
+              <select onchange="adminUpdateTrackingStatus('${escapeHTML(o.orderId)}', this.value)" class="px-2.5 py-2 rounded-xl bg-mbgBlue-50 border border-mbgBlue-200 text-xs font-bold text-mbgBlue-900">
+                <option value="Pending Payment Verification" ${o.trackingStatus === "Pending Payment Verification" ? "selected" : ""}>Pending Payment Verification</option>
+                <option value="Payment Confirmed • Preparing Delivery" ${o.trackingStatus === "Payment Confirmed • Preparing Delivery" ? "selected" : ""}>Preparing Delivery</option>
+                <option value="Out for Delivery" ${o.trackingStatus === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
+                <option value="Delivered" ${o.trackingStatus === "Delivered" ? "selected" : ""}>Delivered</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div class="text-slate-600">
+              ${(o.items || []).map((i) => `${escapeHTML(i.title)} (x${Number(i.qty || 1)})`).join(", ")}
+            </div>
+            <div class="font-black text-mbgBlue-900 text-sm shrink-0">Total: ${formatRWF(o.totalAmount)}</div>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    function renderAuditLogs() {
+      const container = document.getElementById("auditLogList");
+      if (!container) return;
+      if (auditLogs.length === 0) {
+        container.innerHTML = `<div class="text-xs text-slate-500 bg-slate-50 p-4 rounded-xl text-center">No payment approvals recorded in this session yet.</div>`;
+        return;
+      }
+      container.innerHTML = auditLogs
+        .map(
+          (log) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-emerald-50/40 text-xs flex items-center justify-between gap-2">
+          <div>
+            <div class="font-extrabold text-mbgBlue-900">${escapeHTML(log.orderCode)} — ${formatRWF(log.amountRwf)}</div>
+            <div class="text-[11px] text-slate-600">Approved by <strong>${escapeHTML(log.approvedBy)}</strong> • ${escapeHTML(log.note)}</div>
+          </div>
+          <span class="text-[10px] font-semibold text-slate-500 shrink-0">${escapeHTML(log.timestamp)}</span>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    async function handleMediaFileSelection(event, kind) {
+      if (!isAdminAuthenticated || !adminAccessToken) return;
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+
+      const targetInput = document.getElementById(kind === "video" ? "prodVideoUrlInput" : "prodImageUrlInput");
+      const statusEl = document.getElementById(kind === "video" ? "uploadedVideoStatus" : "uploadedImageStatus");
+
+      // Client-side MIME type, extension & file size validation before touching Storage
+      const allowedMimes = kind === "video" ? ALLOWED_VIDEO_MIME : ALLOWED_IMAGE_MIME;
+      const maxBytes = kind === "video" ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+      const extMatch = (file.name.toLowerCase().match(/\.([a-z0-9]+)$/) || [])[1] || "";
+      const allowedExts = kind === "video" ? ["mp4", "webm"] : ["jpg", "jpeg", "png", "webp", "gif"];
+
+      if (!allowedMimes.includes(file.type) || !allowedExts.includes(extMatch)) {
+        statusEl.textContent = kind === "video" ? "Only MP4/WebM videos allowed" : "Only JPG/PNG/WebP/GIF images allowed";
+        showToast(`Ubwoko bwa dosiye ntibwemewe (${file.type || extMatch}).`);
+        return;
+      }
+      if (file.size <= 0 || file.size > maxBytes) {
+        const limitMb = Math.round(maxBytes / (1024 * 1024));
+        statusEl.textContent = `Max file size is ${limitMb}MB`;
+        showToast(`Dosiye irarenga ${limitMb}MB.`);
+        return;
+      }
+
+      const client = getSupabaseClient();
+      if (!client || !adminAccessToken) {
+        statusEl.textContent = "Sign in as Admin with MBG Cloud to upload";
+        showToast("Banza winjire nka Admin kugira ngo wohereze ifoto cyangwa video muri MBG Cloud Storage.");
+        return;
+      }
+
+      const slug = `${Date.now()}-${crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10)}.${extMatch}`;
+      const folder = kind === "video" ? "videos" : "products";
+      const filePath = `${folder}/${slug}`;
+
+      try {
+        statusEl.textContent = "Uploading to MBG Cloud Storage...";
+        const { error: uploadError } = await client.storage
+          .from(_mbg_bkt_01)
+          .upload(filePath, file, {
+            contentType: file.type,
+            upsert: false,
+          });
+        if (uploadError) {
+          throw new Error(uploadError.message || "Upload failed");
+        }
+        const { data: urlData } = client.storage.from(_mbg_bkt_01).getPublicUrl(filePath);
+        const publicUrl = urlData?.publicUrl || `${sbConfig.url}/storage/v1/object/public/${_mbg_bkt_01}/${filePath}`;
+        targetInput.value = publicUrl;
+        statusEl.textContent = "Uploaded to MBG Cloud Storage";
+        showToast(`Uploaded ${kind} to MBG Cloud Storage!`);
+      } catch (err) {
+        statusEl.textContent = "Upload failed — check bucket & RLS policy";
+        showToast(`Ntibyakunze kohereza ${kind}: ${err.message}`);
+      }
+    }
+
+    async function saveProductFromAdmin() {
+      if (!isAdminAuthenticated || !adminAccessToken) return;
+      const editId = document.getElementById("editProductId").value;
+      const title = document.getElementById("prodTitleInput").value.trim();
+      const category = document.getElementById("prodCategoryInput").value;
+      const price = parseInt(document.getElementById("prodPriceInput").value, 10);
+      const description = document.getElementById("prodDescInput").value.trim();
+      const rawImage = document.getElementById("prodImageUrlInput").value.trim();
+      const rawVideo = document.getElementById("prodVideoUrlInput").value.trim();
+
+      if (!title || isNaN(price) || price < 0 || !description) {
+        showToast("Please fill in Title, valid Price (RWF), and Description.");
+        return;
+      }
+
+      if (rawImage && !isCleanHttpsUrl(rawImage)) {
+        showToast("Image URL must start with https:// (no base64 data URLs).");
+        return;
+      }
+
+      if (rawVideo && !isCleanHttpsUrl(rawVideo)) {
+        showToast("Video URL must start with https:// (no base64 data URLs).");
+        return;
+      }
+
+      const client = getSupabaseClient();
+      if (!client) {
+        showToast("MBG Cloud client not initialized.");
+        return;
+      }
+
+      const targetId = editId
+        ? Number(editId)
+        : products.length > 0
+          ? Math.max(...products.map((p) => Number(p.id))) + 1
+          : 101;
+
+      const productRecord = {
+        id: targetId,
+        title,
+        category,
+        price,
+        description,
+        image: rawImage,
+        video: rawVideo,
+      };
+
+      try {
+        const { error } = await client.from("products").upsert({
+          id: productRecord.id,
+          title: productRecord.title,
+          category: productRecord.category,
+          price: productRecord.price,
+          description: productRecord.description,
+          image_url: productRecord.image,
+          video_url: productRecord.video,
+        });
+        if (error) {
+          throw new Error(error.message || "Database write rejected");
+        }
+
+        if (editId) {
+          const idx = products.findIndex((p) => p.id === targetId);
+          if (idx !== -1) products[idx] = { ...products[idx], ...productRecord };
+          showToast("Product updated on server!");
+        } else {
+          products.unshift(productRecord);
+          showToast("New product saved on server!");
+        }
+
+        persistProducts();
+        resetAdminForm();
+        renderAdminInventory();
+        renderProducts();
+      } catch (err) {
+        showToast(`Failed to save product: ${err.message}`);
+      }
+    }
+
+    function editProductInAdmin(productId) {
+      if (!isAdminAuthenticated) return;
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      document.getElementById("editProductId").value = product.id;
+      document.getElementById("prodTitleInput").value = product.title;
+      document.getElementById("prodCategoryInput").value = product.category;
+      document.getElementById("prodPriceInput").value = product.price;
+      document.getElementById("prodDescInput").value = product.description;
+      document.getElementById("prodImageUrlInput").value = product.image || "";
+      document.getElementById("prodVideoUrlInput").value = product.video || "";
+      document.getElementById("uploadedImageStatus").textContent = product.image ? "https image URL set" : "Clean https:// URL only";
+      document.getElementById("uploadedVideoStatus").textContent = product.video ? "https video URL set" : "Direct streaming link only";
+
+      document.getElementById("adminFormTitle").textContent = "Edit Product";
+      document.getElementById("cancelEditBtn").classList.remove("hidden");
+    }
+
+    async function deleteProductInAdmin(productId) {
+      if (!isAdminAuthenticated || !adminAccessToken) return;
+      const client = getSupabaseClient();
+      if (!client) return;
+
+      try {
+        const { error } = await client.from("products").delete().eq("id", productId);
+        if (error) {
+          throw new Error(error.message || "Delete rejected");
+        }
+        products = products.filter((p) => p.id !== productId);
+        persistProducts();
+        renderAdminInventory();
+        renderProducts();
+        showToast("Product deleted.");
+      } catch (err) {
+        showToast(`Failed to delete product: ${err.message}`);
+      }
+    }
+
+    function resetAdminForm() {
+      document.getElementById("editProductId").value = "";
+      document.getElementById("prodTitleInput").value = "";
+      document.getElementById("prodCategoryInput").value = "Incubators";
+      document.getElementById("prodPriceInput").value = "";
+      document.getElementById("prodDescInput").value = "";
+      document.getElementById("prodImageUrlInput").value = "";
+      document.getElementById("prodVideoUrlInput").value = "";
+      document.getElementById("uploadedImageStatus").textContent = "Clean https:// URL only";
+      document.getElementById("uploadedVideoStatus").textContent = "Direct streaming link only";
+      document.getElementById("adminFormTitle").textContent = "+ Add / Edit Product";
+      document.getElementById("cancelEditBtn").classList.add("hidden");
+    }
+
+    function renderAdminInventory() {
+      if (!isAdminAuthenticated) return;
+      const list = document.getElementById("adminInventoryList");
+      document.getElementById("adminProductsBadge").textContent = products.length;
+
+      list.innerHTML = products
+        .map(
+          (p) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-mbgBlue-50/40 hover:bg-mbgBlue-50 transition">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="bg-mbgBlue-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">${escapeHTML(p.category)}</span>
+              ${p.image ? `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Image URL</span>` : ""}
+              ${p.video ? `<span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-md">Video URL</span>` : ""}
+              <span class="font-extrabold text-mbgBlue-900 text-sm truncate">${escapeHTML(p.title)}</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1 line-clamp-1">${escapeHTML(p.description)}</p>
+            <div class="text-xs font-black text-mbgBlue-800 mt-1">${formatRWF(p.price)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="editProductInAdmin(${p.id})" class="bg-mbgYellow-400 hover:bg-mbgYellow-500 text-mbgBlue-900 font-extrabold text-xs px-3 py-1.5 rounded-lg transition cursor-pointer">Edit</button>
+            <button type="button" onclick="deleteProductInAdmin(${p.id})" class="bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-bold text-xs px-3 py-1.5 rounded-lg transition cursor-pointer">Delete</button>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    function exportProductsJSON() {
+      if (!isAdminAuthenticated) return;
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mbg-products-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importProductsJSON(event) {
+      if (!isAdminAuthenticated) return;
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported) && imported.length > 0) {
+            products = imported.map((p) => ({
+              ...p,
+              image: isCleanHttpsUrl(p.image) ? p.image : "",
+              video: isCleanHttpsUrl(p.video) ? p.video : "",
+            }));
+            persistProducts();
+            renderAdminInventory();
+            renderProducts();
+            showToast("Products imported (clean https URLs only)!");
+          }
+        } catch (err) {
+          showToast("Invalid JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDefaultProducts() {
+      if (!isAdminAuthenticated) return;
+      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      persistProducts();
+      renderAdminInventory();
+      renderProducts();
+      showToast("Reset to default MBG products.");
+    }
+
+    function downloadUpdatedHTML() {
+      if (!isAdminAuthenticated) return;
+      const currentDocHTML = "<!DOCTYPE html>
+" + document.documentElement.outerHTML;
+      const serializedProducts = JSON.stringify(products, null, 6);
+      const updatedBlock = `/* DEFAULT_PRODUCTS_START */
+    const DEFAULT_PRODUCTS = ${serializedProducts};
+    /* DEFAULT_PRODUCTS_END */`;
+      const safeUpdatedBlock = updatedBlock.replace(/<\/script>/gi, "<\/script>");
+      const finalHTML = currentDocHTML.replace(
+        /\/\* DEFAULT_PRODUCTS_START \*\/[\s\S]*?\/\* DEFAULT_PRODUCTS_END \*\//,
+        safeUpdatedBlock
+      );
+
+      const blob = new Blob([finalHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded updated index.html!");
+    }
+
+    function checkAdminSecretHash() {
+      if (window.location.hash === ADMIN_SECRET_HASH) {
+        openAdminGate();
+      }
+    }
+
+    window.addEventListener("hashchange", checkAdminSecretHash);
+
+    document.addEventListener("keydown", function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "a") {
+        event.preventDefault();
+        openAdminGate();
+      }
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.remove("translate-x-full", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-x-full", "opacity-0");
+      }, 3200);
+    }
+
+    // --- Unified Direct Auth & Orders Box (#mbg-auth-box / #mbg-orders-section) ---
+    const mbgEmailInput = document.getElementById('mbg-auth-email');
+    const mbgPasswordInput = document.getElementById('mbg-auth-password');
+    const mbgOtpInput = document.getElementById('mbg-otp-code');
+    const mbgLoginPasswordBtn = document.getElementById('mbg-login-password-btn');
+    const mbgSendOtpBtn = document.getElementById('mbg-send-otp-btn');
+    const mbgVerifyOtpBtn = document.getElementById('mbg-verify-otp-btn');
+    const mbgLogoutBtn = document.getElementById('mbg-logout-btn');
+    const mbgRefreshOrdersBtn = document.getElementById('mbg-refresh-orders-btn');
+    const mbgStatusEl = document.getElementById('mbg-auth-status');
+    const mbgOrdersSection = document.getElementById('mbg-orders-section');
+    const mbgOrdersHeading = document.getElementById('mbg-orders-heading');
+    const mbgOrdersListEl = document.getElementById('mbg-orders-list');
+
+    let mbgCurrentUserRole = 'user';
+
+    function setMbgAuthStatus(message, isError = false) {
+      if (!mbgStatusEl) return;
+      mbgStatusEl.textContent = message;
+      mbgStatusEl.style.color = isError ? '#b91c1c' : '#1d4ed8';
+    }
+
+    async function loginWithEmailPassword(email, password) {
+      const client = getSupabaseClient();
+      if (!client) return { ok: false, error: 'Client ntiyabonetse.' };
+      const cleanEmail = (email || '').trim().toLowerCase();
+      if (!cleanEmail || !password) {
+        return { ok: false, error: 'Shyiramo email na password.' };
+      }
+
+      const { data, error } = await client.auth.signInWithPassword({
+        email: cleanEmail,
+        password,
+      });
+
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+
+      const role = _checkStaffRole(data.user) ? 'admin' : 'user';
+      return { ok: true, role, user: data.user, session: data.session };
+    }
+
+    async function sendEmailOtp(email) {
+      const client = getSupabaseClient();
+      if (!client) return { ok: false, error: 'Client ntiyabonetse.' };
+      const cleanEmail = (email || '').trim().toLowerCase();
+      if (!cleanEmail) {
+        return { ok: false, error: 'Banze wandike email.' };
+      }
+
+      const { error } = await client.auth.signInWithOtp({
+        email: cleanEmail,
+        options: { shouldCreateUser: false },
+      });
+
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+      return { ok: true };
+    }
+
+    async function verifyEmailOtp(email, token6Digits) {
+      const client = getSupabaseClient();
+      if (!client) return { ok: false, error: 'Client ntiyabonetse.' };
+      const cleanEmail = (email || '').trim().toLowerCase();
+      const cleanToken = (token6Digits || '').trim();
+
+      if (!cleanEmail || !cleanToken) {
+        return { ok: false, error: 'Shyiramo email na code ya OTP (6 digits).' };
+      }
+
+      const { data, error } = await client.auth.verifyOtp({
+        email: cleanEmail,
+        token: cleanToken,
+        type: 'email',
+      });
+
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+
+      const role = _checkStaffRole(data.user) ? 'admin' : 'user';
+      return { ok: true, role, user: data.user, session: data.session };
+    }
+
+    async function fetchOrdersForCurrentUser() {
+      const client = getSupabaseClient();
+      if (!client) return { ok: false, error: 'Client ntiyabonetse.', orders: [] };
+      const { data, error } = await client
+        .from('orders')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        return { ok: false, error: error.message, orders: [] };
+      }
+      return { ok: true, orders: data || [] };
+    }
+
+    function renderMbgDirectOrders(rows) {
+      if (!mbgOrdersHeading || !mbgOrdersListEl) return;
+      mbgOrdersHeading.textContent =
+        mbgCurrentUserRole === 'admin'
+          ? 'Amakomande Yose (Admin View)'
+          : 'Amakomande Yanjye (My Orders)';
+
+      if (!rows.length) {
+        mbgOrdersListEl.innerHTML = '<p class="m-0 text-slate-600 text-sm">Nta komande rirahari.</p>';
+        return;
+      }
+
+      mbgOrdersListEl.innerHTML = rows
+        .map((order) => {
+          const amount = order.total_amount ?? order.total_rwf ?? 0;
+          const statusText = order.status || order.payment_status || 'pending';
+          return `
+            <div class="border border-slate-200 border-l-4 border-l-yellow-400 rounded-lg p-3 mb-2.5 text-sm">
+              <div><strong>Umukiriya:</strong> ${escapeHTML(order.customer_name || '-')} (${escapeHTML(order.customer_phone || '-')})</div>
+              <div><strong>Aho bijya:</strong> ${escapeHTML(order.delivery_address || order.district || '-')} (Free delivery in Rwanda)</div>
+              <div><strong>Umubare wose:</strong> ${escapeHTML(amount)} RWF | <strong>Status:</strong> ${escapeHTML(statusText)}</div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    async function refreshMbgDirectUiForUser(user, session = null) {
+      if (!mbgLogoutBtn || !mbgOrdersSection || !mbgOrdersListEl) return;
+      if (!user) {
+        mbgCurrentUserRole = 'user';
+        mbgLogoutBtn.classList.add('hidden');
+        mbgOrdersSection.classList.add('hidden');
+        mbgOrdersListEl.innerHTML = '';
+        return;
+      }
+
+      mbgCurrentUserRole = _checkStaffRole(user) ? 'admin' : 'user';
+      mbgLogoutBtn.classList.remove('hidden');
+      mbgOrdersSection.classList.remove('hidden');
+      setMbgAuthStatus(`Winjiye nka ${mbgCurrentUserRole.toUpperCase()} (${user.email}).`);
+
+      if (session) {
+        const profile = buildProfileFromUser(user);
+        currentCustomer = profile;
+        customerAuthSession = session;
+        if (mbgCurrentUserRole === 'admin') {
+          isAdminAuthenticated = true;
+          adminAccessToken = session.access_token;
+          adminUserEmail = profile.email;
+        }
+        loadAccountCart();
+        renderCustomerAuthUI();
+        updateCartUI();
+      }
+
+      const result = await fetchOrdersForCurrentUser();
+      if (!result.ok) {
+        mbgOrdersListEl.innerHTML = `<p class="text-red-700 text-sm">Error: ${escapeHTML(result.error)}</p>`;
+        return;
+      }
+      renderMbgDirectOrders(result.orders);
+    }
+
+    function initMbgDirectAuthEvents() {
+      const client = getSupabaseClient();
+      if (!client) return;
+
+      mbgLoginPasswordBtn?.addEventListener('click', async () => {
+        setMbgAuthStatus('Turimo kukwinjiza...');
+        const res = await loginWithEmailPassword(mbgEmailInput?.value, mbgPasswordInput?.value);
+        if (!res.ok) {
+          setMbgAuthStatus(res.error, true);
+          return;
+        }
+        if (mbgPasswordInput) mbgPasswordInput.value = '';
+        await refreshMbgDirectUiForUser(res.user, res.session);
+      });
+
+      mbgSendOtpBtn?.addEventListener('click', async () => {
+        setMbgAuthStatus('Turimo kohereza OTP...');
+        const res = await sendEmailOtp(mbgEmailInput?.value);
+        if (!res.ok) {
+          setMbgAuthStatus(res.error, true);
+          return;
+        }
+        setMbgAuthStatus('OTP ya 6 digits yoherejwe kuri email yawe.');
+      });
+
+      mbgVerifyOtpBtn?.addEventListener('click', async () => {
+        setMbgAuthStatus('Turimo kwemeza OTP...');
+        const res = await verifyEmailOtp(mbgEmailInput?.value, mbgOtpInput?.value);
+        if (!res.ok) {
+          setMbgAuthStatus(res.error, true);
+          return;
+        }
+        if (mbgOtpInput) mbgOtpInput.value = '';
+        await refreshMbgDirectUiForUser(res.user, res.session);
+      });
+
+      mbgLogoutBtn?.addEventListener('click', async () => {
+        await signOutCustomer();
+        setMbgAuthStatus('Wasohotse muri konti.');
+        await refreshMbgDirectUiForUser(null);
+      });
+
+      mbgRefreshOrdersBtn?.addEventListener('click', async () => {
+        const { data } = await client.auth.getUser();
+        await refreshMbgDirectUiForUser(data.user || null);
+      });
+
+      client.auth.getUser().then(({ data }) => {
+        refreshMbgDirectUiForUser(data.user || null);
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      purgeLegacyAndSensitiveStorage();
+      _cfgLoad();
+      initMbgDirectAuthEvents();
+      loadProducts();
+      await restoreActiveSession();
+
+      document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.getAttribute("data-lang-btn"), { markChosen: true });
+        });
+      });
+
+      document.querySelectorAll("[data-choose-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.getAttribute("data-choose-lang"), { markChosen: true });
+          closeLangModal();
+        });
+      });
+
+      applyLanguage(getCurrentLang(), { markChosen: false });
+
+      const handledConfirmation = await _onConfirmRedirect();
+
+      if (!handledConfirmation && !localStorage.getItem(LANG_CHOSEN_KEY)) {
+        openLangModal();
+      }
+
+      updateCartUI();
+      if (!handledConfirmation) {
+        checkAdminSecretHash();
+      }
+      _pullCatalogSync();
+      setInterval(enforceCartExpiry, 30000);
+    });
+  </script>
+</body>
+</html>
