@@ -1468,7 +1468,7 @@
       if (isCleanHttpsUrl(product.video) && product.video) {
         mediaSlot.innerHTML = `<video src="${escapeHTML(product.video.trim())}" controls playsinline class="w-full h-48 object-cover rounded-xl bg-slate-900"></video>`;
       } else if (isCleanHttpsUrl(product.image) && product.image) {
-        mediaSlot.innerHTML = `<img src="${escapeHTML(product.image.trim())}" alt="${escapeHTML(product.title)}" onerror="this.outerHTML=${JSON.stringify(getCategorySVG(product.category)).replace(/</g, '<')};" class="max-h-48 object-contain rounded-xl" />`;
+        mediaSlot.innerHTML = `<img src="${escapeHTML(product.image.trim())}" alt="${escapeHTML(product.title)}" onerror="this.classList.add('hidden'); if (this.nextElementSibling) { this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex'); }" class="max-h-48 object-contain rounded-xl" /><div class="hidden w-full h-48 items-center justify-center">${getCategorySVG(product.category)}</div>`;
       } else {
         mediaSlot.innerHTML = getCategorySVG(product.category);
       }
@@ -2663,8 +2663,7 @@
         `• *Payment Method:* ${paymentMethod}${paymentRef ? ` (Ref: ${paymentRef})` : ""}`,
         `• *Total:* ${formatRWF(createdOrder.totalAmount)}`,
         `• *Payment Status:* PENDING_PAYMENT`,
-      ].join("
-");
+      ].join("\n");
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`, "_blank", "noopener noreferrer");
       showToast(
@@ -3440,13 +3439,12 @@
 
     function downloadUpdatedHTML() {
       if (!isAdminAuthenticated) return;
-      const currentDocHTML = "<!DOCTYPE html>
-" + document.documentElement.outerHTML;
+      const currentDocHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const serializedProducts = JSON.stringify(products, null, 6);
       const updatedBlock = `/* DEFAULT_PRODUCTS_START */
     const DEFAULT_PRODUCTS = ${serializedProducts};
     /* DEFAULT_PRODUCTS_END */`;
-      const safeUpdatedBlock = updatedBlock.replace(/<\/script>/gi, "<\/script>");
+      const safeUpdatedBlock = updatedBlock.replace(/<\/script>/gi, "<\\/script>");
       const finalHTML = currentDocHTML.replace(
         /\/\* DEFAULT_PRODUCTS_START \*\/[\s\S]*?\/\* DEFAULT_PRODUCTS_END \*\//,
         safeUpdatedBlock
